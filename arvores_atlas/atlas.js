@@ -8,7 +8,7 @@
   var REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- cores (tokens do site + uma cor por género em destaque) ----
-  var VERDE = '#0B5232', PALIDO = '#BCC8BF', TINTA = '#1B2420';
+  var VERDE = '#0B5232', PALIDO = '#AFBBB3', TINTA = '#1B2420';
   var COR_GEN = { Quercus: '#8B5E34', Acer: '#A8324F', Platanus: '#6F9B2E', Pinus: '#1E6B8A', Populus: '#7A6BB0', Camellia: '#D9689A' };
   var COR_INV = '#A8324F';
   var INVASORAS = D.invasoras;                         // espécies do anexo II do Decreto-Lei 92/2019 presentes no inventário
@@ -45,7 +45,7 @@
     DPR = Math.min(window.devicePixelRatio || 1, 2.5);
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    var topo = 56, fundo = window.innerWidth > 820 ? 110 : 62;      // margens para a barra de partes e para o filtro
+    var topo = 64, fundo = window.innerWidth > 820 ? 110 : 62;      // margens para a barra de partes e para o filtro
     var s = Math.min((W - 48) / O.largura, (H - topo - fundo - 24) / O.altura);
     var mudou = !vista0;
     vista0 = { s: s, cx: O.largura / 2, cy: O.altura / 2 - (fundo - topo) / (2 * s) };
@@ -172,8 +172,8 @@
       ctx.strokeStyle = '#B7ADA0'; ctx.lineWidth = 1.5 * px; ctx.stroke(P.lSem); ctx.lineWidth = 2.1 * px; ctx.stroke(P.pSem);
       ctx.strokeStyle = '#1F8A55'; ctx.lineWidth = 1.7 * px; ctx.stroke(P.lCom); ctx.lineWidth = 2.4 * px; ctx.stroke(P.pCom);
     } else {
-      ctx.strokeStyle = '#DDE2DB'; ctx.lineWidth = 0.8 * px; ctx.stroke(P.lCom); ctx.stroke(P.lSem);
-      ctx.strokeStyle = '#CBD2C9'; ctx.lineWidth = 1.3 * px; ctx.stroke(P.pCom); ctx.stroke(P.pSem);
+      ctx.strokeStyle = '#CFD7D2'; ctx.lineWidth = 0.8 * px; ctx.stroke(P.lCom); ctx.stroke(P.lSem);
+      ctx.strokeStyle = '#BBC5BF'; ctx.lineWidth = 1.3 * px; ctx.stroke(P.pCom); ctx.stroke(P.pSem);
     }
     // limites das freguesias
     if (nome === 'freguesias' || nome === 'densidade') {
@@ -388,6 +388,52 @@
     $('i-tudo').onclick = function () { idadesOn = idadesOn.map(function () { return true; }); Array.prototype.forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', 'true'); }); recalcular(); desenhar(); };
   })();
 
+  // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
+  var elPalco = $('palco'), elGraf = $('graf');
+  var MODOS_GRAF = { barras: true, faixas: true };
+  function pc(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' %'; }
+  function desenharBarras() {
+    var tot = {}, rua = {}, nRua = 0;
+    for (var i = 0; i < N; i++) { var g = genNomes[espGen[te[i]]]; tot[g] = (tot[g] || 0) + 1; if (tr[i]) { rua[g] = (rua[g] || 0) + 1; nRua++; } }
+    var lista = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; }).slice(0, 8);
+    var NOME = { Quercus: 'Carvalhos e sobreiros', Acer: 'Bordos', Platanus: 'Plátanos', Pinus: 'Pinheiros', Populus: 'Choupos', Camellia: 'Cameleiras', Tilia: 'Tílias', Metrosideros: 'Metrósideros', Cupressus: 'Ciprestes', Celtis: 'Lódãos', Liquidambar: 'Liquidâmbares', Prunus: 'Prunus' };
+    var ESC = 16;
+    var h = '<div class="gv-cab"><span>% das árvores, por género</span><span>cheio = todas · contorno = junto a rua (≤ 15 m)</span></div><div class="gv-barras">';
+    lista.forEach(function (g) {
+      var a = tot[g] / N * 100, b = (rua[g] || 0) / nRua * 100;
+      h += '<div class="gv-l"><span>' + (NOME[g] || g) + '</span><div class="gv-trilho"><i class="gv-todas" style="width:' + (a / ESC * 100) + '%;background:' + (COR_GEN[g] || '#8C9A91') + '"></i><i class="gv-rua" style="width:' + (b / ESC * 100) + '%"></i></div><b>' + pc(a, 1) + '</b></div>';
+    });
+    h += '<i class="gv-linha" style="left:calc(var(--gv-col) + .75rem + (100% - var(--gv-col) - var(--gv-val) - 1.5rem) * ' + (15 / ESC) + ')"></i></div>';
+    h += '<div class="gv-ref">Tracejado: tecto de 15 % de Barcelona (o Plano do Porto não fixa tecto)</div>';
+    h += '<div class="gv-rodape">Fonte: Câmara Municipal do Porto, inventário de 1 Out 2026; ' + fmt(N) + ' árvores dentro do concelho. «Junto a rua» = a 15 m ou menos de uma rua do OpenStreetMap. A barra de contorno é a quota entre as ' + fmt(nRua) + ' árvores de rua.</div>';
+    return h;
+  }
+  function desenharFaixas() {
+    var ord = D.freguesias.map(function (f, q) { return q; }).sort(function (a, b) { return dens[b] - dens[a]; });
+    var mediana = ord[Math.floor(ord.length / 2)];
+    var sel = [[ord[0], 'a mais arborizada'], [mediana, 'a do meio'], [ord[ord.length - 1], 'a menos arborizada']];
+    var h = '<div class="gv-cab"><span>100 m de rua, à escala</span><span>uma bola = uma árvore</span></div>';
+    sel.forEach(function (s) {
+      var q = s[0], d = dens[q], esp = 100 / d, n = Math.floor(d), bolas = '';
+      for (var k = 0; k < Math.max(1, Math.round(d)); k++) bolas += '<i style="left:' + Math.min(97, (k + 0.5) * esp) + '%"></i>';
+      h += '<div class="gv-fx"><h5><span>' + nomeCurto[q] + '</span><em>' + s[1] + ' · 1 árvore a cada ' + Math.round(esp) + ' m</em></h5><div class="gv-faixa">' + bolas + '</div></div>';
+    });
+    h += '<div class="gv-rodape">Árvores do inventário a 15 m ou menos de ruas do OpenStreetMap, por 100 m de rua de cada freguesia (' + String(dens[ord[ord.length - 1]]).replace('.', ',') + ' a ' + String(dens[ord[0]]).replace('.', ',') + '). Média por freguesia, sem copa nem idade.</div>';
+    return h;
+  }
+  var HTML_GRAF = { barras: null, faixas: null };
+  function mostrarGraf() {
+    var g = MODOS_GRAF[estado.nome];
+    elPalco.classList.toggle('graf', !!g);
+    if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = estado.nome === 'barras' ? desenharBarras() : desenharFaixas(); elGraf.innerHTML = HTML_GRAF[estado.nome]; }
+  }
+
+  // ---- «Passo n de N» em cada passo de cada prancha ----
+  Array.prototype.forEach.call(document.querySelectorAll('.parte'), function (parte) {
+    var ps = Array.prototype.filter.call(parte.querySelectorAll('.passo'), function (q) { return !q.classList.contains('passo--titulo') && !q.classList.contains('passo--abertura') && !q.classList.contains('passo--fecho'); });
+    ps.forEach(function (q, k) { var r = document.createElement('div'); r.className = 'rot'; r.textContent = 'Passo ' + (k + 1) + ' de ' + ps.length; q.insertBefore(r, q.firstChild); });
+  });
+
   // ---- passos: o texto conduz o mapa ----
   var passos = Array.prototype.slice.call(document.querySelectorAll('.passo'));
   var partesLig = Array.prototype.slice.call(document.querySelectorAll('.partes a'));
@@ -398,7 +444,7 @@
     if (novo.nome === estado.nome && novo.arg === estado.arg) return;
     estado = novo; if (estado.nome !== 'classif') fecharFicha();
     if (estado.nome !== 'especies') { selEsp = -1; Array.prototype.forEach.call($('chips-especies').children, function (c) { c.setAttribute('aria-pressed', 'false'); }); }
-    legenda(); recalcular(); desenhar();
+    legenda(); mostrarGraf(); recalcular(); desenhar();
   }
   var movel = window.matchMedia('(max-width: 820px)');
   var io = null;

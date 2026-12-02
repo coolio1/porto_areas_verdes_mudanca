@@ -66,8 +66,12 @@ def numeros(d):
         m[f"n_{g}"] = inteiro(gen[g])
         m[f"pct_{g}"] = pct(gen[g] / n)
         m[f"rua_{g}"] = pct(rua_g[g] / tot_g[g], 0)
+    rua_total = sum(rua_g.values())
+    m["rs_Acer"], m["rs_Pinus"] = pct(rua_g["Acer"] / rua_total), pct(rua_g["Pinus"] / rua_total)
+    m["simpson_gen"] = decimal(1 - sum((v / n) ** 2 for v in tot_g.values()), 2)
     f_pop, c_pop = freg_g["Populus"].most_common(1)[0]
-    m["freg_Populus"] = quem(d["freguesias"][f_pop]).capitalize()
+    q_pop = quem(d["freguesias"][f_pop])
+    m["freg_Populus"] = q_pop[0].upper() + q_pop[1:]
     m["freg_pct_Populus"] = pct(c_pop / tot_g["Populus"], 0)
     m["simpson_min"] = decimal(min(f["simpson"] for f in d["por_freguesia"]) - 0.005, 2)
     m["pct_pl_bcn"] = PLATANO_BARCELONA
@@ -83,6 +87,7 @@ def numeros(d):
     pior, melhor = pf[0], pf[-1]
     curto = quem
     m["freg_melhor"], m["d_melhor"], m["m_melhor"] = curto(melhor["freguesia"]), decimal(melhor["por_100m"], 2), str(round(100 / melhor["por_100m"]))
+    m["Freg_melhor"] = m["freg_melhor"][0].upper() + m["freg_melhor"][1:]
     m["freg_pior"], m["d_pior"], m["m_pior"] = curto(pior["freguesia"]), decimal(pior["por_100m"], 2), str(round(100 / pior["por_100m"]))
     cl = d["classificadas"]
     m["n_classif"] = str(len(cl))
