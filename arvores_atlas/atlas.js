@@ -45,7 +45,8 @@
     DPR = Math.min(window.devicePixelRatio || 1, 2.5);
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    var topo = 64, fundo = window.innerWidth > 820 ? 110 : 62;      // margens para a barra de partes e para o filtro
+    var movelAgora = window.innerWidth <= 820;
+    var topo = movelAgora ? 100 : 118, fundo = 28;      // margens para o contador com a barra de filtros, e para a borda
     var s = Math.min((W - 48) / O.largura, (H - topo - fundo - 24) / O.altura);
     var mudou = !vista0;
     vista0 = { s: s, cx: O.largura / 2, cy: O.altura / 2 - (fundo - topo) / (2 * s) };
@@ -131,14 +132,16 @@
     for (var i = 0; i < N; i++) {
       if (!visivelIdade(i)) { cls[i] = 0; continue; }
       var c = 1;
-      if (pale) c = 3;
-      else if (nome === 'especies' && selEsp >= 0) c = te[i] === selEsp ? 2 : 3;
+      if (selEsp >= 0) { if (te[i] === selEsp) c = 2; else if (pale) { cls[i] = 0; continue; } else c = 3; }
+      else if (pale) c = 3;
       else if (g >= 0) c = espGen[te[i]] === g ? 2 : 3;
       else if (nome === 'invasoras') c = espInv[te[i]] ? 2 : 3;
-      cls[i] = c; nVis++;
+      cls[i] = c; if (selEsp < 0 || te[i] === selEsp) nVis++;
     }
     $('c-n').textContent = fmt(nVis);
-    $('c-txt').textContent = nVis === N ? 'árvores' : 'árvores, com este filtro de idade';
+    $('c-txt').textContent = nVis === N ? 'árvores' : (nVis === 1 ? 'árvore' : 'árvores') + ' com os filtros';
+    var tit = $('i-tit'); if (tit) tit.textContent = idadesOn.every(Boolean) ? 'Idade estimada, em anos' : 'Idade estimada: ' + fmt(contarIdade()) + ' árvores';
+    resumoFiltros();
   }
 
   // ---- desenho ----
@@ -184,18 +187,19 @@
     // árvores, por classe
     var raio = Math.max(0.95, Math.min(6, 0.95 + 0.9 * Math.log(Math.max(1, s / vista0.s)) / Math.LN2)) * px;
     var lim = reveal >= 1.001 ? 1e9 : reveal * O.largura;
-    var estilos = [null, [VERDE, 0.62], [corDestaque, 0.9], [PALIDO, nome === 'classif' ? 0.55 : 0.5]];
+    var estilos = [null, [VERDE, 0.62], [corDestaque, 0.95], [PALIDO, nome === 'classif' ? 0.55 : 0.5]];
     var xmin = paraMundo(-10, 0)[0], xmax = paraMundo(W + 10, 0)[0], ymin = paraMundo(0, H + 10)[1], ymax = paraMundo(0, -10)[1];
     for (var c = 3; c >= 1; c--) {
       ctx.fillStyle = estilos[c][0]; ctx.globalAlpha = estilos[c][1];
       ctx.beginPath();
       var d = raio * 2;
+      var dd = (c === 2 && selEsp >= 0) ? d * 1.7 : d, rr = dd / 2;
       for (var i = 0; i < N; i++) {
         if (cls[i] !== c) continue;
         var x = tx[i], y = ty[i];
         if (x > lim || x < xmin || x > xmax || y < ymin || y > ymax) continue;
-        if (raio < 1.7 * px) ctx.rect(x - raio, y - raio, d, d);
-        else { ctx.moveTo(x + raio, y); ctx.arc(x, y, raio, 0, 6.2832); }
+        if (rr < 1.7 * px) ctx.rect(x - rr, y - rr, dd, dd);
+        else { ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, 6.2832); }
       }
       ctx.fill();
     }
@@ -205,6 +209,7 @@
     if (nome === 'classif') {
       D.classificadas.forEach(function (k) {
         if (k.idade && !visivelIdadeNome(k.idade)) return;
+        if (selEsp >= 0 && k.especie.indexOf(esp[selEsp].nome) !== 0 && esp[selEsp].nome.indexOf(k.especie) !== 0) return;
         var dentro = !estado.arg || k.especie.indexOf(estado.arg) === 0;
         ctx.globalAlpha = dentro ? 1 : 0.18;
         ctx.beginPath(); ctx.arc(k.x, k.y, 6.2 * px, 0, 6.2832); ctx.fillStyle = '#FAFAF7'; ctx.fill();
@@ -226,6 +231,7 @@
       }
     }
   }
+  function contarIdade() { var c = 0; for (var i = 0; i < N; i++) if (visivelIdade(i)) c++; return c; }
   function visivelIdadeNome(n) { var a = D.idades.indexOf(n); return a < 0 ? idadesOn.every(Boolean) : idadesOn[a]; }
 
   // ---- revelação inicial: a cidade desenha-se de poente para nascente ----
@@ -357,36 +363,104 @@
   function fmt1(n) { return n.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   var _inv = -1; function contarInv() { if (_inv < 0) { _inv = 0; esp.forEach(function (e, j) { if (espInv[j]) _inv += e.n; }); } return _inv; }
 
-  // ---- chips de espécies ----
+  // ---- filtro de espécie: pesquisa + atalhos (as mais comuns), um só estado ----
+  var elEsp = $('f-esp'), elEspX = $('f-esp-x'), boxChips = $('chips-especies'), rotEsp = {}, rotLista = [];
+  function rotuloEsp(j) { return (esp[j].comum.split(';')[0] || esp[j].nome) + ' · ' + esp[j].nome; }
   (function () {
-    var box = $('chips-especies');
+    var dl = $('l-esp'), h = '';
+    esp.forEach(function (e, j) { var r = rotuloEsp(j); rotEsp[r.toLowerCase()] = j; rotLista.push(r.toLowerCase()); h += '<option value="' + escapar(r).replace(/"/g, '&quot;') + '">'; });
+    dl.innerHTML = h;
     esp.slice(0, 14).forEach(function (e, j) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = escapar(e.comum.split(';')[0]) + ' <span>' + fmt(e.n) + '</span>'; b.title = e.nome;
-      b.onclick = function () {
-        selEsp = selEsp === j ? -1 : j;
-        Array.prototype.forEach.call(box.children, function (c, q) { c.setAttribute('aria-pressed', String(q === selEsp)); });
-        recalcular(); desenhar();
-      };
-      box.appendChild(b);
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.setAttribute('aria-pressed', 'false');
+      bt.innerHTML = escapar(e.comum.split(';')[0]) + ' <span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
+      bt.onclick = function () { definirEsp(selEsp === j ? -1 : j); };
+      boxChips.appendChild(bt);
     });
   })();
+  function definirEsp(j) {
+    selEsp = j;
+    Array.prototype.forEach.call(boxChips.children, function (c, q) { c.setAttribute('aria-pressed', String(q === j)); });
+    elEsp.value = j >= 0 ? rotuloEsp(j) : ''; elEsp.classList.toggle('on', j >= 0); elEspX.hidden = j < 0;
+    if (j >= 0 && fecharJanelas) fecharJanelas('');
+    recalcular(); desenhar();
+  }
+  function lerEsp() {
+    var t = elEsp.value.trim().toLowerCase();
+    if (!t) { if (selEsp >= 0) definirEsp(-1); return; }
+    var j = rotEsp[t];
+    if (j === undefined) { var k = rotLista.findIndex(function (r) { return r.indexOf(t) === 0; }); if (k < 0) k = rotLista.findIndex(function (r) { return r.indexOf(t) >= 0; }); if (k >= 0) j = k; }
+    if (j !== undefined) definirEsp(j);
+  }
+  elEsp.addEventListener('change', lerEsp);
+  elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); fecharJanelas(''); elEsp.blur(); } });
+  elEsp.addEventListener('input', function () { if (rotEsp[elEsp.value.trim().toLowerCase()] !== undefined) lerEsp(); else if (!elEsp.value) lerEsp(); });
+  elEspX.onclick = function () { definirEsp(-1); };
 
-  // ---- filtro de idades (histograma clicável) ----
+  // ---- filtro de idades: toque alterna uma classe; arrastar escolhe um intervalo ----
   (function () {
     var cont = D.idades.map(function () { return 0; });
     for (var i = 0; i < N; i++) if (ti[i] !== 255) cont[ti[i]]++;
-    var max = Math.max.apply(null, cont), box = $('i-barras');
+    var max = Math.max.apply(null, cont), box = $('i-barras'), bts = [];
+    function pintarBarras() { bts.forEach(function (b, k) { b.setAttribute('aria-pressed', String(idadesOn[k])); }); }
+    function aplicar() { pintarBarras(); recalcular(); desenhar(); }
     D.idades.forEach(function (nome, k) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
-      b.setAttribute('aria-label', nome.replace('sup', 'mais de') + ' anos: ' + fmt(cont[k]) + ' árvores');
-      var altura = 6 + 38 * cont[k] / max;
-      b.innerHTML = '<span class="col" style="height:' + altura + 'px"></span><span>' + nome.replace('sup ', '>') + '</span>';
-      b.onclick = function () { idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn[k] = true; b.setAttribute('aria-pressed', String(idadesOn[k])); recalcular(); desenhar(); };
-      box.appendChild(b);
+      var rot = nome.replace('sup', 'mais de') + ' anos: ' + fmt(cont[k]) + ' árvores';
+      b.setAttribute('aria-label', rot); b.title = rot;
+      b.innerHTML = '<span class="col" style="height:' + (6 + 38 * cont[k] / max) + 'px"></span><span>' + nome.replace('sup ', '>') + '</span>';
+      b.addEventListener('click', function (e) {          // teclado (detail 0); o rato e o toque tratam-se abaixo
+        if (e.detail !== 0) return;
+        idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn[k] = true; aplicar();
+      });
+      box.appendChild(b); bts.push(b);
     });
-    $('i-tudo').onclick = function () { idadesOn = idadesOn.map(function () { return true; }); Array.prototype.forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', 'true'); }); recalcular(); desenhar(); };
+    function indice(e) { var r = box.getBoundingClientRect(); return Math.max(0, Math.min(bts.length - 1, Math.floor((e.clientX - r.left) / r.width * bts.length))); }
+    var ini = -1, moveu = false;
+    box.addEventListener('pointerdown', function (e) { ini = indice(e); moveu = false; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', function (e) {
+      if (ini < 0) return;
+      var k = indice(e); if (k === ini && !moveu) return;
+      moveu = true; var a = Math.min(ini, k), z = Math.max(ini, k);
+      idadesOn = idadesOn.map(function (_, q) { return q >= a && q <= z; }); aplicar();
+    });
+    function largar() {
+      if (ini >= 0 && !moveu) { var k = ini; idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn[k] = true; aplicar(); }
+      ini = -1;
+    }
+    box.addEventListener('pointerup', largar); box.addEventListener('pointercancel', function () { ini = -1; });
+    $('i-tudo').onclick = function () { idadesOn = idadesOn.map(function () { return true; }); aplicar(); };
   })();
+
+  // ---- barra de filtros: cada filtro abre numa janela só ao clicar; o resumo fica no botão ----
+  function nomeIdades() {
+    var on = [], k; for (k = 0; k < idadesOn.length; k++) if (idadesOn[k]) on.push(k);
+    if (on.length === idadesOn.length) return '';
+    var a = on[0], z = on[on.length - 1];
+    if (z - a + 1 !== on.length) return on.length + ' classes';
+    var lo = D.idades[a].split('-')[0].replace('sup ', ''), hi = D.idades[z];
+    if (a === z) return D.idades[a].replace('sup ', '>') + ' anos';
+    if (/^sup/.test(hi)) return 'mais de ' + (a === 0 ? '0' : lo) + ' anos';
+    return a === 0 ? 'até ' + hi.split('-')[1] + ' anos' : lo + '–' + hi.split('-')[1] + ' anos';
+  }
+  function resumoFiltros() {
+    var ni = nomeIdades(), ev = $('fb-esp-v'), iv = $('fb-ida-v');
+    ev.textContent = selEsp >= 0 ? (esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) : 'todas';
+    iv.textContent = ni || 'todas';
+    $('fb-esp').classList.toggle('on', selEsp >= 0); $('f-esp-x').hidden = selEsp < 0;
+    $('fb-ida').classList.toggle('on', !!ni); $('i-tudo').hidden = !ni;
+  }
+  var janelas = [['fb-esp-b', 'pop-esp'], ['fb-ida-b', 'pop-ida']];
+  function fecharJanelas(menos) {
+    janelas.forEach(function (j) { if (j[1] === menos) return; $(j[1]).hidden = true; $(j[0]).setAttribute('aria-expanded', 'false'); });
+  }
+  janelas.forEach(function (j) {
+    $(j[0]).onclick = function () {
+      var p = $(j[1]), abrir = p.hidden; fecharJanelas(abrir ? j[1] : ''); p.hidden = !abrir; this.setAttribute('aria-expanded', String(abrir));
+      if (abrir && j[1] === 'pop-esp') elEsp.focus();
+    };
+  });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.fbar')) fecharJanelas(''); });
+  $('fbar').addEventListener('keydown', function (e) { if (e.key === 'Escape') { var b = e.target.closest('.fb') && e.target.closest('.fb').querySelector('.fb__b'); fecharJanelas(''); if (b) b.focus(); } });
 
   // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
   var elPalco = $('palco'), elGraf = $('graf');
@@ -428,40 +502,86 @@
     if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = estado.nome === 'barras' ? desenharBarras() : desenharFaixas(); elGraf.innerHTML = HTML_GRAF[estado.nome]; }
   }
 
-  // ---- «Passo n de N» em cada passo de cada prancha ----
-  Array.prototype.forEach.call(document.querySelectorAll('.parte'), function (parte) {
-    var ps = Array.prototype.filter.call(parte.querySelectorAll('.passo'), function (q) { return !q.classList.contains('passo--titulo') && !q.classList.contains('passo--abertura') && !q.classList.contains('passo--fecho'); });
-    ps.forEach(function (q, k) { var r = document.createElement('div'); r.className = 'rot'; r.textContent = 'Passo ' + (k + 1) + ' de ' + ps.length; q.insertBefore(r, q.firstChild); });
+  // ---- painel: 5 separadores; em cada um, botões de vista (uma vista de cada vez, sem rolar) ----
+  var partes = Array.prototype.slice.call(document.querySelectorAll('.parte'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.partes button'));
+  var passos = [], parteActual = -1, vistaActual = -1, vistaDe = [];
+  partes.forEach(function (parte, pi) {
+    var ps = Array.prototype.slice.call(parte.querySelectorAll('.passo'));
+    ps.forEach(function (p) { passos.push(p); });
+    vistaDe[pi] = 0;
+    if (!ps.length) return;
+    var nav = document.createElement('div'); nav.className = 'vistas'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Vistas desta prancha');
+    ps.forEach(function (p, k) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.textContent = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-pressed', 'false');
+      bt.onclick = function () { ir(pi, k); };
+      nav.appendChild(bt);
+    });
+    parte.insertBefore(nav, ps[0]);
   });
-
-  // ---- passos: o texto conduz o mapa ----
-  var passos = Array.prototype.slice.call(document.querySelectorAll('.passo'));
-  var partesLig = Array.prototype.slice.call(document.querySelectorAll('.partes a'));
+  // sequência única de vistas (e das fontes), para «Anterior» e «Seguinte» atravessarem as pranchas
+  var seq = []; partes.forEach(function (parte, pi) { var n = parte.querySelectorAll('.passo').length; if (!n) seq.push([pi, 0]); for (var k = 0; k < n; k++) seq.push([pi, k]); });
+  function rotuloSeq(q) {
+    var parte = partes[q[0]], ps = parte.querySelectorAll('.passo'), nome = tabs[q[0]].textContent.replace(/^[IV]+/, '');
+    return ps.length ? (q[1] === 0 ? nome + ' · ' : '') + ps[q[1]].dataset.r : nome;
+  }
+  function posSeq() { for (var i = 0; i < seq.length; i++) if (seq[i][0] === parteActual && (seq[i][1] === vistaActual || !partes[parteActual].querySelector('.passo'))) return i; return 0; }
+  function passo(d) { var i = posSeq() + d; if (i < 0 || i >= seq.length) return; ir(seq[i][0], seq[i][1]); }
+  partes.forEach(function (parte, pi) {
+    if (!parte.querySelector('.passo')) return;
+    var nav = document.createElement('div'); nav.className = 'vnav';
+    nav.innerHTML = '<button type="button" class="vnav__a"></button><button type="button" class="vnav__s"></button>';
+    nav.firstChild.onclick = function () { passo(-1); }; nav.lastChild.onclick = function () { passo(1); };
+    parte.appendChild(nav);
+  });
+  function actualizarNav() {
+    var i = posSeq(), nav = partes[parteActual].querySelector('.vnav'); if (!nav) return;
+    var a = nav.firstChild, s = nav.lastChild;
+    a.hidden = i === 0; s.hidden = i === seq.length - 1;
+    if (i > 0) a.innerHTML = '<span aria-hidden="true">←</span> ' + escapar(rotuloSeq(seq[i - 1]));
+    if (i < seq.length - 1) s.innerHTML = escapar(rotuloSeq(seq[i + 1])) + ' <span aria-hidden="true">→</span>';
+  }
   function activar(p) {
-    passos.forEach(function (q) { q.classList.toggle('on', q === p); });
     var novo = { nome: p.dataset.estado, arg: p.dataset.arg || null };
-    var parte = p.closest('.parte'); if (parte) partesLig.forEach(function (a) { a.classList.toggle('on', 'parte-' + a.dataset.parte === parte.id); });
     if (novo.nome === estado.nome && novo.arg === estado.arg) return;
     estado = novo; if (estado.nome !== 'classif') fecharFicha();
-    if (estado.nome !== 'especies') { selEsp = -1; Array.prototype.forEach.call($('chips-especies').children, function (c) { c.setAttribute('aria-pressed', 'false'); }); }
     legenda(); mostrarGraf(); recalcular(); desenhar();
   }
-  var movel = window.matchMedia('(max-width: 820px)');
-  var io = null;
-  function ligarObservador() {
-    if (io) io.disconnect();
-    var margem = movel.matches ? '-60% 0px -18% 0px' : '-42% 0px -42% 0px';
-    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) activar(e.target); }); }, { rootMargin: margem });
-    passos.forEach(function (p) { io.observe(p); });
+  function ir(pi, k, semHash) {
+    if (pi < 0 || pi >= partes.length) return;
+    var ps = partes[pi].querySelectorAll('.passo');
+    if (ps.length) { k = Math.max(0, Math.min(ps.length - 1, k == null ? vistaDe[pi] : k)); vistaDe[pi] = k; }
+    partes.forEach(function (q, i) { q.classList.toggle('on', i === pi); });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === pi)); t.tabIndex = i === pi ? 0 : -1; });
+    Array.prototype.forEach.call(partes[pi].querySelectorAll('.passo'), function (p, i) { p.classList.toggle('on', i === k); });
+    Array.prototype.forEach.call(partes[pi].querySelectorAll('.vista'), function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
+    parteActual = pi; vistaActual = k; actualizarNav();
+    if (ps.length) { ps[k].scrollTop = 0; activar(ps[k]); }
+    if (!semHash && history.replaceState) history.replaceState(null, '', '#p' + (pi + 1) + (ps.length ? 'v' + (k + 1) : ''));
   }
-  movel.addEventListener('change', ligarObservador);
+  tabs.forEach(function (t, i) {
+    t.onclick = function () { ir(i, null); };
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      var j = (i + d + tabs.length) % tabs.length; ir(j, null); tabs[j].focus(); e.preventDefault();
+    });
+  });
+  // setas ← → trocam de vista quando o foco não está num campo
+  document.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA' || e.target === cv || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target && e.target.closest && e.target.closest('.partes')) return;
+    if (e.key === 'ArrowRight') { passo(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { passo(-1); e.preventDefault(); }
+  });
+  var movel = window.matchMedia('(max-width: 820px)');
+  movel.addEventListener('change', function () { ajustar(); });
 
   // ---- arranque ----
   function medirBarra() { var b = document.querySelector('.pv-barra'); if (b) document.documentElement.style.setProperty('--barra', b.offsetHeight + 'px'); }
   window.addEventListener('resize', function () { medirBarra(); ajustar(); });
   window.addEventListener('load', function () { medirBarra(); ajustar(); });
-  medirBarra(); tabelas(); recalcular(); legenda(); ajustar(); ligarObservador();
-  partesLig[0].classList.add('on'); passos[0].classList.add('on');
+  medirBarra(); tabelas(); recalcular(); legenda(); ajustar();
+  (function () { var m = /^#p(\d)(?:v(\d+))?$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] - 1 : 0, !m); })();
   if (!REDUZIDO) revelar(performance.now());
-  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; } };   // para os testes
+  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; }, ir: ir, esp: definirEsp };   // para os testes
 })();

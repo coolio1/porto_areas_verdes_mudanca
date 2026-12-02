@@ -2,9 +2,9 @@
 layout: default
 title: null
 wide: true
-description: "O verde e a cidade do Porto, medidos com dados abertos: mapas desde 1947, os 50 espaços verdes do Grande Porto, a velocidade dos autocarros e artigos."
+description: "O verde e a cidade do Porto, medidos com dados abertos: mapas desde 1947, as árvores do inventário da Câmara, os 50 espaços verdes do Grande Porto, a velocidade dos autocarros e artigos."
 # Página de entrada, maquete P2b «Palco e régua». Estilo: assets/css/inicio.css; comportamento: assets/js/inicio.js.
-# Dados: os 4 temas e as fontes (abaixo), site.posts, site.espacos e _data/inicio_autocarros.json (gerar_inicio.py).
+# Dados: os 4 temas e as fontes (abaixo), site.posts, site.espacos, _data/inicio_autocarros.json (gerar_inicio.py) e _data/inicio_arvores.json (gerar_inicio_arvores.py).
 # As contagens da página saem destes dados; nunca escrever números à mão.
 temas:   # leg = [token --d-*, texto]; o rio junta-se sempre
   - k: hoje
@@ -41,6 +41,7 @@ ficha_fontes:
   - ["2026", "Posições dos autocarros (Porto Digital)"]
 ---
 {%- assign B = site.data.inicio_autocarros -%}
+{%- assign AV = site.data.inicio_arvores -%}
 {%- assign esp_n = site.espacos.size -%}
 {%- assign esp_sel = site.espacos | where: "seleccionado", true -%}
 {%- assign esp_s = esp_sel.size -%}
@@ -62,7 +63,7 @@ ficha_fontes:
   <div class="apres">
    <div class="selo"><img class="emb" src="{{ img }}emblema.png" alt="" width="196" height="196"><span class="lg-word" role="img" aria-label="Porto Verde"></span></div>
    <h1 class="frase">O verde e a cidade do Porto, medidos com dados abertos.</h1>
-   <p>Mapas do verde desde 1947, de fotografia aérea e satélite; a campanha dos {{ esp_s }} espaços verdes do Grande Porto; a velocidade dos autocarros; e artigos sobre o que muda na cidade.</p>
+   <p>Mapas do verde desde 1947, de fotografia aérea e satélite; as árvores do inventário da Câmara, uma a uma; a campanha dos {{ esp_s }} espaços verdes do Grande Porto; a velocidade dos autocarros; e artigos sobre o que muda na cidade.</p>
    <div class="accoes"><a class="bt pr" href="{{ site.baseurl }}/mapa_unico/mapa_unico.html">Abrir os mapas</a><a class="bt" href="{{ novo.url | prepend: site.baseurl }}">Ler o artigo mais recente</a></div>
   </div>
   <div class="palco" id="palco" aria-label="Pré-visualização da área">
@@ -79,6 +80,15 @@ ficha_fontes:
        <ul class="temas" aria-label="Os {{ page.temas.size }} temas do mapa">{% for t in page.temas %}<li><a href="{{ site.baseurl }}/mapa_unico/mapa_unico.html#tema={{ t.k }}" data-t="{{ t.k }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">{{ t.n }}</a></li>{% endfor %}</ul>
        <div class="entrar"><a href="{{ site.baseurl }}/mapa_unico/mapa_unico.html">Entrar em «Verde e uso do solo»</a></div>
       </figcaption>
+     </figure>
+
+     <figure class="fg" data-k="arv">
+      <div class="vis"><img class="mp" src="{{ img }}mapa-arvores.png" alt="Mapa do concelho do Porto com cada árvore do inventário da Câmara como um ponto verde" width="900" height="407">{{ coords }}</div>
+      <figcaption><b class="fg-t">{{ AV.total_txt }} árvores, uma a uma</b>
+       <ul class="lgd"><li><i style="background:var(--d-arv)"></i>Cada ponto é uma árvore do domínio público</li><li><i style="background:var(--d-rio)"></i>Rio Douro e mar</li></ul>
+       <p class="fg-n">Inventário da Câmara Municipal do Porto: {{ AV.especies }} espécies, {{ AV.classificadas }} árvores classificadas, e as ruas que ficam sem sombra. Quatro pranchas, com filtros de espécie e de idade.</p>
+       <span class="fg-s">Inventário da CMP, 1 Out 2026; ruas do OpenStreetMap</span>
+       <div class="entrar"><a href="{{ site.baseurl }}/arvores/">Entrar em «Árvores»</a></div></figcaption>
      </figure>
 
      <figure class="fg" data-k="esp">
@@ -123,6 +133,7 @@ ficha_fontes:
  <h2 class="sr">Áreas do site</h2>
  <ul class="regua" id="regua">
   <li><a href="{{ site.baseurl }}/mapa_unico/mapa_unico.html" data-k="mapas" style="--ac:var(--c-mapas)" class="on"><b>Verde e uso do solo</b><span>Parques, verde pago e verde privado; o que mudou desde 1947.</span><small>{{ page.temas.size }} temas, 1947–2025</small></a></li>
+  <li><a href="{{ site.baseurl }}/arvores/" data-k="arv" style="--ac:var(--c-arv)"><b>Árvores</b><span>Cada árvore do inventário da Câmara no mapa: espécies, idades, ruas sem sombra e classificadas.</span><small>{{ AV.total_txt }} árvores, {{ AV.especies }} espécies</small></a></li>
   <li><a href="{{ site.baseurl }}/50espacos/" data-k="esp" style="--ac:var(--c-esp)"><b>50 Espaços Verdes</b><span>A campanha da Campo Aberto pelos espaços verdes do Grande Porto.</span><small>{{ esp_n }} espaços, {{ esp_s }} seleccionados</small></a></li>
   <li><a href="{{ site.baseurl }}/Mobilidade/autocarros.html" data-k="mob" style="--ac:var(--c-mob)"><b>Mobilidade</b><span>Onde os autocarros perdem tempo, troço a troço; e os atropelamentos.</span><small>{{ B.veiculos }} autocarros, {{ B.linhas }} linhas</small></a></li>
   <li><a href="{{ site.baseurl }}/casos/" data-k="casos" style="--ac:var(--c-casos)"><b>Horrores e sucessos</b><span>Abates, demolições e alterações que geraram contestação, caso a caso.</span><small>{{ cas_n }} casos, {{ cas_h }} horrores</small></a></li>
