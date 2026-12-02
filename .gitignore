@@ -74,3 +74,7 @@ _build/pdf-habitacao/pv/
 
 # Casos: rascunhos nao revistos (repositorio publico: texto nao revisto nunca entra)
 docs/horrores/rascunhos/
+
+# Atlas das árvores: dados descarregados e saída gerada
+arvores_atlas/dados/
+arvores_atlas/saida/

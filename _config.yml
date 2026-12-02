@@ -64,6 +64,7 @@ exclude:
   - "casos_pipeline/*"
   - mapa_unico/src
   - "regra_303030/*"
+  - "arvores_atlas/*"
   - "Land_cover_1979*"
   - archive
   - "*.gpkg"

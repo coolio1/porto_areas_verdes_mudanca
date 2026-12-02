@@ -1,0 +1,140 @@
+/* Atlas das árvores · usa os tokens de porto-verde.css (papel, tinta, verde; Literata + Schibsted Grotesk). */
+:root {
+  --a-papel: var(--pv-papel, #FAFAF7);
+  --a-tinta: var(--pv-tinta, #1B2420);
+  --a-suave: var(--pv-suave, #52615A);
+  --a-verde: var(--pv-verde, #0B5232);
+  --a-sans: var(--pv-sans, "Schibsted Grotesk", system-ui, sans-serif);
+  --a-serif: var(--pv-serif, "Literata", Georgia, serif);
+  --a-filete: rgba(27, 36, 32, .18);
+  --a-pale: #E8ECE6;
+  --barra: 56px;
+}
+body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0; }
+.atlas { display: grid; grid-template-columns: minmax(300px, 33rem) 1fr; align-items: start; }
+
+/* ---- palco (mapa fixo) ---- */
+.palco { position: sticky; top: var(--barra); height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra));
+  grid-column: 2; grid-row: 1; background: var(--a-papel); border-left: 1px solid var(--a-filete); overflow: hidden; }
+#mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -3px; }
+#mapa:active { cursor: grabbing; }
+.palco > * { font-family: var(--a-sans); }
+
+.partes { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 0; background: rgba(250,250,247,.92);
+  border-bottom: 1px solid var(--a-filete); backdrop-filter: blur(4px); z-index: 3; }
+.partes a { flex: 1 1 0; text-align: center; padding: .62rem .4rem; font-size: .84rem; color: var(--a-suave); text-decoration: none;
+  border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; }
+.partes a:hover { color: var(--a-tinta); }
+.partes a.on { color: var(--a-verde); border-bottom-color: var(--a-verde); font-weight: 600; }
+
+.contador { position: absolute; top: 3.4rem; left: 1rem; z-index: 2; font-size: .95rem; color: var(--a-suave); pointer-events: none; }
+.contador b { font-size: 2rem; font-weight: 650; color: var(--a-tinta); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+.legenda { position: absolute; top: 7.2rem; left: 1rem; z-index: 2; width: min(19rem, calc(100% - 2rem)); max-height: calc(100% - 15rem); overflow: auto;
+  background: rgba(250,250,247,.94); border: 1px solid var(--a-filete); padding: .65rem .8rem; font-size: .8rem; line-height: 1.35; }
+.legenda h4 { margin: 0 0 .4rem; font-size: .8rem; font-weight: 650; }
+.legenda ul { list-style: none; margin: 0; padding: 0; }
+.legenda li { display: grid; grid-template-columns: .85rem 1fr auto; gap: .45rem; align-items: center; padding: .12rem 0; }
+.legenda .sw { width: .85rem; height: .85rem; border-radius: 50%; display: block; }
+.legenda .sw--q { border-radius: 2px; }
+.legenda .v { color: var(--a-suave); white-space: nowrap; }
+.legenda .sub { color: var(--a-suave); font-size: .74rem; display: block; }
+.legenda p { margin: .45rem 0 0; color: var(--a-suave); font-size: .74rem; }
+
+.zoom { position: absolute; right: .8rem; top: 3.4rem; z-index: 2; display: flex; flex-direction: column; border: 1px solid var(--a-filete); background: var(--a-papel); }
+.zoom button { width: 2.5rem; height: 2.5rem; border: 0; background: transparent; color: var(--a-tinta); font: 600 1.15rem/1 var(--a-sans); cursor: pointer; }
+.zoom button + button { border-top: 1px solid var(--a-filete); }
+.zoom button:hover { background: var(--a-pale); }
+.zoom button:focus-visible, .idades button:focus-visible, .chip:focus-visible, .partes a:focus-visible { outline: 2px solid var(--a-verde); outline-offset: 2px; }
+
+/* ---- filtro de idades ---- */
+.idades { position: absolute; left: 1rem; right: 4rem; bottom: .9rem; z-index: 2; background: rgba(250,250,247,.95); border: 1px solid var(--a-filete); padding: .5rem .7rem .55rem; }
+.idades__titulo { display: flex; justify-content: space-between; align-items: baseline; font-size: .76rem; color: var(--a-suave); margin-bottom: .3rem; }
+.idades__titulo button { border: 0; background: none; color: var(--a-verde); font: 600 .76rem var(--a-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; }
+.idades__barras { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; align-items: end; }
+.idades button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font: .68rem var(--a-sans); color: var(--a-suave); }
+.idades .col { width: 100%; background: var(--a-verde); min-height: 3px; transition: height .25s, background .2s; }
+.idades button[aria-pressed="false"] .col { background: #C9D2CB; }
+.idades button[aria-pressed="false"] { color: #98A39C; }
+.idades button:hover .col { filter: brightness(1.15); }
+
+/* ---- dica e ficha ---- */
+.dica { position: absolute; z-index: 4; pointer-events: none; background: var(--a-tinta); color: #fff; padding: .4rem .6rem; font-size: .78rem; line-height: 1.3; max-width: 15rem; }
+.dica i { font-style: italic; }
+.dica span { display: block; opacity: .75; }
+.ficha { position: absolute; z-index: 4; right: .8rem; bottom: 5.9rem; width: min(17rem, calc(100% - 1.6rem)); background: var(--a-papel); border: 1px solid var(--a-tinta);
+  padding: .75rem .9rem; font-size: .8rem; line-height: 1.4; }
+.ficha h4 { margin: 0 0 .1rem; font: 650 .95rem var(--a-sans); }
+.ficha .cient { font-style: italic; color: var(--a-suave); margin: 0 0 .5rem; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; }
+.ficha dt { color: var(--a-suave); } .ficha dd { margin: 0; }
+.ficha button { position: absolute; top: .3rem; right: .4rem; border: 0; background: none; font-size: 1.1rem; cursor: pointer; color: var(--a-suave); }
+
+/* ---- passos (texto) ---- */
+.passos { grid-column: 1; grid-row: 1; padding: 0 clamp(1rem, 3vw, 2.4rem) 6rem; position: relative; z-index: 1; background: var(--a-papel); }
+.passo { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; font-family: var(--a-serif); font-size: 1.04rem; line-height: 1.62; max-width: 31rem; }
+.passo--abertura { min-height: calc(100vh - var(--barra)); }
+.passo--titulo { min-height: 56vh; }
+.passo h1 { font: 500 clamp(2.5rem, 4.6vw, 3.7rem)/1.04 var(--a-serif); letter-spacing: -.02em; margin: 0 0 1.4rem; font-variation-settings: "opsz" 72; }
+.passo h2 { font: 560 clamp(1.7rem, 2.8vw, 2.25rem)/1.12 var(--a-serif); letter-spacing: -.012em; margin: 0 0 1rem; }
+.passo h3 { font: 650 1.28rem/1.25 var(--a-sans); letter-spacing: -.005em; margin: 0 0 .8rem; }
+.passo p { margin: 0 0 1rem; }
+.passo .lead { font-size: 1.2rem; line-height: 1.55; }
+.passo .nota, .nota { font-family: var(--a-sans); font-size: .86rem; color: var(--a-suave); line-height: 1.5; }
+.passo b { font-weight: 650; }
+.passo dfn { font-style: normal; border-bottom: 1.5px solid var(--a-verde); }
+.passo a { color: var(--a-verde); text-underline-offset: 2px; }
+.passo sup { font-family: var(--a-sans); font-size: .7em; line-height: 0; }
+.passo { opacity: .38; transition: opacity .35s; }
+.passo.on, .passo--abertura { opacity: 1; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; font-family: var(--a-sans); }
+.chip { border: 1px solid var(--a-filete); background: var(--a-papel); color: var(--a-tinta); padding: .32rem .6rem; font: .8rem var(--a-sans); cursor: pointer; border-radius: 999px; display: inline-flex; gap: .4rem; align-items: baseline; }
+.chip:hover { border-color: var(--a-verde); }
+.chip[aria-pressed="true"] { background: var(--a-verde); border-color: var(--a-verde); color: #fff; }
+.chip span { color: var(--a-suave); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] span { color: #CFE3D8; }
+
+.barras { margin: .2rem 0 1rem; font-family: var(--a-sans); font-size: .84rem; }
+.barras__l { display: grid; grid-template-columns: 7.2rem 1fr 3.3rem; gap: .6rem; align-items: center; padding: .22rem 0; }
+.barras__l i { display: block; height: .9rem; background: linear-gradient(90deg, var(--a-verde) calc(var(--v) * 1%), var(--a-pale) 0); }
+.barras__l b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.notas { max-width: 31rem; padding: 3rem 0 0; font-family: var(--a-sans); font-size: .86rem; line-height: 1.55; color: var(--a-suave); border-top: 1px solid var(--a-filete); }
+.notas h2 { font: 650 1.15rem var(--a-sans); color: var(--a-tinta); margin: 0 0 .8rem; }
+.notas ul { padding-left: 1.1rem; margin: 0; } .notas li { margin-bottom: .55rem; }
+.notas b { color: var(--a-tinta); }
+
+/* ---- telemóvel: o mapa por cima, o texto a deslizar por baixo ---- */
+@media (max-width: 820px) {
+  .atlas { grid-template-columns: 1fr; }
+  .palco { grid-column: 1; grid-row: 1; height: 50svh; height: 50vh; border-left: 0; border-bottom: 1px solid var(--a-filete); z-index: 5; }
+  .passos { grid-column: 1; grid-row: 2; padding: 0 1.1rem 5rem; }
+  .passo { min-height: 50vh; padding: 2.2rem 0; font-size: 1rem; }
+  .passo--abertura { min-height: 40vh; }
+  .contador { top: 2.7rem; left: .6rem; } .contador b { font-size: 1.35rem; }
+  .partes a { font-size: .72rem; padding: .5rem .2rem; }
+  .zoom { top: 2.7rem; right: .5rem; } .zoom button { width: 2.2rem; height: 2.2rem; }
+  .idades { left: .5rem; right: .5rem; bottom: .5rem; padding: .35rem .5rem; }
+  .idades__titulo span { font-size: .7rem; }
+  .legenda { top: 5rem; left: .5rem; width: 12rem; font-size: .72rem; max-height: calc(100% - 10rem); }
+  .ficha { right: .5rem; bottom: 4.9rem; }
+  .passo h1 { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .passo, .idades .col, .partes a { transition: none; } }
+
+.tab { font-family: var(--a-sans); font-size: .82rem; margin: .4rem 0 1rem; }
+.tab table { border-collapse: collapse; width: 100%; }
+.tab th { text-align: left; font-weight: 600; color: var(--a-suave); font-size: .74rem; padding: 0 .5rem .35rem 0; border-bottom: 1px solid var(--a-filete); }
+.tab td { padding: .38rem .5rem .38rem 0; border-bottom: 1px solid rgba(27,36,32,.08); vertical-align: top; }
+.tab td:last-child, .tab th:last-child { text-align: right; padding-right: 0; }
+.tab .sw { display: block; width: .8rem; height: .8rem; border-radius: 2px; margin-top: .2rem; }
+.tab .sub { display: block; color: var(--a-suave); font-size: .74rem; }
+.tab td .bar { display: inline-block; height: .55rem; background: var(--a-verde); margin-right: .5rem; vertical-align: middle; opacity: .8; }
+.passo { font-size: 1.04rem; }
+.passo h1, .passo h2, .passo h3 { text-wrap: balance; }
+@media (max-width: 820px) {
+  .legenda { top: 4.6rem; width: auto; max-width: 15rem; padding: .35rem .5rem; font-size: .7rem; }
+  .legenda h4, .legenda p { display: none; }
+  .legenda li { padding: .05rem 0; }
+}

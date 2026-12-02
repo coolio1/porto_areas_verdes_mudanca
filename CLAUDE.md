@@ -45,6 +45,12 @@ Menu, abas e rodapé: `assets/js/moldura.js` em todas as páginas (`docs/navegac
 - Serralves e espaços vedados contam como parque (decisão do utilizador, 2026-11-17). Validação (2026-11-18): 150 edifícios lidos na ortofoto DGT por IA, sem o utilizador; ver `docs/regra_303030_validacao.md`.
 - Atribuição ODbL (OSM) obrigatória na fonte do tema. Testes: `pytest regra_303030/tests` (venv) + `python mapa_unico/tests/pw_regra.py`.
 
+## Atlas das árvores (`/arvores/`; `arvores_atlas/`)
+Página própria (réplica adaptada de «A forest in the grid», Barcelona), à parte do mapa único (pedido do utilizador, 2026-12-02): mapa fixo em canvas + passos de texto; leigo, termos explicados; ruas OSM esbatidas; filtro por classe de idade.
+- Fluxo: `python arvores_atlas/gerar_dados.py` (venv; descarrega CSV CMP e ruas Overpass se faltarem; ~40 s) → `python arvores_atlas/gerar_arvores.py` → `arvores/index.html` (nunca editar à mão; números do texto saem de `{{chave}}` em `template.html`). Testes: `pytest arvores_atlas/tests` (venv); Playwright em `file://`.
+- Dados CMP (1 Out 2026): 71 622 árvores no concelho; só **classe de idade** (não há ano de plantação); sem freguesia nem rua (junção espacial). Plano de Arborização (CMP 2025, Downloads) só com números de 2021 e árvores de rua; **nunca somar nem comparar directamente** com o inventário (`docs` do tema na memória `project_tema_arvores`). Sem meta de 15 %/espécie no Plano.
+- Invasoras: anexo II do DL 92/2019 (só as sem asterisco; `INVASORAS_DL92` em `gerar_dados.py`; 13 nomes, 3 553 árvores). Eucalipto-comum: o Plano chama-lhe invasora mas não consta do anexo (2019); não contar. Autóctone/alóctone: sem fonte, não classificar. Lei 25/2023 alterou os anexos: versão consolidada por conferir.
+
 ## Validação
 - Script alterado → no mínimo `python -m py_compile <script>.py`.
 - Scripts GEE dependem de autenticação: `ee.Initialize()` a falhar não é bug do código.

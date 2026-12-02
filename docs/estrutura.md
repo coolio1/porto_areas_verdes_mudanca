@@ -9,6 +9,8 @@
 ├── test_area.py            # Calibração (área teste Serralves)
 ├── mapa_unico/             # PÁGINA ÚNICA dos mapas (6 temas em separadores) — ver «Mapa único» abaixo
 ├── _casos/, casos/, casos_pipeline/  # Casos (horrores/sucessos): fonte única `_casos/<slug>.md`, índice `casos/index.html`, validador; tema `casos` do mapa único; ver `docs/horrores.md`
+├── arvores/index.html      # atlas das árvores (página própria, narrativa com mapa fixo); GERADO por `arvores_atlas/gerar_arvores.py`, nunca à mão
+├── arvores_atlas/          # `gerar_dados.py` (CSV da CMP + OSM + CAOP → `saida/dados.json`), `gerar_arvores.py` + `template.html`/`atlas.css`/`atlas.js` → página; `dados/` e `saida/` gitignored
 ├── regra_303030/           # Regra 3-30-300: pipeline LiDAR/OSM/GHS-POP → máscaras (`layers/`) do tema `regra`; números em `docs/regra_303030_numeros.md`; ver CLAUDE.md
 ├── mapa/                   # Mapa actual (Sentinel-2 2016-2025); o .html é agora um redirect
 

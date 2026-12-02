@@ -21,6 +21,7 @@
   var PAGINAS = [
     ['index.html', 'Início'],
     ['mapa_unico/mapa_unico.html', 'Verde e uso do solo'],
+    ['arvores/', 'Árvores'],
     ['50espacos/', '50 Espaços Verdes'],
     ['Mobilidade/autocarros.html', 'Mobilidade'],
     ['casos/', 'Horrores e sucessos'],
@@ -40,6 +41,7 @@
   var FONTES_PADRAO = 'Sentinel-2, Landsat, OSM, PDM Porto';
   var FONTES = {
     'mapa_unico/mapa_unico.html': 'Sentinel-2, Landsat, GHS-POP, OpenStreetMap, PDM do Porto, CAOP',
+    'arvores/': 'Câmara Municipal do Porto (arvoredo, árvores classificadas, Plano de Arborização), OpenStreetMap, CAOP 2025',
     'casos/': 'Imprensa, actas e arquivos citados em cada caso',
     'Mobilidade/autocarros.html': 'Porto Digital, OSM',
     'Mobilidade/analise.html': 'Porto Digital, STCP, CM Porto, OSM',
