@@ -222,7 +222,7 @@
     // etiquetas das freguesias (em ecrã, com halo)
     if (nome === 'freguesias' || nome === 'densidade') {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      ctx.font = '600 ' + (W < 600 ? 10 : 12) + 'px "Schibsted Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.font = '600 ' + (W < 600 ? 10 : 12) + 'px "IBM Plex Sans", system-ui, sans-serif'; ctx.textAlign = 'center';
       for (var q = 0; q < nFreg; q++) {
         var p2 = paraEcra(centro[q][0], centro[q][1]), r2 = porFreg[D.freguesias[q]];
         var txt = nome === 'densidade' ? nomeCurto[q] + ' · ' + String(r2.por_100m).replace('.', ',') : nomeCurto[q];

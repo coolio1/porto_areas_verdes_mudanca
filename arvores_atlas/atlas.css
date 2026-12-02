@@ -1,12 +1,13 @@
 /* Atlas das árvores · desenho «Carta» (maquete B): painel de texto à esquerda, palco cinza-azulado à direita.
-   Tokens de porto-verde.css: papel, tinta, verde; Schibsted Grotesk (títulos), Literata (texto), IBM Plex Mono (rótulos). */
+   Gramática «folha» do site (docs/template-pagina.md): IBM Plex Sans (títulos e interface), IBM Plex Serif (texto; itálico para nomes
+   científicos e para a 2.ª parte do título, a verde), IBM Plex Mono (rótulos); nunca hifenizar. Fontes ligadas por moldura.js (plex.css). */
 :root {
   --a-papel: var(--pv-papel, #FAFAF7);
   --a-tinta: var(--pv-tinta, #1B2420);
   --a-suave: var(--pv-suave, #52615A);
   --a-verde: var(--pv-verde, #0B5232);
-  --a-sans: var(--pv-sans, "Schibsted Grotesk", system-ui, sans-serif);
-  --a-serif: var(--pv-serif, "Literata", Georgia, serif);
+  --a-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --a-serif: "IBM Plex Serif", Georgia, serif;
   --a-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --a-filete: #D5D8D2;
   --a-palco: #E9EEEE;
@@ -16,7 +17,9 @@
   --gv-col: 10.2rem;
   --gv-val: 3.6rem;
 }
-body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0; }
+body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0; hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
+.atlas i, .atlas .cient { font-family: var(--a-serif); font-style: italic; }
+.passo h1 em, .passo h2 em { font: italic 400 1.08em/1 var(--a-serif); letter-spacing: -.01em; color: var(--a-verde); }
 .atlas { display: grid; grid-template-columns: minmax(340px, 28rem) 1fr; height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra)); min-height: 520px; }
 
 /* ---- palco (mapa ou gráfico fixo) ---- */

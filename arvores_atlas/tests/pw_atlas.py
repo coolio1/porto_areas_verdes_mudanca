@@ -48,7 +48,7 @@ with sync_playwright() as p:
         pg.mouse.move(bx["x"] + 5, y); pg.mouse.down(); pg.mouse.move(bx["x"] + bx["width"] * 0.25, y, steps=6); pg.mouse.up(); pg.wait_for_timeout(300)
         ok(pg.evaluate("window.__atlas.nVis()") < n_esp, f"{nome}: a idade devia reduzir a contagem")
         ok(pg.inner_text("#fb-ida-v").startswith("até"), f"{nome}: resumo da idade ({pg.inner_text('#fb-ida-v')})")
-        pg.keyboard.press("Escape"); pg.mouse.click(vw * 0.5, vh * 0.55); pg.wait_for_timeout(200)
+        pg.keyboard.press("Escape"); pg.mouse.click(vw * 0.6, vh * 0.3)  # sobre o palco (a 375 px o palco ocupa o topo; no painel o clique mudaria de vista); pg.wait_for_timeout(200)
         ok(pg.evaluate("document.getElementById('pop-ida').hidden"), f"{nome}: a janela da idade devia fechar")
         pg.click("#i-tudo"); pg.click("#f-esp-x"); pg.wait_for_timeout(200)
         ok(pg.evaluate("window.__atlas.nVis()") == total, f"{nome}: limpar os filtros devia repor {total}")
