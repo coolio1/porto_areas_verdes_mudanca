@@ -12,6 +12,7 @@ Cálculos só dentro do concelho (CAOP 2025, dtmn 1312): árvore fora do limite 
 """
 import csv
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -47,7 +48,7 @@ ESTRADAS_EXCLUIDAS = {"motorway", "motorway_link", "trunk", "trunk_link", "servi
 # anexos II e III, mas a alteração conhecida é a exclusão do achigã). O eucalipto-comum NÃO consta do anexo II.
 INVASORAS_DL92 = [r"^Acacia", r"^Acer negundo", r"^Albizia julibrissin", r"^Ailanthus altissima", r"^Robinia pseudoacacia",
                   r"^Gleditsia triacanthos", r"^Pittosporum undulatum", r"^Paulownia tomentosa"]
-RAIO_RUA_M = 15.0   # árvore a ≤ 15 m de uma rua = árvore de rua (aproximação; o Plano de Arborização usa os troços de rua)
+RAIO_RUA_M = float(os.environ.get("PV_RAIO_RUA", 15))  # árvore a ≤ 15 m de uma rua = árvore de rua (aproximação; o Plano de Arborização usa os troços de rua)
 
 
 def descarregar(url, destino, post=None):
