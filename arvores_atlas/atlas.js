@@ -464,7 +464,6 @@
 
   // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
   var elPalco = $('palco'), elGraf = $('graf');
-  var MODOS_GRAF = { barras: true, faixas: true };
   function pc(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' %'; }
   function desenharBarras() {
     var tot = {}, rua = {}, nRua = 0;
@@ -495,11 +494,68 @@
     h += '<div class="gv-rodape">Árvores do inventário a 15 m ou menos de ruas do OpenStreetMap, por 100 m de rua de cada freguesia (' + String(dens[ord[ord.length - 1]]).replace('.', ',') + ' a ' + String(dens[ord[0]]).replace('.', ',') + '). Média por freguesia, sem copa nem idade.</div>';
     return h;
   }
-  var HTML_GRAF = { barras: null, faixas: null };
+  // ---- gráficos novos (extras.json): diversidade 30-20-10, árvores novas, copa, equipamentos ----
+  var X = D.extras || {};
+  function curtoF(n) { var t = n.replace('União das freguesias de ', ''), p = t.split(/, | e /); return p.length > 1 ? p[0] + ' e outras' : t; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function linhaBarra(nome, valor, escala, cor, txt, rot) {
+    var w = Math.min(100, valor / escala * 100);
+    return '<div class="gv-l"><span>' + esc(nome) + (rot ? '<small>' + esc(rot) + '</small>' : '') + '</span><div class="gv-trilho"><i class="gv-todas" style="width:' + w + '%;background:' + cor + '"></i></div><b>' + txt + '</b></div>';
+  }
+  function marca(v, escala, rot) {
+    return '<i class="gv-linha" title="' + esc(rot) + '" style="left:calc(var(--gv-col) + .75rem + (100% - var(--gv-col) - var(--gv-val) - 1.5rem) * ' + (v / escala) + ')"></i>';
+  }
+  function desenharDiversidade() {
+    var f = X.diversidade.por_freguesia, c = X.diversidade.cidade, VERDE = '#3E9467', ALERTA = '#A8324F';
+    function bloco(tit, lim, esc_, chave, rotulo) {
+      var h = '<div class="gv-cab"><span>' + tit + '</span><span>tracejado = limite ' + lim + ' %</span></div><div class="gv-barras">';
+      f.slice().sort(function (a, b) { return b[chave] - a[chave]; }).forEach(function (r) {
+        h += linhaBarra(curtoF(r.freguesia), r[chave], esc_, r[chave] > lim ? ALERTA : VERDE, pc(r[chave], 1), rotulo(r));
+      });
+      return h + marca(lim, esc_, 'limite ' + lim + ' %') + '</div>';
+    }
+    return bloco('Espécie mais comum, % das árvores da freguesia', 10, 14, 'esp_top_pct', function (r) { return r.esp_top_comum; }) +
+      '<div style="height:1.1rem"></div>' +
+      bloco('Género mais comum, % das árvores da freguesia', 20, 28, 'gen_top_pct', function (r) { return r.gen_top; }) +
+      '<div class="gv-rodape">Concelho: espécie mais comum ' + pc(c.esp_top_pct, 1) + ', género mais comum ' + pc(c.gen_top_pct, 1) + '. Vermelho = acima do limite. Família não calculada (sem fonte). Fonte: inventário da Câmara, 1 Out 2026.</div>';
+  }
+  function desenharNovas() {
+    var f = X.novas.por_freguesia, c = X.novas.cidade, ESC = 45;
+    var h = '<div class="gv-cab"><span>% das árvores com 0 a 10 anos</span><span>tracejado = concelho (' + pc(c.pct, 1) + ')</span></div><div class="gv-barras">';
+    f.slice().sort(function (a, b) { return b.pct - a.pct; }).forEach(function (r) {
+      h += linhaBarra(curtoF(r.freguesia), r.pct, ESC, '#7DBF9A', pc(r.pct, 1), fmt(r.novas) + ' árvores');
+    });
+    return h + marca(c.pct, ESC, 'concelho') + '</div><div class="gv-rodape">' + fmt(c.novas) + ' árvores novas no concelho' + (c.sem_classe ? '; ' + c.sem_classe + ' sem classe de idade' : '') + '. O inventário só tem a classe de idade, não o ano de plantação.</div>';
+  }
+  function desenharCopa() {
+    var f = X.copa.por_freguesia, ESC = 40, L = X.copa.limites;
+    var h = '<div class="gv-cab"><span>% da freguesia coberta por copas (≥ 3 m)</span><span>tracejado = 30 % (regra 3-30-300)</span></div><div class="gv-barras">';
+    f.slice().sort(function (a, b) { return b.copa_pct - a.copa_pct; }).forEach(function (r) {
+      h += linhaBarra(curtoF(r.freguesia) + (r.cobertura_dados_pct < 95 ? '*' : ''), r.copa_pct, ESC, '#2F7D52', pc(r.copa_pct, 1), '');
+    });
+    h += marca(L[1], ESC, '30 %') + '</div><div class="gv-ref">Ruas: ' + pc(X.copa.ruas_pct[0], 0) + ' com menos de 10 % de copa, ' + pc(X.copa.ruas_pct[1], 0) + ' entre 10 e 30 %, ' + pc(X.copa.ruas_pct[2], 0) + ' com 30 % ou mais (janela de 10 m)</div>';
+    return h + '<div class="gv-rodape">Copa = vegetação acima de 3 m (LiDAR, Direcção-Geral do Território), fora das pegadas de edifícios. * Só com dados LiDAR fiáveis em parte da freguesia (ver texto). Concelho: ' + pc(X.copa.cidade_pct, 1) + ', com dados em ' + pc(X.copa.cobertura_dados_pct, 0) + ' do território.</div>';
+  }
+  function desenharEquip() {
+    var t = X.equipamentos.por_tipo, ordem = ['Escola', 'Jardim de infância', 'Creche', 'Escola superior', 'Hospital'];
+    var h = '<div class="gv-cab"><span>Árvores públicas a ' + X.equipamentos.raio + ' m do recinto</span><span>copa = % do raio coberto</span></div>' +
+      '<table class="gv-tab"><thead><tr><th>Tipo</th><th>Total</th><th>Sem árvore</th><th>Até 5</th><th>Copa mediana</th><th>Copa &lt; 10 %</th></tr></thead><tbody>';
+    var tot = { n: 0, s: 0, c: 0, b: 0 };
+    ordem.forEach(function (k) {
+      var r = t[k]; if (!r) return;
+      tot.n += r.n; tot.s += r.sem_arvore; tot.c += r.ate_5; tot.b += r.abaixo_10;
+      h += '<tr><td>' + k + '</td><td>' + r.n + '</td><td>' + r.sem_arvore + '</td><td>' + r.ate_5 + '</td><td>' + pc(r.copa_mediana_50, 0) + '</td><td>' + r.abaixo_10 + '</td></tr>';
+    });
+    h += '<tr class="gv-tot"><td>Todos</td><td>' + tot.n + '</td><td>' + tot.s + '</td><td>' + tot.c + '</td><td></td><td>' + tot.b + '</td></tr></tbody></table>';
+    return h + '<div class="gv-rodape">Escolas, jardins de infância, creches e hospitais do OpenStreetMap (ODbL); árvores do inventário da Câmara (só domínio público: o pátio do recinto não entra). Creches incompletas no OpenStreetMap. Raio de ' + X.equipamentos.raio + ' m: escolha nossa.</div>';
+  }
+  var FAB_GRAF = { barras: desenharBarras, faixas: desenharFaixas };
+  if (X.diversidade) { FAB_GRAF.diversidade = desenharDiversidade; FAB_GRAF.novas = desenharNovas; FAB_GRAF.copa = desenharCopa; FAB_GRAF.equip = desenharEquip; }
+  var HTML_GRAF = {};
   function mostrarGraf() {
-    var g = MODOS_GRAF[estado.nome];
+    var g = FAB_GRAF[estado.nome];
     elPalco.classList.toggle('graf', !!g);
-    if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = estado.nome === 'barras' ? desenharBarras() : desenharFaixas(); elGraf.innerHTML = HTML_GRAF[estado.nome]; }
+    if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = g(); elGraf.innerHTML = HTML_GRAF[estado.nome]; elGraf.scrollTop = 0; }
   }
 
   // ---- painel: 5 separadores; em cada um, botões de vista (uma vista de cada vez, sem rolar) ----

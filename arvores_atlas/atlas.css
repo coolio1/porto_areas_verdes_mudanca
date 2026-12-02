@@ -107,6 +107,16 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 .gv-todas, .gv-rua { position: absolute; left: 0; top: 0; height: 100%; }
 .gv-rua { box-sizing: border-box; border: 2px solid var(--a-tinta); }
 .gv-linha { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--a-rot); }
+.gv-l small { display: block; font: .68rem/1.3 var(--a-mono); color: var(--a-suave); }
+.gv-tab { border-collapse: collapse; width: 100%; font: .84rem var(--a-sans); }
+.gv-tab th { text-align: right; font: 500 .72rem var(--a-mono); color: var(--a-suave); padding: 0 .5rem .45rem; border-bottom: 1px solid var(--a-tinta); }
+.gv-tab th:first-child, .gv-tab td:first-child { text-align: left; padding-left: 0; }
+.gv-tab td { text-align: right; font-variant-numeric: tabular-nums; padding: .55rem .5rem; border-bottom: 1px solid var(--a-filete); }
+.gv-tab .gv-tot td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--a-tinta); }
+.casos { list-style: none; padding: 0; margin: .6rem 0 0; font: .9rem/1.4 var(--a-sans); }
+.casos li { padding: .45rem 0; border-top: 1px solid var(--a-filete); display: flex; justify-content: space-between; gap: 1rem; }
+.casos a { color: var(--a-tinta); text-decoration-color: var(--a-verde); }
+.casos span { font: .72rem var(--a-mono); color: var(--a-suave); }
 .gv-fx { margin: 0 0 1.6rem; }
 .gv-fx h5 { margin: 0 0 .35rem; display: flex; justify-content: space-between; font: 700 .92rem var(--a-sans); }
 .gv-fx h5 em { font: 400 .72rem var(--a-mono); font-style: normal; color: var(--a-suave); }
@@ -209,7 +219,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
   .ficha { right: .6rem; bottom: .6rem; }
   .tres > div { grid-template-columns: 5.6rem 1fr; }
   .tres b { font-size: 1.5rem; }
-  .graf-vista { padding: 1rem; justify-content: flex-start; padding-top: 2.6rem; overflow: hidden; }
+  .graf-vista { padding: 1rem; justify-content: flex-start; padding-top: 2.6rem; overflow-y: auto; }
   :root { --gv-col: 6.4rem; --gv-val: 3rem; }
   .gv-l { min-height: 1.7rem; }
   .gv-l > span { font-size: .76rem; }

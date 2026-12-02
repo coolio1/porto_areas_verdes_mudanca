@@ -137,6 +137,12 @@ __NAV__
         <p>A lei portuguesa (Decreto-Lei 92/2019, anexo II) lista as espécies invasoras em Portugal continental. No inventário há {{n_inv}} árvores de {{n_inv_esp}} nomes (espécies e variedades) dessa lista, {{pct_inv}} do total: {{n_acacia}} acácias e {{n_negundo}} bordos-negundo à cabeça.</p>
         <p class="nota">O Plano nomeia também o eucalipto-comum entre as invasoras que dominam ruas. O eucalipto não consta do anexo II (texto de 2019), por isso não entra nesta contagem. Sem uma fonte para a origem de cada espécie, não classificámos as restantes como autóctones ou alóctones.</p>
       </div>
+      <div class="passo" data-r="30-20-10" data-estado="diversidade">
+        <h3>Nenhuma espécie deve passar dos 10 %</h3>
+        <p>Uma regra de gestão do arvoredo, a <dfn>30-20-10</dfn>, diz que nenhuma espécie deve passar 10 % das árvores, nenhum género 20 % e nenhuma família 30 %. Serve para que uma praga ou doença não varra a cidade de uma vez.</p>
+        <p>No concelho todo o Porto cumpre: a espécie mais comum, a cameleira-do-Japão (<i>{{div_esp_nome}}</i>), tem {{div_esp_cid}} das árvores, e o género mais comum, <i>{{div_gen_nome}}</i>, {{div_gen_cid}}. Por freguesia, passam dos 10 % numa espécie: {{div_freg_esp}}. Passam dos 20 % num género: {{div_freg_gen}}.</p>
+        <p class="nota">As famílias não se calculam: o inventário não as indica e não há fonte que as atribua a cada espécie. Cada freguesia é um universo pequeno, por isso passar o limite numa delas não é o mesmo que falhá-lo na cidade.</p>
+      </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="barras">
         <div class="rot">Em três números</div>
         <div class="tres">
@@ -181,10 +187,29 @@ __NAV__
         <p>{{Freg_melhor}} tem uma árvore a cada {{m_melhor}} m de rua; {{freg_pior}}, uma a cada {{m_pior}} m. Cada bola é uma árvore, em 100 m de rua e à escala.</p>
         <p class="nota">Média das árvores junto às ruas de cada freguesia, sem distinguir copa nem idade.</p>
       </div>
+      <div class="passo" data-r="Copa real" data-estado="copa">
+        <h3>A sombra que se vê do ar</h3>
+        <p>Contar árvores não é medir sombra: uma árvore nova dá pouca, uma velha dá muita. A <dfn>copa</dfn> (a parte de cima da árvore, com folhas) mede-se do ar com o laser do LiDAR da Direcção-Geral do Território: {{copa_cid}} do concelho está coberto por copas mais altas que 3 m.</p>
+        <p>Nas ruas, {{copa_r_baixa}} do comprimento ({{copa_km_baixa}} km) tem menos de 10 % de copa à volta; só {{copa_r_alta}} chega aos 30 %, o valor da regra 3-30-300. {{Copa_pior_f}} é a freguesia com menos copa ({{copa_pior_p}}).</p>
+        <p class="nota">Só conta onde há dados LiDAR fiáveis ({{copa_cob}} do concelho). Menos cobertura: {{copa_cob_baixa}}. Folhas LiDAR más foram retiradas (ver Fontes).</p>
+      </div>
+      <div class="passo" data-r="Árvores novas" data-estado="novas">
+        <h3>{{nov_n}} árvores ainda sem sombra</h3>
+        <p>O inventário só tem a classe de idade, não o ano de plantação. As árvores com 0 a 10 anos são {{nov_pct}} do total: {{nov_n}}. Ainda são pequenas, por isso a sombra que hoje lhes falta é a que vão dar.</p>
+        <p>{{nov_max_f}} tem a maior proporção ({{nov_max_p}}); {{nov_min_f}} a menor ({{nov_min_p}}).</p>
+      </div>
+      <div class="passo" data-r="Escolas e hospitais" data-estado="equip">
+        <h3>Sombra onde há crianças e doentes</h3>
+        <p>Das {{eq_esc_n}} escolas do OpenStreetMap, {{eq_esc_sem}} não têm uma só árvore do inventário a {{eq_raio}} m do recinto. Nos hospitais são {{eq_hosp_sem}} em {{eq_hosp_n}}.</p>
+        <p>No total, {{eq_sem}} de {{eq_n}} equipamentos (escolas, jardins de infância, creches, hospitais) não têm árvore pública à volta, e {{eq_abaixo10}} têm menos de 10 % de copa.</p>
+        <p class="nota">O raio de {{eq_raio}} m é uma escolha nossa. O inventário só tem árvores do domínio público: o pátio da escola, que é do recinto, não entra. As creches estão incompletas no OpenStreetMap.</p>
+      </div>
       <div class="passo" data-r="Onde cabem" data-estado="ruas">
         <h3>Onde ainda cabe uma árvore</h3>
         <p>O Plano considera «arborizáveis» as ruas com 10 metros de largura ou mais: 216,5 km, 52,6 % das ruas elegíveis. Das arborizáveis que ainda não têm árvores, a maioria é estreita (61,0 %) ou média (26,9 %), e pede desenho cuidadoso.<sup><a href="#nota-plano">1</a></sup></p>
         <p>O Plano dá prioridade às ruas centrais sem árvores, como a Rua da Constituição, a de Santa Catarina, a de Camões e a do Vale Formoso.</p>
+        <p>A <dfn>rede prioritária</dfn> do Plano ordena as ruas arborizáveis em cinco níveis, de «muito alta» a «muito baixa», cruzando três coisas: as árvores que já existem, a ligação à estrutura ecológica da cidade e a rede de mobilidade suave (a pé e de bicicleta). O resultado concentra a necessidade no interior da VCI, a zona mais construída e com menos espaços verdes públicos. Entre os troços que o Plano desenhou como exemplo, a Rua de Camões, a da Constituição e a de Serpa Pinto são de prioridade muito alta e a do Heroísmo de prioridade alta.<sup><a href="#nota-plano">1</a></sup></p>
+        <p class="nota">O mapa desta rede existe só como figura no Plano (fig. 68, p. 129); a Câmara não publica as linhas como dados abertos. Por isso não a desenhamos aqui: seria inventar geometria.</p>
       </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="ruas">
         <div class="rot">Em três números</div>
@@ -214,6 +239,11 @@ __NAV__
       <div class="passo" data-r="Palmeiras" data-estado="classif" data-arg="Phoenix">
         <h3>As palmeiras</h3>
         <p>As {{n_Phoenix}} palmeiras-das-canárias (<i>Phoenix canariensis</i>) classificadas são, a seguir, o grupo mais numeroso.</p>
+      </div>
+      <div class="passo" data-r="Casos" data-estado="classif">
+        <h3>Árvores nos nossos casos</h3>
+        <p>As árvores aparecem em {{n_casos}} casos de «Horrores e sucessos», o registo do que se perdeu ou se salvou na cidade. Cada um tem fotografias de antes e depois.</p>
+        {{lista_casos}}
       </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="classif" data-arg="Metrosideros">
         <div class="rot">Em três números</div>

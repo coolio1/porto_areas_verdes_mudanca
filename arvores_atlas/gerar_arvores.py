@@ -97,12 +97,67 @@ def numeros(d):
     m["pct_classif"] = pct(len(cl) / n)
     m["n_Metrosideros"] = str(sum(1 for c in cl if c["especie"] == "Metrosideros excelsa"))
     m["n_Phoenix"] = str(sum(1 for c in cl if c["especie"] == "Phoenix canariensis"))
+    m.update(numeros_extras(d.get("extras") or {}))
+    return m
+
+
+def curto(nome):
+    t = nome.replace("União das freguesias de ", "")
+    ps = re.split(r", | e ", t)
+    return ps[0] + " e outras" if len(ps) > 1 else t
+
+
+def lista_pt(itens):
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
+def numeros_extras(x):
+    """Números das análises de `extras.json` (30-20-10, árvores novas, copa, equipamentos, casos)."""
+    if not x:
+        return {}
+    m = {}
+    dv, cid = x["diversidade"]["por_freguesia"], x["diversidade"]["cidade"]
+    m["div_esp_cid"], m["div_gen_cid"] = pct(cid["esp_top_pct"] / 100), pct(cid["gen_top_pct"] / 100)
+    m["div_esp_nome"] = cid["esp_top"]
+    m["div_gen_nome"] = cid["gen_top"]
+    esp_a = [curto(r["freguesia"]) for r in dv if r["esp_acima_10"]]
+    gen_a = [curto(r["freguesia"]) for r in dv if r["gen_acima_20"]]
+    m["div_freg_esp"] = lista_pt(esp_a) if esp_a else "nenhuma"
+    m["div_freg_gen"] = lista_pt(gen_a) if gen_a else "nenhuma"
+    m["div_n_esp"], m["div_n_gen"] = str(len(esp_a)), str(len(gen_a))
+    nv = x["novas"]
+    m["nov_n"], m["nov_pct"] = inteiro(nv["cidade"]["novas"]), pct(nv["cidade"]["pct"] / 100)
+    mx, mn = max(nv["por_freguesia"], key=lambda r: r["pct"]), min(nv["por_freguesia"], key=lambda r: r["pct"])
+    m["nov_max_f"], m["nov_max_p"] = curto(mx["freguesia"]), pct(mx["pct"] / 100)
+    m["nov_min_f"], m["nov_min_p"] = curto(mn["freguesia"]), pct(mn["pct"] / 100)
+    cp = x["copa"]
+    m["copa_cid"], m["copa_cob"] = pct(cp["cidade_pct"] / 100), pct(cp["cobertura_dados_pct"] / 100, 0)
+    m["copa_r_baixa"], m["copa_r_media"], m["copa_r_alta"] = (pct(v / 100, 0) for v in cp["ruas_pct"])
+    m["copa_km_baixa"] = decimal(cp["ruas_km"][0], 0)
+    pob = min(cp["por_freguesia"], key=lambda r: r["copa_pct"])
+    m["copa_pior_f"], m["copa_pior_p"] = curto(pob["freguesia"]), pct(pob["copa_pct"] / 100)
+    m["Copa_pior_f"] = m["copa_pior_f"]
+    m["copa_cob_baixa"] = ", ".join(curto(r["freguesia"]) + " " + pct(r["cobertura_dados_pct"] / 100, 0) for r in cp["por_freguesia"] if r["cobertura_dados_pct"] < 95)
+    eq = x["equipamentos"]["por_tipo"]
+    tot = sum(v["n"] for v in eq.values())
+    sem = sum(v["sem_arvore"] for v in eq.values())
+    m["eq_n"], m["eq_sem"], m["eq_raio"] = inteiro(tot), inteiro(sem), str(x["equipamentos"]["raio"])
+    m["eq_esc_n"], m["eq_esc_sem"] = str(eq["Escola"]["n"]), str(eq["Escola"]["sem_arvore"])
+    m["eq_hosp_n"], m["eq_hosp_sem"] = str(eq["Hospital"]["n"]), str(eq["Hospital"]["sem_arvore"])
+    m["eq_abaixo10"] = str(sum(v["abaixo_10"] for v in eq.values()))
+    m["n_casos"] = str(len(x["casos"]))
+    from html import escape
+    m["lista_casos"] = "<ul class=\"casos\">" + "".join(
+        f'<li><a href="../casos/{escape(c["slug"])}/">{escape(c["titulo"])}</a> <span>{c["ano"]}</span></li>' for c in sorted(x["casos"], key=lambda c: -c["ano"])) + "</ul>"
     return m
 
 
 def renderizar(d):
+    if "extras" not in d:
+        juntar_extras(d)
     t = (AQUI / "template.html").read_text(encoding="utf-8")
     m = numeros(d)
+    t = re.sub(r"(\d) %", lambda x: x.group(1) + NBSP + "%", t)  # «30 %» nunca parte em fim de linha
     t = re.sub(r"\{\{(\w+)\}\}", lambda x: m[x.group(1)], t)           # KeyError = placeholder sem dado: falha alto
     dados = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t = (t.replace("__NAV__", nav.get_nav("arvores/", depth=1, menu="barra", rodape="leitura",
@@ -111,6 +166,16 @@ def renderizar(d):
          .replace("__JS__", (AQUI / "atlas.js").read_text(encoding="utf-8"))
          .replace("__DADOS__", dados))
     return carto.aplicar_chave(t)
+
+
+def juntar_extras(d):
+    """Junta `saida/extras.json` (sem o mosaico das ruas, 1,3 MB, que só o mapa de copa usaria)."""
+    f = AQUI / "saida" / "extras.json"
+    if f.exists():
+        x = json.loads(f.read_text(encoding="utf-8"))
+        x["copa"].pop("ruas", None)
+        d["extras"] = x
+    return d
 
 
 def main():
