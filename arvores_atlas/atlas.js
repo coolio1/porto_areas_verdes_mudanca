@@ -9,6 +9,23 @@
 
   // ---- cores (tokens do site + uma cor por género em destaque) ----
   var VERDE = '#0B5232', PALIDO = '#AFBBB3', TINTA = '#1B2420';
+  var FORMA_GEN = { Pinus: 'conica', Cedrus: 'conica', Abies: 'conica', Picea: 'conica', Araucaria: 'conica',
+    Phoenix: 'palma', Washingtonia: 'palma', Trachycarpus: 'palma', Butia: 'palma', Chamaerops: 'palma', Cycas: 'palma',
+    Populus: 'colunar', Cupressus: 'colunar', Taxus: 'colunar', Thuja: 'colunar',
+    Camellia: 'arbusto', Magnolia: 'arbusto', Laurus: 'arbusto', Prunus: 'arbusto', Citrus: 'arbusto', Nerium: 'arbusto',
+    Quercus: 'ampla', Platanus: 'ampla', Tilia: 'ampla', Ulmus: 'ampla', Celtis: 'ampla', Fraxinus: 'ampla', Ficus: 'ampla' };
+  var TRONCO = '#6B4F3A';
+  function iconeSVG(forma, cor) {
+    var c = 'fill="' + cor + '"', t = 'fill="' + TRONCO + '"', f;
+    if (forma === 'conica') f = '<rect x="11" y="19" width="2" height="3" ' + t + '/><path d="M12 2 18.5 11H15l5 7H4l5-7H5.5z" ' + c + '/>';
+    else if (forma === 'palma') f = '<path d="M11 22q.6-8 1-12h1q-.4 4 0 12z" ' + t + '/><path d="M12 10Q5 4 2 9q5-3 10 1zM12 10q7-6 10-1-5-3-10 1zM12 10Q8 2 5 3q5 0 7 7zM12 10q4-8 7-7-5 0-7 7z" ' + c + '/>';
+    else if (forma === 'colunar') f = '<rect x="11" y="18" width="2" height="4" ' + t + '/><ellipse cx="12" cy="10" rx="3.6" ry="9" ' + c + '/>';
+    else if (forma === 'arbusto') f = '<rect x="11" y="16" width="2" height="5" ' + t + '/><ellipse cx="12" cy="12" rx="8.5" ry="5.5" ' + c + '/>';
+    else if (forma === 'ampla') f = '<rect x="11" y="15" width="2" height="7" ' + t + '/><ellipse cx="12" cy="10" rx="9.5" ry="7" ' + c + '/>';
+    else f = '<rect x="11" y="14" width="2" height="8" ' + t + '/><circle cx="12" cy="9" r="6.5" ' + c + '/>';
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + f + '</svg>';
+  }
+  function formaGenero(g) { return FORMA_GEN[g] || 'redonda'; }
   var COR_GEN = { Quercus: '#8B5E34', Acer: '#A8324F', Platanus: '#6F9B2E', Pinus: '#1E6B8A', Populus: '#7A6BB0', Camellia: '#D9689A' };
   var COR_INV = '#A8324F';
   var INVASORAS = D.invasoras;                         // espécies do anexo II do Decreto-Lei 92/2019 presentes no inventário
@@ -46,7 +63,7 @@
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     var movelAgora = window.innerWidth <= 820;
-    var topo = movelAgora ? 100 : 118, fundo = 28;      // margens para o contador com a barra de filtros, e para a borda
+    var topo = movelAgora ? 56 : 78, fundo = 28;      // margens para o contador e para a borda
     var s = Math.min((W - 48) / O.largura, (H - topo - fundo - 24) / O.altura);
     var mudou = !vista0;
     vista0 = { s: s, cx: O.largura / 2, cy: O.altura / 2 - (fundo - topo) / (2 * s) };
@@ -331,7 +348,7 @@
     var n = estado.nome, h = '';
     if (n === 'genero') {
       var g = estado.arg, tot = 0, cnt = 0; esp.forEach(function (e, j) { if (genNomes[espGen[j]] === g) cnt += e.n; tot += e.n; });
-      h = '<h4>Género <i>' + g + '</i></h4><ul><li><span class="sw" style="background:' + COR_GEN[g] + '"></span><span>' + g + '</span><span class="v">' + fmt(cnt) + '</span></li>' +
+      h = '<h4>Género <i>' + g + '</i></h4><ul><li>' + iconeSVG(formaGenero(g), COR_GEN[g]) + '<span>' + g + '</span><span class="v">' + fmt(cnt) + '</span></li>' +
         '<li><span class="sw" style="background:' + PALIDO + '"></span><span>Outros géneros</span><span class="v">' + fmt(tot - cnt) + '</span></li></ul>';
     } else if (n === 'freguesias') {
       h = '';
@@ -372,7 +389,7 @@
     dl.innerHTML = h;
     esp.slice(0, 14).forEach(function (e, j) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.setAttribute('aria-pressed', 'false');
-      bt.innerHTML = escapar(e.comum.split(';')[0]) + ' <span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
+      var gn = e.nome.split(' ')[0]; bt.innerHTML = iconeSVG(formaGenero(gn), COR_GEN[gn] || '#3E9467') + '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
       bt.onclick = function () { definirEsp(selEsp === j ? -1 : j); };
       boxChips.appendChild(bt);
     });
@@ -381,7 +398,6 @@
     selEsp = j;
     Array.prototype.forEach.call(boxChips.children, function (c, q) { c.setAttribute('aria-pressed', String(q === j)); });
     elEsp.value = j >= 0 ? rotuloEsp(j) : ''; elEsp.classList.toggle('on', j >= 0); elEspX.hidden = j < 0;
-    if (j >= 0 && fecharJanelas) fecharJanelas('');
     recalcular(); desenhar();
   }
   function lerEsp() {
@@ -392,7 +408,7 @@
     if (j !== undefined) definirEsp(j);
   }
   elEsp.addEventListener('change', lerEsp);
-  elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); fecharJanelas(''); elEsp.blur(); } });
+  elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); elEsp.blur(); } });
   elEsp.addEventListener('input', function () { if (rotEsp[elEsp.value.trim().toLowerCase()] !== undefined) lerEsp(); else if (!elEsp.value) lerEsp(); });
   elEspX.onclick = function () { definirEsp(-1); };
 
@@ -443,25 +459,16 @@
     return a === 0 ? 'até ' + hi.split('-')[1] + ' anos' : lo + '–' + hi.split('-')[1] + ' anos';
   }
   function resumoFiltros() {
-    var ni = nomeIdades(), ev = $('fb-esp-v'), iv = $('fb-ida-v');
-    ev.textContent = selEsp >= 0 ? (esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) : 'todas';
-    iv.textContent = ni || 'todas';
-    $('fb-esp').classList.toggle('on', selEsp >= 0); $('f-esp-x').hidden = selEsp < 0;
-    $('fb-ida').classList.toggle('on', !!ni); $('i-tudo').hidden = !ni;
+    var ni = nomeIdades(), fe = $('ff-esp'), fi = $('ff-ida');
+    fe.hidden = selEsp < 0; fi.hidden = !ni;
+    if (selEsp >= 0) fe.innerHTML = escapar(esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) + ' <span aria-hidden="true">×</span>';
+    if (ni) fi.innerHTML = escapar(ni) + ' <span aria-hidden="true">×</span>';
+    fe.setAttribute('aria-label', 'Tirar o filtro de espécie'); fi.setAttribute('aria-label', 'Tirar o filtro de idade');
+    $('filtros').hidden = selEsp < 0 && !ni;
+    $('f-esp-x').hidden = selEsp < 0; $('i-tudo').hidden = !ni;
   }
-  var janelas = [['fb-esp-b', 'pop-esp'], ['fb-ida-b', 'pop-ida']];
-  function fecharJanelas(menos) {
-    janelas.forEach(function (j) { if (j[1] === menos) return; $(j[1]).hidden = true; $(j[0]).setAttribute('aria-expanded', 'false'); });
-  }
-  janelas.forEach(function (j) {
-    $(j[0]).onclick = function () {
-      var p = $(j[1]), abrir = p.hidden; fecharJanelas(abrir ? j[1] : ''); p.hidden = !abrir; this.setAttribute('aria-expanded', String(abrir));
-      if (abrir && j[1] === 'pop-esp') elEsp.focus();
-    };
-  });
-  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.fbar')) fecharJanelas(''); });
-  $('fbar').addEventListener('keydown', function (e) { if (e.key === 'Escape') { var b = e.target.closest('.fb') && e.target.closest('.fb').querySelector('.fb__b'); fecharJanelas(''); if (b) b.focus(); } });
-
+  $('ff-esp').onclick = function () { definirEsp(-1); };
+  $('ff-ida').onclick = function () { $('i-tudo').click(); };
   // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
   var elPalco = $('palco'), elGraf = $('graf');
   function pc(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' %'; }
@@ -568,10 +575,12 @@
     vistaDe[pi] = 0;
     if (!ps.length) return;
     var nav = document.createElement('div'); nav.className = 'vistas'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Vistas desta prancha');
+    var tit = document.createElement('span'); tit.className = 'vistas__t'; nav.appendChild(tit);
+    var pts = document.createElement('span'); pts.className = 'dots'; nav.appendChild(pts);
     ps.forEach(function (p, k) {
-      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.textContent = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-pressed', 'false');
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.title = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-label', bt.title); bt.setAttribute('aria-pressed', 'false');
       bt.onclick = function () { ir(pi, k); };
-      nav.appendChild(bt);
+      pts.appendChild(bt);
     });
     parte.insertBefore(nav, ps[0]);
   });
@@ -597,8 +606,19 @@
     if (i > 0) a.innerHTML = '<span aria-hidden="true">←</span> ' + escapar(rotuloSeq(seq[i - 1]));
     if (i < seq.length - 1) s.innerHTML = escapar(rotuloSeq(seq[i + 1])) + ' <span aria-hidden="true">→</span>';
   }
+  var passoGen = document.querySelector('.passo[data-estado="genero"]'), generoActual = 'Quercus';
+  function escolherGenero(g) {
+    generoActual = g;
+    Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === g)); });
+    Array.prototype.forEach.call(passoGen.querySelectorAll('.sub'), function (q) { q.hidden = q.dataset.g !== g; });
+    activar(passoGen);
+  }
+  if (passoGen) Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) {
+    var g = b.dataset.g; b.querySelector('.ico-l').innerHTML = iconeSVG(formaGenero(g), COR_GEN[g]);
+    b.onclick = function () { escolherGenero(g); };
+  });
   function activar(p) {
-    var novo = { nome: p.dataset.estado, arg: p.dataset.arg || null };
+    var novo = { nome: p.dataset.estado, arg: p === passoGen ? generoActual : (p.dataset.arg || null) };
     if (novo.nome === estado.nome && novo.arg === estado.arg) return;
     estado = novo; if (estado.nome !== 'classif') fecharFicha();
     legenda(); mostrarGraf(); recalcular(); desenhar();
@@ -611,8 +631,9 @@
     tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === pi)); t.tabIndex = i === pi ? 0 : -1; });
     Array.prototype.forEach.call(partes[pi].querySelectorAll('.passo'), function (p, i) { p.classList.toggle('on', i === k); });
     Array.prototype.forEach.call(partes[pi].querySelectorAll('.vista'), function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
+    var vt = partes[pi].querySelector('.vistas__t'); if (vt && ps.length) vt.textContent = ps[k].dataset.r + ' · ' + (k + 1) + ' de ' + ps.length;
     parteActual = pi; vistaActual = k; actualizarNav();
-    if (ps.length) { ps[k].scrollTop = 0; activar(ps[k]); }
+    if (ps.length) { ps[k].scrollTop = 0; if (ps[k] === passoGen) escolherGenero(generoActual); else activar(ps[k]); }
     if (!semHash && history.replaceState) history.replaceState(null, '', '#p' + (pi + 1) + (ps.length ? 'v' + (k + 1) : ''));
   }
   tabs.forEach(function (t, i) {

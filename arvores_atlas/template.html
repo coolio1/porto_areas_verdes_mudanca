@@ -22,29 +22,6 @@ __NAV__
       <button type="button" id="z-menos" aria-label="Afastar">−</button>
       <button type="button" id="z-reset" aria-label="Ver o concelho todo">⌂</button>
     </div>
-    <div class="fbar" id="fbar" role="group" aria-label="Filtros do mapa">
-      <div class="fb" id="fb-esp">
-        <button type="button" class="fb__b" id="fb-esp-b" aria-expanded="false" aria-controls="pop-esp"><span class="fb__r">Espécie</span><span class="fb__v" id="fb-esp-v">todas</span></button>
-        <button type="button" class="fb__x" id="f-esp-x" aria-label="Limpar o filtro de espécie" hidden>×</button>
-        <div class="pop" id="pop-esp" role="dialog" aria-label="Filtrar por espécie" hidden>
-          <label for="f-esp">Procurar uma das {{n_esp}} espécies</label>
-          <input id="f-esp" type="search" list="l-esp" placeholder="plátano, sobreiro, Quercus…" autocomplete="off" spellcheck="false">
-          <datalist id="l-esp"></datalist>
-          <p class="pop__n">Escreva e escolha na lista. As mais comuns estão na prancha I, vista «Espécies».</p>
-        </div>
-      </div>
-      <div class="fb" id="fb-ida">
-        <button type="button" class="fb__b" id="fb-ida-b" aria-expanded="false" aria-controls="pop-ida"><span class="fb__r">Idade</span><span class="fb__v" id="fb-ida-v">todas</span></button>
-        <button type="button" class="fb__x" id="i-tudo" aria-label="Limpar o filtro de idade" hidden>×</button>
-        <div class="pop" id="pop-ida" role="dialog" aria-label="Filtrar por idade estimada" hidden>
-          <div class="idades" id="idades">
-            <div class="idades__titulo"><span id="i-tit">Idade estimada, em anos</span></div>
-            <div class="idades__barras" id="i-barras"></div>
-            <div class="idades__dica">Toque numa barra, ou arraste sobre várias.</div>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="graf-vista" id="graf" aria-live="polite"></div>
     <div class="dica" id="dica" role="status" hidden></div>
     <div class="ficha" id="ficha" hidden></div>
@@ -60,6 +37,12 @@ __NAV__
       <button type="button" role="tab" data-parte="5"><b>V</b>Fontes</button>
     </div>
 
+    <div class="filtros" id="filtros" hidden role="status" aria-live="polite">
+      <span class="filtros__r" id="filtros-r">Filtros</span>
+      <button type="button" class="ff" id="ff-esp" hidden></button>
+      <button type="button" class="ff" id="ff-ida" hidden></button>
+    </div>
+
     <div class="corpo" id="corpo">
 
     <section class="parte" id="parte-1" aria-labelledby="t1">
@@ -72,13 +55,25 @@ __NAV__
       </div>
       <div class="passo" data-r="Espécies" data-estado="especies">
         <h2>{{n_esp}} espécies. <em>Escolha uma.</em></h2>
-        <p>Uma <dfn>espécie</dfn> é cada tipo de árvore (o sobreiro, a cameleira, o plátano). A mais numerosa é a cameleira-do-Japão (<i>Camellia japonica</i>), com {{n_camelia}} exemplares. Toque numa das mais comuns para a isolar no mapa, ou procure qualquer uma das {{n_esp}} no filtro «Espécie».</p>
+        <p>Uma <dfn>espécie</dfn> é cada tipo de árvore (o sobreiro, a cameleira, o plátano). A mais numerosa é a cameleira-do-Japão (<i>Camellia japonica</i>), com {{n_camelia}} exemplares. Toque numa das mais comuns para a isolar em todas as vistas do mapa, ou procure qualquer uma das {{n_esp}}.</p>
+        <div class="campo">
+          <label for="f-esp">Procurar uma espécie</label>
+          <div class="campo__l">
+            <input id="f-esp" type="search" list="l-esp" placeholder="plátano, sobreiro, Quercus…" autocomplete="off" spellcheck="false">
+            <button type="button" class="campo__x" id="f-esp-x" aria-label="Limpar o filtro de espécie" hidden>×</button>
+          </div>
+          <datalist id="l-esp"></datalist>
+        </div>
         <div class="chips" id="chips-especies"></div>
       </div>
       <div class="passo" data-r="Idades" data-estado="idades">
-        <h2>Quantos anos têm?</h2>
+        <h2>Quantos anos <em>têm?</em></h2>
         <p>O inventário não regista o ano em que cada árvore foi plantada, só uma <dfn>classe de idade</dfn> estimada, de dez em dez anos. {{pct_ate40}} das árvores têm até 40 anos: a floresta do Porto é jovem.</p>
-        <p>O filtro «Idade», no fundo do mapa, mostra quantas árvores há em cada classe. Toque numa barra para esconder ou mostrar essa idade, ou arraste sobre várias para ficar só com esse intervalo.</p>
+        <div class="idades" id="idades">
+          <div class="idades__titulo"><span id="i-tit">Idade estimada, em anos</span><button type="button" class="idades__x" id="i-tudo" hidden>Mostrar todas</button></div>
+          <div class="idades__barras" id="i-barras"></div>
+          <div class="idades__dica">Toque numa barra para a esconder ou mostrar, ou arraste sobre várias para ficar só com esse intervalo. O mapa mostra as idades escolhidas em todas as vistas.</div>
+        </div>
       </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="cidade">
         <div class="rot">Em três números</div>
@@ -96,29 +91,32 @@ __NAV__
         <h2 id="t2">Seis géneros <em>fazem a floresta</em></h2>
         <p>Seis <dfn>géneros</dfn> (grupos de espécies aparentadas: o género <i>Quercus</i> junta o carvalho e o sobreiro) fazem {{pct_seis}} das árvores do Porto.</p>
       </div>
-      <div class="passo" data-r="Carvalhos" data-estado="genero" data-arg="Quercus">
-        <h3>{{n_Quercus}} carvalhos e sobreiros</h3>
-        <p>O género <i>Quercus</i> é o mais numeroso: {{pct_Quercus}} do inventário. Só {{rua_Quercus}} estão a menos de 15 m de uma rua: a maioria fica longe do passeio.</p>
-      </div>
-      <div class="passo" data-r="Bordos" data-estado="genero" data-arg="Acer">
-        <h3>{{n_Acer}} bordos</h3>
-        <p>Os bordos (<i>Acer</i>) são {{pct_Acer}} de todas as árvores, mas são o género mais comum <em>nas ruas</em>: o Plano de Arborização contou 15,9 % das árvores de rua em 2021.<sup><a href="#nota-plano">1</a></sup> Duas medidas, dois universos: aqui entram também parques e jardins. {{rua_Acer}} dos bordos estão a menos de 15 m de uma rua.</p>
-      </div>
-      <div class="passo" data-r="Plátanos" data-estado="genero" data-arg="Platanus">
-        <h3>{{n_Platanus}} plátanos</h3>
-        <p>O género <i>Platanus</i> ({{pct_Platanus}}) é o terceiro mais numeroso. Nas ruas, o Plano apontava 8,7 % em 2021.<sup><a href="#nota-plano">1</a></sup> {{rua_Platanus}} dos plátanos de hoje estão a menos de 15 m de uma rua.</p>
-      </div>
-      <div class="passo" data-r="Pinheiros" data-estado="genero" data-arg="Pinus">
-        <h3>{{n_Pinus}} pinheiros</h3>
-        <p>Os pinheiros (<i>Pinus</i>, {{pct_Pinus}}) estão sobretudo longe das ruas: só {{rua_Pinus}} ficam a menos de 15 m de uma. Não estão entre os onze géneros mais comuns nas ruas segundo o Plano.<sup><a href="#nota-plano">1</a></sup></p>
-      </div>
-      <div class="passo" data-r="Choupos" data-estado="genero" data-arg="Populus">
-        <h3>{{n_Populus}} choupos</h3>
-        <p>Os choupos (<i>Populus</i>, {{pct_Populus}}) estão sobretudo num só sítio. {{freg_Populus}} concentra {{freg_pct_Populus}} dos choupos do Porto.</p>
-      </div>
-      <div class="passo" data-r="Cameleiras" data-estado="genero" data-arg="Camellia">
-        <h3>{{n_Camellia}} cameleiras</h3>
-        <p>Com {{pct_Camellia}} do inventário, as cameleiras (<i>Camellia</i>) são o sexto género. Só {{rua_Camellia}} estão a menos de 15 m de uma rua.</p>
+      <div class="passo" data-r="Seis géneros" data-estado="genero" data-arg="Quercus">
+        <div class="gsel" role="group" aria-label="Escolha um género"><button type="button" class="gsel__b" data-g="Quercus" aria-pressed="false"><span class="ico-l"></span>Carvalhos</button><button type="button" class="gsel__b" data-g="Acer" aria-pressed="false"><span class="ico-l"></span>Bordos</button><button type="button" class="gsel__b" data-g="Platanus" aria-pressed="false"><span class="ico-l"></span>Plátanos</button><button type="button" class="gsel__b" data-g="Pinus" aria-pressed="false"><span class="ico-l"></span>Pinheiros</button><button type="button" class="gsel__b" data-g="Populus" aria-pressed="false"><span class="ico-l"></span>Choupos</button><button type="button" class="gsel__b" data-g="Camellia" aria-pressed="false"><span class="ico-l"></span>Cameleiras</button></div>
+        <div class="sub" data-g="Quercus">
+          <h3>{{n_Quercus}} carvalhos e sobreiros</h3>
+          <p>O género <i>Quercus</i> é o mais numeroso: {{pct_Quercus}} do inventário. Só {{rua_Quercus}} estão a menos de 15 m de uma rua: a maioria fica longe do passeio.</p>
+        </div>
+        <div class="sub" data-g="Acer">
+          <h3>{{n_Acer}} bordos</h3>
+          <p>Os bordos (<i>Acer</i>) são {{pct_Acer}} de todas as árvores, mas são o género mais comum <em>nas ruas</em>: o Plano de Arborização contou 15,9 % das árvores de rua em 2021.<sup><a href="#nota-plano">1</a></sup> Duas medidas, dois universos: aqui entram também parques e jardins. {{rua_Acer}} dos bordos estão a menos de 15 m de uma rua.</p>
+        </div>
+        <div class="sub" data-g="Platanus">
+          <h3>{{n_Platanus}} plátanos</h3>
+          <p>O género <i>Platanus</i> ({{pct_Platanus}}) é o terceiro mais numeroso. Nas ruas, o Plano apontava 8,7 % em 2021.<sup><a href="#nota-plano">1</a></sup> {{rua_Platanus}} dos plátanos de hoje estão a menos de 15 m de uma rua.</p>
+        </div>
+        <div class="sub" data-g="Pinus">
+          <h3>{{n_Pinus}} pinheiros</h3>
+          <p>Os pinheiros (<i>Pinus</i>, {{pct_Pinus}}) estão sobretudo longe das ruas: só {{rua_Pinus}} ficam a menos de 15 m de uma. Não estão entre os onze géneros mais comuns nas ruas segundo o Plano.<sup><a href="#nota-plano">1</a></sup></p>
+        </div>
+        <div class="sub" data-g="Populus">
+          <h3>{{n_Populus}} choupos</h3>
+          <p>Os choupos (<i>Populus</i>, {{pct_Populus}}) estão sobretudo num só sítio. {{freg_Populus}} concentra {{freg_pct_Populus}} dos choupos do Porto.</p>
+        </div>
+        <div class="sub" data-g="Camellia">
+          <h3>{{n_Camellia}} cameleiras</h3>
+          <p>Com {{pct_Camellia}} do inventário, as cameleiras (<i>Camellia</i>) são o sexto género. Só {{rua_Camellia}} estão a menos de 15 m de uma rua.</p>
+        </div>
       </div>
       <div class="passo" data-r="Géneros nas ruas" data-estado="barras">
         <h3>Todas as árvores e só as de rua</h3>

@@ -36,16 +36,16 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 #mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -3px; }
 #mapa:active { cursor: grabbing; }
 .palco > * { font-family: var(--a-sans); }
-.palco.graf #mapa, .palco.graf .contador, .palco.graf .fbar, .palco.graf .zoom, .palco.graf .legenda, .palco.graf .ficha, .palco.graf .dica { visibility: hidden; }
+.palco.graf #mapa, .palco.graf .contador, .palco.graf .zoom, .palco.graf .legenda, .palco.graf .ficha, .palco.graf .dica { visibility: hidden; }
 
 .contador { position: absolute; top: 1rem; left: 1.2rem; z-index: 2; font-size: .95rem; color: var(--a-suave); pointer-events: none; }
 .contador b { font-size: 2.1rem; font-weight: 700; color: var(--a-tinta); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 
-.legenda { position: absolute; top: 7.6rem; left: 1.2rem; z-index: 2; width: min(19rem, calc(100% - 2rem)); max-height: calc(100% - 9rem); overflow: auto;
+.legenda { position: absolute; top: 4.4rem; left: 1.2rem; z-index: 2; width: min(19rem, calc(100% - 2rem)); max-height: calc(100% - 6rem); overflow: auto;
   background: var(--a-papel); border: 1px solid var(--a-tinta); padding: .65rem .8rem; font-size: .8rem; line-height: 1.35; }
 .legenda h4 { margin: 0 0 .4rem; font-size: .8rem; font-weight: 700; }
 .legenda ul { list-style: none; margin: 0; padding: 0; }
-.legenda li { display: grid; grid-template-columns: .85rem 1fr auto; gap: .45rem; align-items: center; padding: .12rem 0; }
+.legenda li { display: grid; grid-template-columns: 1.1rem 1fr auto; gap: .45rem; align-items: center; padding: .12rem 0; }
 .legenda .sw { width: .85rem; height: .85rem; border-radius: 50%; display: block; }
 .legenda .sw--q { border-radius: 0; }
 .legenda .v { color: var(--a-suave); white-space: nowrap; font-family: var(--a-mono); font-size: .74rem; }
@@ -56,29 +56,9 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 .zoom button { width: 2.5rem; height: 2.5rem; border: 0; background: transparent; color: var(--a-tinta); font: 600 1.15rem/1 var(--a-sans); cursor: pointer; }
 .zoom button + button { border-top: 1px solid var(--a-tinta); }
 .zoom button:hover { background: var(--a-pale); }
-.zoom button:focus-visible, .idades button:focus-visible, .chip:focus-visible, .partes button:focus-visible, .vista:focus-visible, .fb button:focus-visible, .pop input:focus-visible { outline: 2px solid var(--a-verde); outline-offset: 2px; }
+.zoom button:focus-visible, .idades button:focus-visible, .chip:focus-visible, .partes button:focus-visible, .vista:focus-visible, .ff:focus-visible, .campo input:focus-visible, .gsel__b:focus-visible, .campo__x:focus-visible, .idades__x:focus-visible { outline: 2px solid var(--a-verde); outline-offset: 2px; }
 
 /* ---- filtros: barra recolhida sob o contador; cada filtro abre numa janela só ao clicar ---- */
-.fbar { position: absolute; top: 3.9rem; left: 1.2rem; z-index: 5; display: flex; gap: .5rem; font-family: var(--a-sans); }
-.fb { position: relative; display: flex; }
-.fb__b { display: flex; align-items: baseline; gap: .5rem; border: 1px solid var(--a-tinta); background: var(--a-papel); color: var(--a-tinta); padding: .42rem .75rem; font: 600 .82rem/1.2 var(--a-sans); cursor: pointer; max-width: 15rem; }
-.fb__b:hover { background: var(--a-pale); }
-.fb__b[aria-expanded="true"] { background: var(--a-tinta); color: #fff; }
-.fb__r { flex: none; }
-.fb__v { font: 400 .76rem var(--a-mono); color: var(--a-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fb__b[aria-expanded="true"] .fb__v { color: #CFE3D8; }
-.fb.on .fb__b { border-color: var(--a-verde); background: var(--a-verde); color: #fff; }
-.fb.on .fb__v { color: #DCEBE2; }
-.fb.on .fb__b:hover { background: #0E6640; }
-.fb__x { border: 1px solid var(--a-verde); border-left: 0; background: var(--a-papel); color: var(--a-verde); width: 2rem; font-size: 1.15rem; line-height: 1; cursor: pointer; }
-.fb__x:hover { background: var(--a-pale); }
-.fb__x[hidden] { display: none; }
-.pop { position: absolute; top: calc(100% + .4rem); left: 0; width: min(26rem, 84vw); background: var(--a-papel); border: 1px solid var(--a-tinta); box-shadow: 0 .6rem 1.6rem rgba(27, 36, 32, .16); padding: .8rem .9rem .85rem; }
-.pop[hidden] { display: none; }
-.pop label { display: block; font: .72rem var(--a-mono); color: var(--a-suave); margin-bottom: .4rem; }
-.pop input { width: 100%; box-sizing: border-box; border: 1px solid var(--a-tinta); background: #fff; padding: .5rem .6rem; font: .92rem var(--a-sans); color: var(--a-tinta); border-radius: 0; -webkit-appearance: none; appearance: none; }
-.pop input::-webkit-search-cancel-button { display: none; }
-.pop__n { margin: .5rem 0 0; font: .74rem/1.45 var(--a-sans); color: var(--a-suave); }
 .idades__titulo { display: flex; justify-content: space-between; align-items: baseline; font: .72rem var(--a-mono); color: var(--a-suave); margin-bottom: .45rem; }
 .idades__barras { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; align-items: end; touch-action: none; user-select: none; -webkit-user-select: none; }
 .idades__dica { margin-top: .45rem; font: .68rem var(--a-mono); color: var(--a-suave); }
@@ -143,10 +123,13 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 .corpo { flex: 1; min-height: 0; min-width: 0; position: relative; }
 .parte { display: none; height: 100%; min-width: 0; flex-direction: column; padding: 0 clamp(1.1rem, 2.2vw, 1.6rem); box-sizing: border-box; }
 .parte.on { display: flex; }
-.vistas { flex: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: .9rem 0 .8rem; border-bottom: 1px solid var(--a-filete); font-family: var(--a-sans); }
-.vista { border: 1px solid var(--a-filete); background: var(--a-papel); color: var(--a-suave); padding: .3rem .6rem; font: 500 .78rem/1.2 var(--a-sans); cursor: pointer; }
-.vista:hover { border-color: var(--a-tinta); color: var(--a-tinta); }
-.vista[aria-pressed="true"] { background: var(--a-tinta); border-color: var(--a-tinta); color: #fff; }
+.vistas { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem 0 .75rem; border-bottom: 1px solid var(--a-filete); font-family: var(--a-sans); }
+.vistas__t { font: .72rem var(--a-mono); color: var(--a-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dots { display: flex; gap: .4rem; flex: none; align-items: center; }
+.vista { width: .62rem; height: .62rem; padding: 0; border: 1px solid var(--a-tinta); border-radius: 50%; background: transparent; cursor: pointer; position: relative; }
+.vista::after { content: ""; position: absolute; inset: -.4rem; }
+.vista:hover { background: var(--a-pale); }
+.vista[aria-pressed="true"] { background: var(--a-verde); border-color: var(--a-verde); transform: scale(1.35); }
 
 .vnav { flex: none; display: flex; justify-content: space-between; gap: .6rem; padding: .7rem 0 .9rem; border-top: 1px solid var(--a-filete); font-family: var(--a-sans); }
 .vnav button { border: 1px solid var(--a-tinta); background: var(--a-papel); color: var(--a-tinta); padding: .42rem .7rem; font: 600 .78rem/1.25 var(--a-sans); cursor: pointer; min-width: 0; }
@@ -209,19 +192,11 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
   .partes button { font-size: .68rem; padding: .4rem .05rem; }
   .partes button b { font-size: .64rem; }
   .parte { padding: 0 1rem; }
-  .vistas { flex-wrap: nowrap; overflow-x: auto; padding: .6rem 0 .55rem; scrollbar-width: none; }
-  .vistas::-webkit-scrollbar { display: none; }
-  .vista { flex: none; white-space: nowrap; padding: .35rem .65rem; }
+  .vistas { padding: .6rem 0 .55rem; }
   .passo { padding: 1rem 0 1.4rem; font-size: .98rem; }
   .contador { top: .6rem; left: .8rem; } .contador b { font-size: 1.4rem; }
   .zoom { top: .5rem; right: .5rem; } .zoom button { width: 2.2rem; height: 2.2rem; }
-  .fbar { top: 2.9rem; left: .6rem; right: 3.4rem; gap: .4rem; }
-  .fb { position: static; flex: 1 1 0; min-width: 0; }
-  .fb__b { flex: 1; min-width: 0; max-width: none; padding: .4rem .55rem; font-size: .78rem; }
-  .fb__v { font-size: .7rem; }
-  .pop { left: 0; right: 0; width: auto; }
-  .idades__dica { display: none; }
-  .legenda { top: 5.7rem; left: .6rem; width: auto; max-width: 15rem; padding: .35rem .5rem; font-size: .7rem; max-height: calc(100% - 7rem); }
+  .legenda { top: 3rem; left: .6rem; width: auto; max-width: 15rem; padding: .35rem .5rem; font-size: .7rem; max-height: calc(100% - 4rem); }
   .legenda h4, .legenda p { display: none; }
   .legenda li { padding: .05rem 0; }
   .ficha { right: .6rem; bottom: .6rem; }
@@ -238,6 +213,36 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 }
 @media (prefers-reduced-motion: reduce) { .idades .col, .partes button { transition: none; } }
 
+/* ---- filtros no painel (nunca sobre o mapa), selector de género, ícones de copa ---- */
+.filtros { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .55rem clamp(1.1rem, 2.2vw, 1.6rem); border-bottom: 1px solid var(--a-filete); font-family: var(--a-sans); }
+.filtros[hidden] { display: none; }
+.filtros__r { font: .72rem var(--a-mono); color: var(--a-suave); margin-right: .2rem; }
+.ff { border: 1px solid var(--a-verde); background: var(--a-verde); color: #fff; padding: .25rem .6rem; font: 600 .78rem/1.2 var(--a-sans); cursor: pointer; }
+.ff:hover { background: #0E6640; }
+.ff[hidden] { display: none; }
+.ico { width: 1.5rem; height: 1.5rem; flex: none; display: block; }
+.ico-l { display: inline-flex; }
+.gsel { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin: 0 0 1.1rem; }
+.gsel__b { display: flex; flex-direction: column; align-items: center; gap: .15rem; border: 1px solid var(--a-filete); background: var(--a-papel); padding: .45rem .2rem .4rem; font: 600 .76rem/1.2 var(--a-sans); color: var(--a-suave); cursor: pointer; }
+.gsel__b .ico { width: 2rem; height: 2rem; }
+.gsel__b:hover { border-color: var(--a-tinta); color: var(--a-tinta); }
+.gsel__b[aria-pressed="true"] { border-color: var(--a-tinta); background: var(--a-pale); color: var(--a-tinta); }
+.sub[hidden] { display: none; }
+.campo { margin: .3rem 0 .6rem; font-family: var(--a-sans); }
+.campo label { display: block; font: .72rem var(--a-mono); color: var(--a-suave); margin-bottom: .35rem; }
+.campo__l { display: flex; }
+.campo input { flex: 1; min-width: 0; box-sizing: border-box; border: 1px solid var(--a-tinta); background: #fff; padding: .5rem .6rem; font: .92rem var(--a-sans); color: var(--a-tinta); border-radius: 0; -webkit-appearance: none; appearance: none; }
+.campo input::-webkit-search-cancel-button { display: none; }
+.campo__x { border: 1px solid var(--a-tinta); border-left: 0; background: var(--a-papel); width: 2.2rem; font-size: 1.2rem; cursor: pointer; }
+.campo__x[hidden] { display: none; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; }
+.chip .ico { width: 1.25rem; height: 1.25rem; }
+.chip b { font-weight: 600; }
+.idades { margin: .8rem 0 0; font-family: var(--a-sans); }
+.idades__x { border: 1px solid var(--a-verde); background: var(--a-papel); color: var(--a-verde); font: 600 .72rem var(--a-sans); padding: .15rem .5rem; cursor: pointer; }
+.idades__x[hidden] { display: none; }
+.legenda .ico { width: 1.1rem; height: 1.1rem; }
+
 </style>
 </head>
 <body class="atlas-pagina">
@@ -252,29 +257,6 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
       <button type="button" id="z-mais" aria-label="Aproximar">+</button>
       <button type="button" id="z-menos" aria-label="Afastar">−</button>
       <button type="button" id="z-reset" aria-label="Ver o concelho todo">⌂</button>
-    </div>
-    <div class="fbar" id="fbar" role="group" aria-label="Filtros do mapa">
-      <div class="fb" id="fb-esp">
-        <button type="button" class="fb__b" id="fb-esp-b" aria-expanded="false" aria-controls="pop-esp"><span class="fb__r">Espécie</span><span class="fb__v" id="fb-esp-v">todas</span></button>
-        <button type="button" class="fb__x" id="f-esp-x" aria-label="Limpar o filtro de espécie" hidden>×</button>
-        <div class="pop" id="pop-esp" role="dialog" aria-label="Filtrar por espécie" hidden>
-          <label for="f-esp">Procurar uma das 343 espécies</label>
-          <input id="f-esp" type="search" list="l-esp" placeholder="plátano, sobreiro, Quercus…" autocomplete="off" spellcheck="false">
-          <datalist id="l-esp"></datalist>
-          <p class="pop__n">Escreva e escolha na lista. As mais comuns estão na prancha I, vista «Espécies».</p>
-        </div>
-      </div>
-      <div class="fb" id="fb-ida">
-        <button type="button" class="fb__b" id="fb-ida-b" aria-expanded="false" aria-controls="pop-ida"><span class="fb__r">Idade</span><span class="fb__v" id="fb-ida-v">todas</span></button>
-        <button type="button" class="fb__x" id="i-tudo" aria-label="Limpar o filtro de idade" hidden>×</button>
-        <div class="pop" id="pop-ida" role="dialog" aria-label="Filtrar por idade estimada" hidden>
-          <div class="idades" id="idades">
-            <div class="idades__titulo"><span id="i-tit">Idade estimada, em anos</span></div>
-            <div class="idades__barras" id="i-barras"></div>
-            <div class="idades__dica">Toque numa barra, ou arraste sobre várias.</div>
-          </div>
-        </div>
-      </div>
     </div>
     <div class="graf-vista" id="graf" aria-live="polite"></div>
     <div class="dica" id="dica" role="status" hidden></div>
@@ -291,6 +273,12 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
       <button type="button" role="tab" data-parte="5"><b>V</b>Fontes</button>
     </div>
 
+    <div class="filtros" id="filtros" hidden role="status" aria-live="polite">
+      <span class="filtros__r" id="filtros-r">Filtros</span>
+      <button type="button" class="ff" id="ff-esp" hidden></button>
+      <button type="button" class="ff" id="ff-ida" hidden></button>
+    </div>
+
     <div class="corpo" id="corpo">
 
     <section class="parte" id="parte-1" aria-labelledby="t1">
@@ -303,13 +291,25 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
       </div>
       <div class="passo" data-r="Espécies" data-estado="especies">
         <h2>343 espécies. <em>Escolha uma.</em></h2>
-        <p>Uma <dfn>espécie</dfn> é cada tipo de árvore (o sobreiro, a cameleira, o plátano). A mais numerosa é a cameleira-do-Japão (<i>Camellia japonica</i>), com 3184 exemplares. Toque numa das mais comuns para a isolar no mapa, ou procure qualquer uma das 343 no filtro «Espécie».</p>
+        <p>Uma <dfn>espécie</dfn> é cada tipo de árvore (o sobreiro, a cameleira, o plátano). A mais numerosa é a cameleira-do-Japão (<i>Camellia japonica</i>), com 3184 exemplares. Toque numa das mais comuns para a isolar em todas as vistas do mapa, ou procure qualquer uma das 343.</p>
+        <div class="campo">
+          <label for="f-esp">Procurar uma espécie</label>
+          <div class="campo__l">
+            <input id="f-esp" type="search" list="l-esp" placeholder="plátano, sobreiro, Quercus…" autocomplete="off" spellcheck="false">
+            <button type="button" class="campo__x" id="f-esp-x" aria-label="Limpar o filtro de espécie" hidden>×</button>
+          </div>
+          <datalist id="l-esp"></datalist>
+        </div>
         <div class="chips" id="chips-especies"></div>
       </div>
       <div class="passo" data-r="Idades" data-estado="idades">
-        <h2>Quantos anos têm?</h2>
+        <h2>Quantos anos <em>têm?</em></h2>
         <p>O inventário não regista o ano em que cada árvore foi plantada, só uma <dfn>classe de idade</dfn> estimada, de dez em dez anos. 83 % das árvores têm até 40 anos: a floresta do Porto é jovem.</p>
-        <p>O filtro «Idade», no fundo do mapa, mostra quantas árvores há em cada classe. Toque numa barra para esconder ou mostrar essa idade, ou arraste sobre várias para ficar só com esse intervalo.</p>
+        <div class="idades" id="idades">
+          <div class="idades__titulo"><span id="i-tit">Idade estimada, em anos</span><button type="button" class="idades__x" id="i-tudo" hidden>Mostrar todas</button></div>
+          <div class="idades__barras" id="i-barras"></div>
+          <div class="idades__dica">Toque numa barra para a esconder ou mostrar, ou arraste sobre várias para ficar só com esse intervalo. O mapa mostra as idades escolhidas em todas as vistas.</div>
+        </div>
       </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="cidade">
         <div class="rot">Em três números</div>
@@ -327,29 +327,32 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
         <h2 id="t2">Seis géneros <em>fazem a floresta</em></h2>
         <p>Seis <dfn>géneros</dfn> (grupos de espécies aparentadas: o género <i>Quercus</i> junta o carvalho e o sobreiro) fazem 42 % das árvores do Porto.</p>
       </div>
-      <div class="passo" data-r="Carvalhos" data-estado="genero" data-arg="Quercus">
-        <h3>8581 carvalhos e sobreiros</h3>
-        <p>O género <i>Quercus</i> é o mais numeroso: 12,0 % do inventário. Só 29 % estão a menos de 15 m de uma rua: a maioria fica longe do passeio.</p>
-      </div>
-      <div class="passo" data-r="Bordos" data-estado="genero" data-arg="Acer">
-        <h3>6106 bordos</h3>
-        <p>Os bordos (<i>Acer</i>) são 8,5 % de todas as árvores, mas são o género mais comum <em>nas ruas</em>: o Plano de Arborização contou 15,9 % das árvores de rua em 2021.<sup><a href="#nota-plano">1</a></sup> Duas medidas, dois universos: aqui entram também parques e jardins. 70 % dos bordos estão a menos de 15 m de uma rua.</p>
-      </div>
-      <div class="passo" data-r="Plátanos" data-estado="genero" data-arg="Platanus">
-        <h3>4338 plátanos</h3>
-        <p>O género <i>Platanus</i> (6,1 %) é o terceiro mais numeroso. Nas ruas, o Plano apontava 8,7 % em 2021.<sup><a href="#nota-plano">1</a></sup> 51 % dos plátanos de hoje estão a menos de 15 m de uma rua.</p>
-      </div>
-      <div class="passo" data-r="Pinheiros" data-estado="genero" data-arg="Pinus">
-        <h3>4131 pinheiros</h3>
-        <p>Os pinheiros (<i>Pinus</i>, 5,8 %) estão sobretudo longe das ruas: só 13 % ficam a menos de 15 m de uma. Não estão entre os onze géneros mais comuns nas ruas segundo o Plano.<sup><a href="#nota-plano">1</a></sup></p>
-      </div>
-      <div class="passo" data-r="Choupos" data-estado="genero" data-arg="Populus">
-        <h3>3449 choupos</h3>
-        <p>Os choupos (<i>Populus</i>, 4,8 %) estão sobretudo num só sítio. A união de freguesias de Aldoar, Foz do Douro e Nevogilde concentra 26 % dos choupos do Porto.</p>
-      </div>
-      <div class="passo" data-r="Cameleiras" data-estado="genero" data-arg="Camellia">
-        <h3>3198 cameleiras</h3>
-        <p>Com 4,5 % do inventário, as cameleiras (<i>Camellia</i>) são o sexto género. Só 32 % estão a menos de 15 m de uma rua.</p>
+      <div class="passo" data-r="Seis géneros" data-estado="genero" data-arg="Quercus">
+        <div class="gsel" role="group" aria-label="Escolha um género"><button type="button" class="gsel__b" data-g="Quercus" aria-pressed="false"><span class="ico-l"></span>Carvalhos</button><button type="button" class="gsel__b" data-g="Acer" aria-pressed="false"><span class="ico-l"></span>Bordos</button><button type="button" class="gsel__b" data-g="Platanus" aria-pressed="false"><span class="ico-l"></span>Plátanos</button><button type="button" class="gsel__b" data-g="Pinus" aria-pressed="false"><span class="ico-l"></span>Pinheiros</button><button type="button" class="gsel__b" data-g="Populus" aria-pressed="false"><span class="ico-l"></span>Choupos</button><button type="button" class="gsel__b" data-g="Camellia" aria-pressed="false"><span class="ico-l"></span>Cameleiras</button></div>
+        <div class="sub" data-g="Quercus">
+          <h3>8581 carvalhos e sobreiros</h3>
+          <p>O género <i>Quercus</i> é o mais numeroso: 12,0 % do inventário. Só 29 % estão a menos de 15 m de uma rua: a maioria fica longe do passeio.</p>
+        </div>
+        <div class="sub" data-g="Acer">
+          <h3>6106 bordos</h3>
+          <p>Os bordos (<i>Acer</i>) são 8,5 % de todas as árvores, mas são o género mais comum <em>nas ruas</em>: o Plano de Arborização contou 15,9 % das árvores de rua em 2021.<sup><a href="#nota-plano">1</a></sup> Duas medidas, dois universos: aqui entram também parques e jardins. 70 % dos bordos estão a menos de 15 m de uma rua.</p>
+        </div>
+        <div class="sub" data-g="Platanus">
+          <h3>4338 plátanos</h3>
+          <p>O género <i>Platanus</i> (6,1 %) é o terceiro mais numeroso. Nas ruas, o Plano apontava 8,7 % em 2021.<sup><a href="#nota-plano">1</a></sup> 51 % dos plátanos de hoje estão a menos de 15 m de uma rua.</p>
+        </div>
+        <div class="sub" data-g="Pinus">
+          <h3>4131 pinheiros</h3>
+          <p>Os pinheiros (<i>Pinus</i>, 5,8 %) estão sobretudo longe das ruas: só 13 % ficam a menos de 15 m de uma. Não estão entre os onze géneros mais comuns nas ruas segundo o Plano.<sup><a href="#nota-plano">1</a></sup></p>
+        </div>
+        <div class="sub" data-g="Populus">
+          <h3>3449 choupos</h3>
+          <p>Os choupos (<i>Populus</i>, 4,8 %) estão sobretudo num só sítio. A união de freguesias de Aldoar, Foz do Douro e Nevogilde concentra 26 % dos choupos do Porto.</p>
+        </div>
+        <div class="sub" data-g="Camellia">
+          <h3>3198 cameleiras</h3>
+          <p>Com 4,5 % do inventário, as cameleiras (<i>Camellia</i>) são o sexto género. Só 32 % estão a menos de 15 m de uma rua.</p>
+        </div>
       </div>
       <div class="passo" data-r="Géneros nas ruas" data-estado="barras">
         <h3>Todas as árvores e só as de rua</h3>
@@ -516,6 +519,23 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 
   // ---- cores (tokens do site + uma cor por género em destaque) ----
   var VERDE = '#0B5232', PALIDO = '#AFBBB3', TINTA = '#1B2420';
+  var FORMA_GEN = { Pinus: 'conica', Cedrus: 'conica', Abies: 'conica', Picea: 'conica', Araucaria: 'conica',
+    Phoenix: 'palma', Washingtonia: 'palma', Trachycarpus: 'palma', Butia: 'palma', Chamaerops: 'palma', Cycas: 'palma',
+    Populus: 'colunar', Cupressus: 'colunar', Taxus: 'colunar', Thuja: 'colunar',
+    Camellia: 'arbusto', Magnolia: 'arbusto', Laurus: 'arbusto', Prunus: 'arbusto', Citrus: 'arbusto', Nerium: 'arbusto',
+    Quercus: 'ampla', Platanus: 'ampla', Tilia: 'ampla', Ulmus: 'ampla', Celtis: 'ampla', Fraxinus: 'ampla', Ficus: 'ampla' };
+  var TRONCO = '#6B4F3A';
+  function iconeSVG(forma, cor) {
+    var c = 'fill="' + cor + '"', t = 'fill="' + TRONCO + '"', f;
+    if (forma === 'conica') f = '<rect x="11" y="19" width="2" height="3" ' + t + '/><path d="M12 2 18.5 11H15l5 7H4l5-7H5.5z" ' + c + '/>';
+    else if (forma === 'palma') f = '<path d="M11 22q.6-8 1-12h1q-.4 4 0 12z" ' + t + '/><path d="M12 10Q5 4 2 9q5-3 10 1zM12 10q7-6 10-1-5-3-10 1zM12 10Q8 2 5 3q5 0 7 7zM12 10q4-8 7-7-5 0-7 7z" ' + c + '/>';
+    else if (forma === 'colunar') f = '<rect x="11" y="18" width="2" height="4" ' + t + '/><ellipse cx="12" cy="10" rx="3.6" ry="9" ' + c + '/>';
+    else if (forma === 'arbusto') f = '<rect x="11" y="16" width="2" height="5" ' + t + '/><ellipse cx="12" cy="12" rx="8.5" ry="5.5" ' + c + '/>';
+    else if (forma === 'ampla') f = '<rect x="11" y="15" width="2" height="7" ' + t + '/><ellipse cx="12" cy="10" rx="9.5" ry="7" ' + c + '/>';
+    else f = '<rect x="11" y="14" width="2" height="8" ' + t + '/><circle cx="12" cy="9" r="6.5" ' + c + '/>';
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + f + '</svg>';
+  }
+  function formaGenero(g) { return FORMA_GEN[g] || 'redonda'; }
   var COR_GEN = { Quercus: '#8B5E34', Acer: '#A8324F', Platanus: '#6F9B2E', Pinus: '#1E6B8A', Populus: '#7A6BB0', Camellia: '#D9689A' };
   var COR_INV = '#A8324F';
   var INVASORAS = D.invasoras;                         // espécies do anexo II do Decreto-Lei 92/2019 presentes no inventário
@@ -553,7 +573,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     var movelAgora = window.innerWidth <= 820;
-    var topo = movelAgora ? 100 : 118, fundo = 28;      // margens para o contador com a barra de filtros, e para a borda
+    var topo = movelAgora ? 56 : 78, fundo = 28;      // margens para o contador e para a borda
     var s = Math.min((W - 48) / O.largura, (H - topo - fundo - 24) / O.altura);
     var mudou = !vista0;
     vista0 = { s: s, cx: O.largura / 2, cy: O.altura / 2 - (fundo - topo) / (2 * s) };
@@ -838,7 +858,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     var n = estado.nome, h = '';
     if (n === 'genero') {
       var g = estado.arg, tot = 0, cnt = 0; esp.forEach(function (e, j) { if (genNomes[espGen[j]] === g) cnt += e.n; tot += e.n; });
-      h = '<h4>Género <i>' + g + '</i></h4><ul><li><span class="sw" style="background:' + COR_GEN[g] + '"></span><span>' + g + '</span><span class="v">' + fmt(cnt) + '</span></li>' +
+      h = '<h4>Género <i>' + g + '</i></h4><ul><li>' + iconeSVG(formaGenero(g), COR_GEN[g]) + '<span>' + g + '</span><span class="v">' + fmt(cnt) + '</span></li>' +
         '<li><span class="sw" style="background:' + PALIDO + '"></span><span>Outros géneros</span><span class="v">' + fmt(tot - cnt) + '</span></li></ul>';
     } else if (n === 'freguesias') {
       h = '';
@@ -879,7 +899,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     dl.innerHTML = h;
     esp.slice(0, 14).forEach(function (e, j) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.setAttribute('aria-pressed', 'false');
-      bt.innerHTML = escapar(e.comum.split(';')[0]) + ' <span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
+      var gn = e.nome.split(' ')[0]; bt.innerHTML = iconeSVG(formaGenero(gn), COR_GEN[gn] || '#3E9467') + '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
       bt.onclick = function () { definirEsp(selEsp === j ? -1 : j); };
       boxChips.appendChild(bt);
     });
@@ -888,7 +908,6 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     selEsp = j;
     Array.prototype.forEach.call(boxChips.children, function (c, q) { c.setAttribute('aria-pressed', String(q === j)); });
     elEsp.value = j >= 0 ? rotuloEsp(j) : ''; elEsp.classList.toggle('on', j >= 0); elEspX.hidden = j < 0;
-    if (j >= 0 && fecharJanelas) fecharJanelas('');
     recalcular(); desenhar();
   }
   function lerEsp() {
@@ -899,7 +918,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     if (j !== undefined) definirEsp(j);
   }
   elEsp.addEventListener('change', lerEsp);
-  elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); fecharJanelas(''); elEsp.blur(); } });
+  elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); elEsp.blur(); } });
   elEsp.addEventListener('input', function () { if (rotEsp[elEsp.value.trim().toLowerCase()] !== undefined) lerEsp(); else if (!elEsp.value) lerEsp(); });
   elEspX.onclick = function () { definirEsp(-1); };
 
@@ -950,25 +969,16 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     return a === 0 ? 'até ' + hi.split('-')[1] + ' anos' : lo + '–' + hi.split('-')[1] + ' anos';
   }
   function resumoFiltros() {
-    var ni = nomeIdades(), ev = $('fb-esp-v'), iv = $('fb-ida-v');
-    ev.textContent = selEsp >= 0 ? (esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) : 'todas';
-    iv.textContent = ni || 'todas';
-    $('fb-esp').classList.toggle('on', selEsp >= 0); $('f-esp-x').hidden = selEsp < 0;
-    $('fb-ida').classList.toggle('on', !!ni); $('i-tudo').hidden = !ni;
+    var ni = nomeIdades(), fe = $('ff-esp'), fi = $('ff-ida');
+    fe.hidden = selEsp < 0; fi.hidden = !ni;
+    if (selEsp >= 0) fe.innerHTML = escapar(esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) + ' <span aria-hidden="true">×</span>';
+    if (ni) fi.innerHTML = escapar(ni) + ' <span aria-hidden="true">×</span>';
+    fe.setAttribute('aria-label', 'Tirar o filtro de espécie'); fi.setAttribute('aria-label', 'Tirar o filtro de idade');
+    $('filtros').hidden = selEsp < 0 && !ni;
+    $('f-esp-x').hidden = selEsp < 0; $('i-tudo').hidden = !ni;
   }
-  var janelas = [['fb-esp-b', 'pop-esp'], ['fb-ida-b', 'pop-ida']];
-  function fecharJanelas(menos) {
-    janelas.forEach(function (j) { if (j[1] === menos) return; $(j[1]).hidden = true; $(j[0]).setAttribute('aria-expanded', 'false'); });
-  }
-  janelas.forEach(function (j) {
-    $(j[0]).onclick = function () {
-      var p = $(j[1]), abrir = p.hidden; fecharJanelas(abrir ? j[1] : ''); p.hidden = !abrir; this.setAttribute('aria-expanded', String(abrir));
-      if (abrir && j[1] === 'pop-esp') elEsp.focus();
-    };
-  });
-  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.fbar')) fecharJanelas(''); });
-  $('fbar').addEventListener('keydown', function (e) { if (e.key === 'Escape') { var b = e.target.closest('.fb') && e.target.closest('.fb').querySelector('.fb__b'); fecharJanelas(''); if (b) b.focus(); } });
-
+  $('ff-esp').onclick = function () { definirEsp(-1); };
+  $('ff-ida').onclick = function () { $('i-tudo').click(); };
   // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
   var elPalco = $('palco'), elGraf = $('graf');
   function pc(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' %'; }
@@ -1075,10 +1085,12 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     vistaDe[pi] = 0;
     if (!ps.length) return;
     var nav = document.createElement('div'); nav.className = 'vistas'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Vistas desta prancha');
+    var tit = document.createElement('span'); tit.className = 'vistas__t'; nav.appendChild(tit);
+    var pts = document.createElement('span'); pts.className = 'dots'; nav.appendChild(pts);
     ps.forEach(function (p, k) {
-      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.textContent = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-pressed', 'false');
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.title = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-label', bt.title); bt.setAttribute('aria-pressed', 'false');
       bt.onclick = function () { ir(pi, k); };
-      nav.appendChild(bt);
+      pts.appendChild(bt);
     });
     parte.insertBefore(nav, ps[0]);
   });
@@ -1104,8 +1116,19 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     if (i > 0) a.innerHTML = '<span aria-hidden="true">←</span> ' + escapar(rotuloSeq(seq[i - 1]));
     if (i < seq.length - 1) s.innerHTML = escapar(rotuloSeq(seq[i + 1])) + ' <span aria-hidden="true">→</span>';
   }
+  var passoGen = document.querySelector('.passo[data-estado="genero"]'), generoActual = 'Quercus';
+  function escolherGenero(g) {
+    generoActual = g;
+    Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === g)); });
+    Array.prototype.forEach.call(passoGen.querySelectorAll('.sub'), function (q) { q.hidden = q.dataset.g !== g; });
+    activar(passoGen);
+  }
+  if (passoGen) Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) {
+    var g = b.dataset.g; b.querySelector('.ico-l').innerHTML = iconeSVG(formaGenero(g), COR_GEN[g]);
+    b.onclick = function () { escolherGenero(g); };
+  });
   function activar(p) {
-    var novo = { nome: p.dataset.estado, arg: p.dataset.arg || null };
+    var novo = { nome: p.dataset.estado, arg: p === passoGen ? generoActual : (p.dataset.arg || null) };
     if (novo.nome === estado.nome && novo.arg === estado.arg) return;
     estado = novo; if (estado.nome !== 'classif') fecharFicha();
     legenda(); mostrarGraf(); recalcular(); desenhar();
@@ -1118,8 +1141,9 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === pi)); t.tabIndex = i === pi ? 0 : -1; });
     Array.prototype.forEach.call(partes[pi].querySelectorAll('.passo'), function (p, i) { p.classList.toggle('on', i === k); });
     Array.prototype.forEach.call(partes[pi].querySelectorAll('.vista'), function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
+    var vt = partes[pi].querySelector('.vistas__t'); if (vt && ps.length) vt.textContent = ps[k].dataset.r + ' · ' + (k + 1) + ' de ' + ps.length;
     parteActual = pi; vistaActual = k; actualizarNav();
-    if (ps.length) { ps[k].scrollTop = 0; activar(ps[k]); }
+    if (ps.length) { ps[k].scrollTop = 0; if (ps[k] === passoGen) escolherGenero(generoActual); else activar(ps[k]); }
     if (!semHash && history.replaceState) history.replaceState(null, '', '#p' + (pi + 1) + (ps.length ? 'v' + (k + 1) : ''));
   }
   tabs.forEach(function (t, i) {
