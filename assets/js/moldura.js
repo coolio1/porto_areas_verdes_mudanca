@@ -62,10 +62,11 @@
     if (c.slice(-1) === '/') return p.indexOf(c) === 0;
     return p === c;
   }
+  var CORES = ['#0B5232', '#3E9467', '#6B8E23', '#C28A1E', '#1F6F8B', '#B8472B', '#8A4F7D', '#5B6B73']; // uma por página (barra «Herbário»)
   function ligacoes(lista, marca, aTudo) {
-    return lista.map(function (i) {
+    return lista.map(function (i, k) {
       var on = aTudo ? i[0] === P : ativo(i[0]);
-      return '<a href="' + RAIZ + i[0] + '"' + (on ? ' class="' + marca + '"' : '') + '>' + i[1] + '</a>';
+      return '<a href="' + RAIZ + i[0] + '"' + (on ? ' class="' + marca + '"' : '') + (lista === PAGINAS ? ' style="--c:' + CORES[k] + '"' : '') + '>' + i[1] + '</a>';
     }).join('');
   }
 
@@ -89,9 +90,10 @@
       // na entrada sem marca na barra: o logótipo grande já está na página
       var entrada = P === '' || P === 'index.html';
       var marca = entrada ? '' : '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
-        '<span class="pv-barra__pastilha"><img class="pv-barra__mini" src="' + RAIZ + 'assets/images/mini-logo.png" alt="" width="34" height="34"></span>' +
+        '<img class="pv-barra__mini" src="' + RAIZ + 'assets/images/mini-logo.png" alt="" width="34" height="34">' +
         '<span class="pv-barra__nome">Porto <i>Verde</i></span></a>';
-      menu = el('header', { 'class': 'pv-barra' },
+      var kA = 0; PAGINAS.forEach(function (i, k) { if (ativo(i[0])) kA = k; });
+      menu = el('header', { 'class': 'pv-barra', style: '--c:' + CORES[kA] },
         marca + '<nav class="pv-barra__links" aria-label="Menu">' + ligacoes(PAGINAS, 'active') + '</nav>' +
         '<details class="pv-barra__menu"><summary>Menu</summary><nav aria-label="Menu (telemóvel)">' +
         ligacoes(PAGINAS, 'active') + '</nav></details>');

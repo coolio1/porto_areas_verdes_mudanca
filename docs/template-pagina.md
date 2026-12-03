@@ -3,7 +3,7 @@
 Todas as páginas de leitura e dados partilham o mesmo topo; mudar em `assets/css/folha.css` = mudar em todas.
 
 ## Anatomia
-1. **Mesa** `#E6EDEB` + **barra** do site «Tinta» (faixa `#10212C` de ponta a ponta, 52 px, pastilha branca com o logo, activo invertido; ÚNICA, igual em todas as páginas, incluindo mapa único e casos; só em `porto-verde.css`, nunca reestilada por página) (`moldura.js`, `data-menu="barra"`, `data-rodape="leitura"`).
+1. **Mesa** `#E6EDEB` + **barra** do site «Herbário» (papel, 56 px, uma cor por secção em traço de 4 px no topo, activa cheia com a sua cor; sem preto; ÚNICA, igual em todas as páginas incluindo mapa único e casos; só em `porto-verde.css`, cores em `CORES` de `moldura.js`, nunca reestilada por página) (`moldura.js`, `data-menu="barra"`, `data-rodape="leitura"`).
 2. **Folha** de filete (1,5 px + filete interior) com quadrícula A–H em cima e em baixo.
 3. **Título** (fila 1, `.tit`): `h1` Plex Sans 700 34 px; **2.ª parte em `<em>`** = Plex Serif itálico 400, a verde (`--marca`); por baixo 1–2 frases 13,5 px; à direita (opcional) abas ou contagem.
 4. **Conteúdo** em filas (`.fila` > `.p`), filetes de tinta, etiquetas mono, sem sombras nem cantos redondos.
