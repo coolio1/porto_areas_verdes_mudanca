@@ -21,7 +21,7 @@
   position: fixed; top: 10px; right: 10px; z-index: 1000;
   display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
   max-width: 60vw;
-  font: 500 12px/1 var(--pv-sans);
+  font: 500 11.5px/1 var(--pv-sans);
 }
 #nav a {
   background: rgba(250, 250, 247, 0.95); color: var(--pv-tinta); text-decoration: none;
@@ -32,13 +32,13 @@
 #nav a.active { background: var(--pv-verde); border-color: var(--pv-verde); color: var(--pv-papel); }
 @media (max-width: 768px) {
   #nav { top: 4px; left: 4px; right: 4px; max-width: 100vw; justify-content: center; gap: 3px; }
-  #nav a { font-size: 10px; padding: 4px 7px; }
+  #nav a { font-size: 11.5px; padding: 4px 7px; }
 }
 
 /* ---------- Abas da Mobilidade (sob o menu; criadas por moldura.js) ---------- */
 #abas-mobilidade {
   position: fixed; top: 40px; right: 10px; z-index: 1000; display: flex; gap: 2px;
-  font: 500 12px/1 var(--pv-sans); background: rgba(250, 250, 247, 0.95);
+  font: 500 11.5px/1 var(--pv-sans); background: rgba(250, 250, 247, 0.95);
   border: 1px solid var(--pv-filete); padding: 2px;
 }
 #abas-mobilidade a { color: var(--pv-tinta); text-decoration: none; padding: 5px 12px; }
@@ -49,14 +49,14 @@
 }
 
 /* ---------- Rodapé (o mesmo bloco em todas as páginas; só muda a disposição) ---------- */
-.pv-rodape { font: 400 12px/1.5 var(--pv-sans); color: var(--pv-suave); }
+.pv-rodape { font: 400 11.5px/1.5 var(--pv-sans); color: var(--pv-suave); }
 .pv-rodape p { margin: 0; }
 .pv-rodape a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
 .pv-rodape a:hover { color: var(--pv-tinta); }
 .pv-rodape__logo { border-bottom: 0 !important; display: block; }
 .pv-rodape__logo img { display: block; object-fit: contain; mix-blend-mode: multiply; }
 
-.pv-rodape__nome { font: 700 12.5px var(--pv-sans); color: var(--pv-tinta); }
+.pv-rodape__nome { font: 700 13px var(--pv-sans); color: var(--pv-tinta); }
 .pv-rodape__fontes { font: 400 11.5px "IBM Plex Mono", ui-monospace, monospace; }
 /* leitura (todas as páginas menos o mapa único): uma linha no fim, logo pequeno + nome e fontes (era só das folhas, 2026-12-03) */
 .pv-rodape--leitura {
@@ -73,11 +73,11 @@
   position: fixed; bottom: 26px; right: 10px; z-index: 1000;
   display: flex; align-items: center; gap: 8px;
   background: rgba(250, 250, 247, 0.95); border: 1px solid var(--pv-filete);
-  padding: 3px 10px 3px 4px; font-size: 11px; max-width: calc(100vw - 340px);
+  padding: 3px 10px 3px 4px; font-size: 11.5px; max-width: calc(100vw - 340px);
 }
 .pv-rodape--mapa .pv-rodape__logo img { width: 24px; height: 24px; }
 @media (max-width: 768px) {
-  .pv-rodape--mapa { left: 6px; right: 6px; bottom: 22px; max-width: none; font-size: 10px; padding: 2px 8px 2px 3px; }
+  .pv-rodape--mapa { left: 6px; right: 6px; bottom: 22px; max-width: none; font-size: 11.5px; padding: 2px 8px 2px 3px; }
   .pv-rodape--mapa .pv-rodape__logo img { width: 20px; height: 20px; }
 }
 
@@ -90,9 +90,9 @@ main > h2, article:not(.ficha) h2 {
   font: 700 1.3rem/1.3 var(--pv-sans); letter-spacing: -0.01em; color: var(--pv-tinta); margin: 2.6rem 0 0.6rem;
 }
 main > h3, article:not(.ficha) h3 {
-  font: 700 1.05rem/1.4 var(--pv-sans); color: var(--pv-verde); margin: 2rem 0 0.4rem;
+  font: 700 17px/1.4 var(--pv-sans); color: var(--pv-verde); margin: 2rem 0 0.4rem;
 }
-main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-serif); font-size: 1.06rem; }
+main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-serif); font-size: 17px; }
 .post-meta, .post-tag, .post-footer, article:not(.ficha) table, article:not(.ficha) figcaption { font-family: var(--pv-sans); }
 @media (max-width: 600px) { main > h1, article:not(.ficha) > h1, .post-title { font-size: 1.45rem; } }
 /* etiquetas e cartões (índice, listagem): sans pequeno, tinta; sem cores próprias */
@@ -104,9 +104,10 @@ main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-seri
 .pv-barra { display: flex; align-items: stretch; height: 56px; padding: 0; background: var(--pv-papel); border-bottom: 1px solid #C9D3D0; position: sticky; top: 0; z-index: 20;
   font-family: "IBM Plex Sans", var(--pv-sans); color: var(--pv-tinta); --c: #0B5232; }
 .pv-barra a.pv-barra__marca { display: flex; align-items: center; gap: 12px; flex: none; padding: 0 24px 0 16px; color: var(--pv-tinta); }
-.pv-barra__logo { display: block; height: 40px; width: auto; mix-blend-mode: multiply; } /* logótipo «Porto Verde» (wordmark.png), não alterar nem escrever em texto */
+.pv-barra__emb { display: block; width: 40px; height: 40px; border-radius: 50%; }
+.pv-barra__logo { display: block; height: 30px; width: auto; } /* o logótipo (emblema + palavras a verde, como na entrada; wordmark-verde.png), não alterar nem escrever em texto */
 .pv-barra__links { flex: 1; display: flex; flex-wrap: nowrap; gap: 1px; background: #E4E9E6; min-width: 0; }
-.pv-barra__links a { flex: 1 1 auto; justify-content: center; text-align: center; padding: 0 12px; color: var(--pv-tinta); text-decoration: none; font-size: 13.5px; font-weight: 500;
+.pv-barra__links a { flex: 1 1 auto; justify-content: center; text-align: center; padding: 0 12px; color: var(--pv-tinta); text-decoration: none; font-size: 13px; font-weight: 500;
   display: flex; align-items: center; white-space: nowrap; box-shadow: inset 0 4px 0 var(--c); }
 .pv-barra__links a:hover { background: #EEF2EF; }
 .pv-barra__links a.active { background: var(--c); color: #fff; font-weight: 700; }
@@ -116,7 +117,7 @@ main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-seri
 .pv-barra__menu summary::-webkit-details-marker { display: none; }
 .pv-barra__menu nav { position: absolute; right: 0; top: 100%; background: var(--pv-papel); border: 1px solid #C9D3D0; border-top: 0;
   display: flex; flex-direction: column; min-width: 250px; }
-.pv-barra__menu nav a { padding: 12px 16px; border-top: 1px solid #E4E9E6; color: var(--pv-tinta); text-decoration: none; font-size: 14px; font-weight: 500; box-shadow: inset 5px 0 0 var(--c); }
+.pv-barra__menu nav a { padding: 12px 16px; border-top: 1px solid #E4E9E6; color: var(--pv-tinta); text-decoration: none; font-size: 15px; font-weight: 500; box-shadow: inset 5px 0 0 var(--c); }
 .pv-barra__menu nav a.active { background: var(--c); color: #fff; font-weight: 700; }
 .pv-barra { box-shadow: inset 0 -4px 0 var(--c); }
 @media (min-width: 1061px) { .pv-barra { box-shadow: none; } }

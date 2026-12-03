@@ -10,7 +10,7 @@
 .menu2 > a, .menu2 > button {
   all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 0;
   padding: 9px 2px 8px; border-top: 3px solid transparent; background: var(--painel, #FAFAF7);
-  font: 500 12.5px/1.1 var(--sans, "IBM Plex Sans", system-ui, sans-serif); color: var(--suave, #3E5260); text-align: center;
+  font: 500 13px/1.1 var(--sans, "IBM Plex Sans", system-ui, sans-serif); color: var(--suave, #3E5260); text-align: center;
 }
 .menu2 > svg, .menu2 > a > svg, .menu2 > button > svg { width: 20px; height: 20px; color: var(--c, #0B5232); display: block; }
 .menu2 > a:hover, .menu2 > button:hover { background: var(--realce, #EEF2EF); }

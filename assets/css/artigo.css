@@ -34,23 +34,23 @@ article.post .cart .desc { font: 400 17px/1.55 var(--a-serif); color: var(--a-in
 article.post .cart dl { margin: 0; display: flex; flex-direction: column; font-family: var(--a-sans); }
 article.post .cart dl div { padding: 12px 18px; border-bottom: 1px solid var(--a-hair); }
 article.post .cart dl div:last-child { border-bottom: 0; }
-article.post .cart dt { font: 400 12px var(--a-mono); color: var(--a-ink2); margin-bottom: 2px; }
+article.post .cart dt { font: 400 11.5px var(--a-mono); color: var(--a-ink2); margin-bottom: 2px; }
 article.post .cart dd { margin: 0; font: 500 15px/1.35 var(--a-sans); }
 article.post .cart .ph { grid-column: 1 / -1; border-top: 1px solid var(--a-ink); position: relative; }
 article.post .cart .ph img { width: 100%; aspect-ratio: 1000 / 330; object-fit: cover; object-position: 50% 40%; border-radius: 0; display: block; }
 article.post .cart .ph span { position: absolute; left: 0; bottom: 0; background: var(--a-panel); border-top: 1px solid var(--a-ink); border-right: 1px solid var(--a-ink);
-  padding: 5px 10px; font: 400 12px var(--a-mono); color: var(--a-ink2); }
+  padding: 5px 10px; font: 400 11.5px var(--a-mono); color: var(--a-ink2); }
 /* índice de capítulos coloridos (artigo.js) */
 article.post .toc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; border-top: 1px solid var(--a-ink); font: 500 13px/1.3 var(--a-sans); }
 article.post .toc a { flex: 1 1 auto; display: flex; gap: 8px; align-items: baseline; padding: 10px 14px; color: var(--a-ink); text-decoration: none;
   border-right: 1px solid var(--a-hair); border-top: 4px solid var(--cc); }
 article.post .toc a:last-child { border-right: 0; }
-article.post .toc a b { font: 500 12px var(--a-mono); color: var(--ct); }
+article.post .toc a b { font: 500 11.5px var(--a-mono); color: var(--ct); }
 article.post .toc a:hover span { text-decoration: underline; }
 
 /* texto: coluna serif de 40 rem */
 article.post .corpo > * { max-width: 40rem; }
-article.post .corpo p, article.post .corpo li { font: 400 19px/1.66 var(--a-serif); }
+article.post .corpo p, article.post .corpo li { font: 400 17px/1.66 var(--a-serif); }
 article.post .corpo p { margin: 0 0 1.15em; }
 article.post .corpo ul, article.post .corpo ol { margin: 0 0 1.15em; padding-left: 1.4em; }
 article.post .corpo li { margin: .35em 0; }
@@ -68,14 +68,14 @@ article.post .corpo code { font: 400 .88em var(--a-mono); background: var(--plat
 /* figuras e imagens do texto: placa com filete, sem sombra nem cantos redondos */
 article.post .corpo img { display: block; width: 100%; height: auto; border: 1px solid var(--a-ink); border-radius: 0; margin: 34px 0 0; box-shadow: none; }
 article.post .corpo p:has(> img) { margin: 0; max-width: 40rem; }
-article.post .corpo p:has(> img) + p > em:only-child { display: block; font: 400 14px/1.5 var(--a-sans); font-style: normal; color: var(--a-ink2); margin: 8px 0 34px; text-align: left; }
+article.post .corpo p:has(> img) + p > em:only-child { display: block; font: 400 15px/1.5 var(--a-sans); font-style: normal; color: var(--a-ink2); margin: 8px 0 34px; text-align: left; }
 article.post .corpo p:has(> img) + p:has(> em:only-child) { margin: 0; }
 
 /* tabelas */
 article.post .corpo table { border-collapse: collapse; width: 100%; max-width: 40rem; margin: 28px 0 32px; font: 400 15px/1.4 var(--a-sans); font-variant-numeric: tabular-nums; }
 article.post .corpo .tw { max-width: 40rem; overflow-x: auto; margin: 28px 0 32px; }
 article.post .corpo .tw table { margin: 0; }
-article.post .corpo table thead th { background: transparent; color: var(--a-ink2); font: 500 12.5px/1.3 var(--a-mono); text-align: left; border-bottom: 1px solid var(--a-ink); padding: 6px 10px 8px 0; vertical-align: bottom; letter-spacing: 0; }
+article.post .corpo table thead th { background: transparent; color: var(--a-ink2); font: 500 13px/1.3 var(--a-mono); text-align: left; border-bottom: 1px solid var(--a-ink); padding: 6px 10px 8px 0; vertical-align: bottom; letter-spacing: 0; }
 article.post .corpo table tbody td, article.post .corpo table tbody th { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--a-hair); text-align: left; font-weight: 400; vertical-align: middle; }
 article.post .corpo table thead th:last-child, article.post .corpo table tbody td:last-child { text-align: left; }
 article.post .corpo table tbody tr { background: transparent; }
@@ -89,7 +89,7 @@ article.post .corpo blockquote { margin: 34px 0; max-width: 40rem; padding: 20px
   background: color-mix(in srgb, var(--cc, var(--a-brand)) 12%, var(--a-paper)); border-radius: 0; color: var(--a-ink); }
 article.post .corpo blockquote p { font: italic 400 20px/1.5 var(--a-serif); margin: 0 0 .7em; }
 article.post .corpo blockquote p:last-child { margin: 0; }
-article.post.nota .corpo blockquote p { font: 400 16px/1.55 var(--a-sans); font-style: normal; }
+article.post.nota .corpo blockquote p { font: 400 15px/1.55 var(--a-sans); font-style: normal; }
 article.post.nota .corpo p > strong:first-child { color: var(--ct, var(--a-brand)); }
 article.post .corpo .cx img { border: 0; margin: 0; }
 
@@ -102,10 +102,10 @@ article.post .post-footer a:hover { text-decoration: underline; }
 .ruler { position: fixed; left: 0; top: 56px; bottom: 0; width: 76px; border-right: 1px solid var(--a-ink); background: var(--a-paper); z-index: 5; }
 .ruler svg { position: absolute; inset: 16px 0 36px 0; width: 100%; height: calc(100% - 52px); overflow: visible; }
 .ruler a { text-decoration: none; }
-.ruler a text { font: 500 12px var(--a-mono); }
+.ruler a text { font: 500 11.5px var(--a-mono); }
 .ruler a.on text { font-weight: 700; text-decoration: underline; }
 .ruler .fill { fill: var(--a-ink2); opacity: .55; }
-.ruler .lbl { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 400 11px var(--a-mono); color: var(--a-ink2); }
+.ruler .lbl { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 400 11.5px var(--a-mono); color: var(--a-ink2); }
 .prog { display: none; }
 
 @media (max-width: 900px) {
@@ -120,7 +120,7 @@ article.post .post-footer a:hover { text-decoration: underline; }
   article.post .cart dl div.tg { grid-column: 1 / -1; }
   article.post .toc a { flex: 1 1 45%; }
   article.post .corpo h2 .no { position: static; display: block; margin-bottom: 4px; }
-  article.post .corpo p, article.post .corpo li { font-size: 17.5px; line-height: 1.62; }
+  article.post .corpo p, article.post .corpo li { font-size: 17px; line-height: 1.62; }
   article.post .corpo h2 { font-size: 25px; margin-top: 48px; }
   article.post .corpo blockquote p { font-size: 18px; }
 }

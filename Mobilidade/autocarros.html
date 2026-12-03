@@ -18,11 +18,11 @@
   .mapa-w.noite #mapa { background: var(--noite); }
   .mapa-leg { position: absolute; left: 12px; bottom: 26px; z-index: 1000; background: color-mix(in srgb, var(--placa) 92%, transparent);
     border: 1px solid var(--fio); padding: 10px 12px; max-width: 330px; }
-  .mapa-leg .rot { font: 11px var(--mono); color: var(--tinta2); margin: 0 0 6px; }
-  .rampa { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; font: 11px var(--mono); color: var(--tinta2); }
+  .mapa-leg .rot { font: 11.5px var(--mono); color: var(--tinta2); margin: 0 0 6px; }
+  .rampa { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; font: 11.5px var(--mono); color: var(--tinta2); }
   .rampa i { display: block; height: 8px; }
   .rampa span { display: block; padding-top: 3px; white-space: nowrap; }
-  .zt { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 11px var(--mono); color: var(--tinta2); margin-top: 9px; }
+  .zt { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 11.5px var(--mono); color: var(--tinta2); margin-top: 9px; }
   .zt:empty { display: none; }
   .zt i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
   .zt i.ring { border-radius: 50%; border: 2px solid var(--rc); background: transparent; }
@@ -35,18 +35,18 @@
 
   /* comandos */
   .cmd .grupo { margin: 0 0 16px; }
-  .cmd .grupo > .rot { font: 11px var(--mono); color: var(--tinta2); margin: 0 0 6px; display: block; }
-  .defin { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--tinta2); border-left: 3px solid var(--cc); padding: 2px 0 2px 12px; }
+  .cmd .grupo > .rot { font: 11.5px var(--mono); color: var(--tinta2); margin: 0 0 6px; display: block; }
+  .defin { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--tinta2); border-left: 3px solid var(--cc); padding: 2px 0 2px 12px; }
   .defin b { color: var(--tinta); }
 
   /* leitura */
-  .estado { font: 12px var(--mono); color: var(--tinta); margin: 0 0 16px; padding: 10px 0; border-top: 1px solid var(--fio); border-bottom: 1px solid var(--grid); }
-  .lista-t { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+  .estado { font: 11.5px var(--mono); color: var(--tinta); margin: 0 0 16px; padding: 10px 0; border-top: 1px solid var(--fio); border-bottom: 1px solid var(--grid); }
+  .lista-t { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
   ol.pontos { list-style: none; margin: 0; padding: 0; counter-reset: p; }
   ol.pontos li { counter-increment: p; border-bottom: 1px solid var(--grid); }
   ol.pontos button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
-    width: 100%; padding: 7px 2px; cursor: pointer; font-size: 12.5px; line-height: 1.35; }
-  ol.pontos button::before { content: counter(p); font: 11px var(--mono); color: var(--tinta2); }
+    width: 100%; padding: 7px 2px; cursor: pointer; font-size: 13px; line-height: 1.35; }
+  ol.pontos button::before { content: counter(p); font: 11.5px var(--mono); color: var(--tinta2); }
   ol.pontos button em { font-style: normal; color: var(--tinta2); }
   ol.pontos button span.v { font: 11.5px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
   ol.pontos button:hover, ol.pontos button:focus-visible { background: color-mix(in srgb, var(--tinta) 6%, transparent); }
@@ -56,14 +56,14 @@
   /* mostrador «Agora» */
   .mostr .grande { display: flex; align-items: baseline; gap: 8px; }
   .mostr .grande b { font-size: 64px; line-height: .95; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-  .mostr .grande span { font: 12px var(--mono); color: var(--tinta2); }
+  .mostr .grande span { font: 11.5px var(--mono); color: var(--tinta2); }
   .mostr .vs { margin: 10px 0 0; font-size: 13px; color: var(--tinta2); }
   .mostr .vs b { color: var(--tinta); }
   .par { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--grid); margin-top: 16px; }
   .par > div { padding: 10px 0; min-width: 0; }
   .par > div + div { padding-left: 16px; border-left: 1px solid var(--grid); }
   .par b { display: block; font-size: 27px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .par span { display: block; font-size: 12px; color: var(--tinta2); line-height: 1.35; }
+  .par span { display: block; font-size: 11.5px; color: var(--tinta2); line-height: 1.35; }
   .mostr .lentas td { padding: 6px 0; }
   .mostr .lentas td:first-child { font-weight: 600; width: 52px; }
   .mostr .lentas td.n { color: var(--tinta2); }

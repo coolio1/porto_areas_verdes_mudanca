@@ -16,15 +16,15 @@
 .caso-dip figure { margin: 0; position: relative; background: var(--tinta); }
 .caso-dip img { display: block; width: 100%; height: clamp(260px, 38vw, 560px); object-fit: cover; }
 .caso-dip-1 img { object-fit: contain; background: #EDE7DA; }
-.caso-dip-rotulo { position: absolute; left: 0; bottom: 0; font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 9px 13px; color: #fff; background: var(--tinta); }
+.caso-dip-rotulo { position: absolute; left: 0; bottom: 0; font: 500 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 9px 13px; color: #fff; background: var(--tinta); }
 .caso-dip-depois .caso-dip-rotulo { background: var(--verde); left: auto; right: 0; }
 .caso-dip figcaption { position: absolute; left: 0; right: 0; top: 0; padding: 6px 12px; font: 400 11.5px/1.3 var(--mono); background: rgba(250, 250, 247, .88); color: var(--suave); }
 .caso-dip figcaption a { color: inherit; }
 
 .caso-miolo { padding: 34px clamp(16px, 4vw, 48px) 0; }
-.caso-migalhas, .caso-mono { font: 12.5px/1.4 var(--mono); color: var(--suave); }
+.caso-migalhas, .caso-mono { font: 13px/1.4 var(--mono); color: var(--suave); }
 .caso-migalhas { margin: 0 0 18px; letter-spacing: .04em; } .caso-migalhas a { color: var(--suave); }
-.caso-etiqueta { display: flex; gap: 8px; align-items: center; margin: 0; font: 500 12px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.caso-etiqueta { display: flex; gap: 8px; align-items: center; margin: 0; font: 500 11.5px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 .caso-etiqueta i, .caso-filtros i { width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block; }
 .caso-horrores { background: var(--horrores); } .caso-sucessos { background: var(--sucessos); }
 .caso-etiqueta.caso-horrores { background: none; color: var(--horrores); } .caso-etiqueta.caso-horrores i { background: var(--horrores); }
@@ -35,28 +35,28 @@
 .caso-colunas { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px; align-items: flex-start; }
 .caso-coluna-texto { flex: 999 1 560px; min-width: 0; }
 .caso-lateral { flex: 1 1 320px; min-width: 280px; }
-.caso-texto { max-width: 64ch; font: 400 19px/1.7 var(--serif); }
+.caso-texto { max-width: 64ch; font: 400 17px/1.7 var(--serif); }
 .caso-texto p { margin: 0 0 1.15em; }
 .caso-texto > p:first-child::first-letter { float: left; font: 600 4.1em/.78 var(--serif); padding: 6px 10px 0 0; color: var(--horrores); }
-.caso-nota { margin: 10px 0 0; font: 12.5px/1.4 var(--mono); color: var(--suave); }
+.caso-nota { margin: 10px 0 0; font: 13px/1.4 var(--mono); color: var(--suave); }
 
-.caso h2 { font: 600 12.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.caso h2 { font: 600 13px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
 .caso-sec { margin-top: 30px; border-top: 3px double var(--tinta); padding-top: 12px; }
-.caso-sec ul, .caso-sec ol { margin: 0; padding-left: 20px; max-width: 62ch; font: 400 16px/1.6 var(--serif); }
-.caso-nota-ligadas { margin: 8px 0 0; font: 12px/1.4 var(--mono); color: var(--suave); }
+.caso-sec ul, .caso-sec ol { margin: 0; padding-left: 20px; max-width: 62ch; font: 400 17px/1.6 var(--serif); }
+.caso-nota-ligadas { margin: 8px 0 0; font: 11.5px/1.4 var(--mono); color: var(--suave); }
 .caso-fotos { display: grid; gap: 14px; }
 .caso-fotos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .caso-fotos figure { margin: 0; }
 .caso-fotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--tinta); }
-.caso-fotos figcaption { margin-top: 6px; font: 12px/1.4 var(--mono); color: var(--suave); }
+.caso-fotos figcaption { margin-top: 6px; font: 11.5px/1.4 var(--mono); color: var(--suave); }
 
 /* coluna lateral: ficha + linha do tempo */
 .caso-bloco { border-top: 3px double var(--tinta); padding-top: 12px; margin-bottom: 34px; }
 .caso-ficha-dl { margin: 0; font: 400 15px/1.4 var(--sans); }
 .caso-ficha-dl > div { display: grid; grid-template-columns: 96px 1fr; padding: 9px 0; border-bottom: 1px solid var(--fio); }
-.caso-ficha-dl dt { font: 400 12px/1.4 var(--mono); color: var(--suave); text-transform: uppercase; }
+.caso-ficha-dl dt { font: 400 11.5px/1.4 var(--mono); color: var(--suave); text-transform: uppercase; }
 .caso-ficha-dl dd { margin: 0; }
-.caso-mapa { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; background: var(--tinta); color: var(--papel) !important; text-decoration: none; padding: 13px 16px; min-height: 44px; box-sizing: border-box; font: 500 14px/1.2 var(--sans); }
+.caso-mapa { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; background: var(--tinta); color: var(--papel) !important; text-decoration: none; padding: 13px 16px; min-height: 44px; box-sizing: border-box; font: 500 15px/1.2 var(--sans); }
 .caso-mapa:hover { background: var(--verde); }
 .caso-tempo { list-style: none; margin: 4px 0 0; padding: 0 0 0 20px; border-left: 2px solid var(--tinta); }
 .caso-tempo li { position: relative; margin: 0 0 16px; font: 400 15px/1.4 var(--serif); }
@@ -98,14 +98,14 @@
 @media (max-width: 720px) {
   .caso-dip { grid-template-columns: 1fr; }
   .caso-fotos-2 { grid-template-columns: 1fr; }
-  .caso-texto { font-size: 17.5px; }
+  .caso-texto { font-size: 17px; }
 }
 
 /* lista dentro da folha (folha.css): o título é o da Mobilidade */
 .folha .casos-indice { padding: 0 0 40px; max-width: none; }
 .folha .tit .caso-abas { margin: 0; flex: none; }
 .folha .caso-filtros { margin-top: 26px; }
-.folha .tit .caso-abas { border-color: #10212C; font: 500 12.5px/1 "IBM Plex Sans", system-ui, sans-serif; }
+.folha .tit .caso-abas { border-color: #10212C; font: 500 13px/1 "IBM Plex Sans", system-ui, sans-serif; }
 .folha .tit .caso-abas a { color: #10212C; padding: 8px 11px; min-height: 0; }
 .folha .tit .caso-abas a + a { border-left-color: #10212C; }
 .folha .tit .caso-abas a.on { background: #10212C; color: #FAFAF7; }
