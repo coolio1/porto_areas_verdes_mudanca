@@ -29,13 +29,18 @@ __NAV__
 
   <aside class="painel">
 
-    <div class="partes" role="tablist" aria-label="Pranchas">
-      <button type="button" role="tab" data-parte="1"><b>I</b>A cidade</button>
-      <button type="button" role="tab" data-parte="2"><b>II</b>Géneros</button>
-      <button type="button" role="tab" data-parte="3"><b>III</b>Sombra</button>
-      <button type="button" role="tab" data-parte="4"><b>IV</b>Classificadas</button>
-      <button type="button" role="tab" data-parte="5"><b>V</b>Fontes</button>
-    </div>
+    <h1 class="cab">O Porto, <em>árvore a árvore</em></h1>
+
+    <nav class="menu2" id="menu" style="--n:4" aria-label="Vistas do atlas">
+      <button type="button" data-v="arvores" style="--c:#0B5232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>Árvores</button>
+      <button type="button" data-v="especies" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7"/></svg>Espécies</button>
+      <button type="button" data-v="idades" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M6 20v-4M10 20v-9M14 20V5M18 20v-6"/></svg>Idades</button>
+      <button type="button" data-v="sombra" style="--c:#7C6526"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 3h18L3 21z" fill="currentColor"/></svg>Sombra</button>
+      <button type="button" data-v="freguesias" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Freguesias</button>
+      <button type="button" data-v="escolas" style="--c:#B42F2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6"/></svg>Escolas</button>
+      <button type="button" data-v="classificadas" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2"/></svg>Classificadas</button>
+      <button type="button" data-v="casos" style="--c:#6A3FB5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2" fill="currentColor" stroke="none"/></svg>Casos</button>
+    </nav>
 
     <div class="filtros" id="filtros" hidden role="status" aria-live="polite">
       <span class="filtros__r" id="filtros-r">Filtros</span>
@@ -45,124 +50,56 @@ __NAV__
 
     <div class="corpo" id="corpo">
 
-    <section class="parte" id="parte-1" aria-labelledby="t1">
-      <div class="passo passo--abertura" data-r="Visão geral" data-estado="cidade">
-        <div class="rot">Prancha I de IV</div>
-        <h1 id="t1">O Porto, <em>árvore a árvore</em></h1>
-        <p class="lead">A Câmara mantém um inventário de todas as árvores do domínio público municipal: <b>{{n_total}}</b> dentro do concelho. Cada uma é um ponto verde. Sem edifícios nem rios, só as árvores e o traço ténue das ruas, a cidade desenha-se sozinha.</p>
-        <p>Arraste o mapa para o mover; aproxime com os botões, a roda do rato ou dois dedos. Toque num ponto para saber que árvore é. Os botões acima do título trocam de vista; os filtros «Espécie» e «Idade», sobre o mapa, valem para todas.</p>
+    <section class="parte" id="parte-1" data-id="arvores">
+      <div class="passo" data-estado="cidade">
+        <p class="lead">Cada ponto é uma árvore dos espaços públicos do Porto: <b>{{n_total}}</b>, de {{n_esp}} espécies. Arraste o mapa, aproxime com a roda do rato ou dois dedos, toque num ponto para saber que árvore é.</p>
+        <div class="achados">
+          <div><b>{{ach_n}}</b><span>árvores de {{ach_esp}} com até 10 anos: a espécie com mais árvores novas.</span></div>
+          <div><b>{{nov_max_p}}</b><span>das árvores de {{nov_max_f}} têm até 10 anos, o máximo da cidade.</span></div>
+          <div><b>{{ach_razao}}×</b><span>mais árvores por 100 m de rua em {{ach_f_melhor}} ({{d_melhor}}) do que em {{ach_f_pior}} ({{d_pior}}).</span></div>
+        </div>
         <p class="nota">O inventário só cobre o domínio público municipal. Faltam os quintais, os logradouros e as matas privadas.</p>
       </div>
-      <div class="passo" data-r="Espécies" data-estado="especies">
-        <h2>{{n_esp}} espécies. <em>Escolha uma.</em></h2>
-        <p>Uma <dfn>espécie</dfn> é cada tipo de árvore (o sobreiro, a cameleira, o plátano). A mais numerosa é a cameleira-do-Japão (<i>Camellia japonica</i>), com {{n_camelia}} exemplares. Toque numa das mais comuns para a isolar em todas as vistas do mapa, ou procure qualquer uma das {{n_esp}}.</p>
+    </section>
+
+    <section class="parte" id="parte-2" data-id="especies">
+      <div class="passo" data-estado="especies">
         <div class="campo">
-          <label for="f-esp">Procurar uma espécie</label>
+          <label for="f-esp">Procurar uma espécie ou um género</label>
           <div class="campo__l">
             <input id="f-esp" type="search" list="l-esp" placeholder="plátano, sobreiro, Quercus…" autocomplete="off" spellcheck="false">
-            <button type="button" class="campo__x" id="f-esp-x" aria-label="Limpar o filtro de espécie" hidden>×</button>
+            <button type="button" class="campo__x" id="f-esp-x" aria-label="Limpar o filtro" hidden>×</button>
           </div>
           <datalist id="l-esp"></datalist>
         </div>
+        <div class="fs" id="ficha-sel" hidden></div>
+        <div class="rot">Géneros mais comuns, % das árvores</div>
+        <div class="lg" id="lista-gen"></div>
         <div class="chips" id="chips-especies"></div>
+        <p class="nota" id="nota-esp">Um <dfn>género</dfn> junta espécies aparentadas: <i>Quercus</i> é o carvalho e o sobreiro. Toque num género, numa espécie ou em «Invasoras» para a isolar em todas as vistas do mapa.</p>
       </div>
-      <div class="passo" data-r="Idades" data-estado="idades">
-        <h2>Quantos anos <em>têm?</em></h2>
+    </section>
+
+    <section class="parte" id="parte-3" data-id="idades">
+      <div class="passo" data-estado="idades">
         <p>O inventário não regista o ano em que cada árvore foi plantada, só uma <dfn>classe de idade</dfn> estimada, de dez em dez anos. {{pct_ate40}} das árvores têm até 40 anos: a floresta do Porto é jovem.</p>
         <div class="idades" id="idades">
           <div class="idades__titulo"><span id="i-tit">Idade estimada, em anos</span><button type="button" class="idades__x" id="i-tudo" hidden>Mostrar todas</button></div>
           <div class="idades__barras" id="i-barras"></div>
           <div class="idades__dica">Toque numa barra para a esconder ou mostrar, ou arraste sobre várias para ficar só com esse intervalo. O mapa mostra as idades escolhidas em todas as vistas.</div>
         </div>
-      </div>
-      <div class="passo passo--fecho" data-r="Em 3 números" data-estado="cidade">
-        <div class="rot">Em três números</div>
-        <div class="tres">
-          <div><b>{{n_total}}</b><span>árvores do domínio público, dentro do concelho</span></div>
-          <div><b>{{n_esp}}</b><span>espécies diferentes no inventário</span></div>
-          <div><b>{{pct_ate40}}</b><span>das árvores têm até 40 anos</span></div>
-        </div>
+        <p class="nota">{{nov_n}} árvores têm até 10 anos ({{nov_pct}}). Ainda são pequenas: a sombra que hoje lhes falta é a que vão dar.</p>
       </div>
     </section>
 
-    <section class="parte" id="parte-2" aria-labelledby="t2">
-      <div class="passo passo--titulo" data-r="Visão geral" data-estado="cidade">
-        <div class="rot">Prancha II de IV</div>
-        <h2 id="t2">Seis géneros <em>fazem a floresta</em></h2>
-        <p>Seis <dfn>géneros</dfn> (grupos de espécies aparentadas: o género <i>Quercus</i> junta o carvalho e o sobreiro) fazem {{pct_seis}} das árvores do Porto.</p>
-      </div>
-      <div class="passo" data-r="Seis géneros" data-estado="genero" data-arg="Quercus">
-        <div class="gsel" role="group" aria-label="Escolha um género"><button type="button" class="gsel__b" data-g="Quercus" aria-pressed="false"><span class="ico-l"></span>Carvalhos</button><button type="button" class="gsel__b" data-g="Acer" aria-pressed="false"><span class="ico-l"></span>Bordos</button><button type="button" class="gsel__b" data-g="Platanus" aria-pressed="false"><span class="ico-l"></span>Plátanos</button><button type="button" class="gsel__b" data-g="Pinus" aria-pressed="false"><span class="ico-l"></span>Pinheiros</button><button type="button" class="gsel__b" data-g="Populus" aria-pressed="false"><span class="ico-l"></span>Choupos</button><button type="button" class="gsel__b" data-g="Camellia" aria-pressed="false"><span class="ico-l"></span>Cameleiras</button></div>
-        <div class="sub" data-g="Quercus">
-          <h3>{{n_Quercus}} carvalhos e sobreiros</h3>
-          <p>O género <i>Quercus</i> é o mais numeroso: {{pct_Quercus}} do inventário. Só {{rua_Quercus}} estão a menos de 15 m de uma rua: a maioria fica longe do passeio.</p>
-        </div>
-        <div class="sub" data-g="Acer">
-          <h3>{{n_Acer}} bordos</h3>
-          <p>Os bordos (<i>Acer</i>) são {{pct_Acer}} de todas as árvores, mas são o género mais comum <em>nas ruas</em>: o Plano de Arborização contou 15,9 % das árvores de rua em 2021.<sup><a href="#nota-plano">1</a></sup> Duas medidas, dois universos: aqui entram também parques e jardins. {{rua_Acer}} dos bordos estão a menos de 15 m de uma rua.</p>
-        </div>
-        <div class="sub" data-g="Platanus">
-          <h3>{{n_Platanus}} plátanos</h3>
-          <p>O género <i>Platanus</i> ({{pct_Platanus}}) é o terceiro mais numeroso. Nas ruas, o Plano apontava 8,7 % em 2021.<sup><a href="#nota-plano">1</a></sup> {{rua_Platanus}} dos plátanos de hoje estão a menos de 15 m de uma rua.</p>
-        </div>
-        <div class="sub" data-g="Pinus">
-          <h3>{{n_Pinus}} pinheiros</h3>
-          <p>Os pinheiros (<i>Pinus</i>, {{pct_Pinus}}) estão sobretudo longe das ruas: só {{rua_Pinus}} ficam a menos de 15 m de uma. Não estão entre os onze géneros mais comuns nas ruas segundo o Plano.<sup><a href="#nota-plano">1</a></sup></p>
-        </div>
-        <div class="sub" data-g="Populus">
-          <h3>{{n_Populus}} choupos</h3>
-          <p>Os choupos (<i>Populus</i>, {{pct_Populus}}) estão sobretudo num só sítio. {{freg_Populus}} concentra {{freg_pct_Populus}} dos choupos do Porto.</p>
-        </div>
-        <div class="sub" data-g="Camellia">
-          <h3>{{n_Camellia}} cameleiras</h3>
-          <p>Com {{pct_Camellia}} do inventário, as cameleiras (<i>Camellia</i>) são o sexto género. Só {{rua_Camellia}} estão a menos de 15 m de uma rua.</p>
-        </div>
-      </div>
-      <div class="passo" data-r="Géneros nas ruas" data-estado="barras">
-        <h3>Todas as árvores e só as de rua</h3>
-        <p>Cada género aparece duas vezes: a barra cheia conta todas as árvores do inventário, o contorno só as que estão a 15 m ou menos de uma rua. Os bordos são o género mais comum junto às ruas ({{rs_Acer}} das árvores de rua); os pinheiros quase não chegam lá ({{rs_Pinus}}).</p>
-        <p class="nota">Barcelona fixou no seu plano um tecto de 15 % por espécie, e o plátano está em {{pct_pl_bcn}} das árvores de rua. O Plano de Arborização do Porto não fixa tecto equivalente; o tracejado é o de Barcelona, só como referência.<sup><a href="#nota-plano">1</a></sup></p>
-      </div>
-      <div class="passo" data-r="Freguesias" data-estado="freguesias">
-        <h3>Em cada freguesia, outro dominante</h3>
-        <p>A cor de cada freguesia é a do género mais comum nela. A <dfn>variedade</dfn> mede a hipótese de duas árvores sorteadas ao acaso serem de géneros diferentes: 0 é uma monocultura, 1 é variedade máxima. Em todas as freguesias passa de {{simpson_min}}: nenhuma depende de um só género.</p>
-        <div class="tab" data-tab="freguesias"></div>
-        <p>O contraste com Barcelona é claro. Lá, o plátano é {{pct_pl_bcn}} das árvores de rua e o plano da cidade fixa um tecto de 15 % por espécie. No Plano de Arborização do Porto não encontrámos um tecto equivalente.<sup><a href="#nota-plano">1</a></sup></p>
-      </div>
-      <div class="passo" data-r="Invasoras" data-estado="invasoras">
-        <h3>Árvores que não são daqui</h3>
-        <p>O Plano de Arborização diz que cerca de 80 % das ruas arborizadas são dominadas por espécies <dfn>alóctones</dfn> (que não são naturais do território) e que cerca de 10 % são dominadas por espécies <dfn>invasoras</dfn> (que se espalham e prejudicam as nativas, segundo o Decreto-Lei 92/2019).<sup><a href="#nota-plano">1</a></sup></p>
-        <p>A lei portuguesa (Decreto-Lei 92/2019, anexo II) lista as espécies invasoras em Portugal continental. No inventário há {{n_inv}} árvores de {{n_inv_esp}} nomes (espécies e variedades) dessa lista, {{pct_inv}} do total: {{n_acacia}} acácias e {{n_negundo}} bordos-negundo à cabeça.</p>
-        <p class="nota">O Plano nomeia também o eucalipto-comum entre as invasoras que dominam ruas. O eucalipto não consta do anexo II (texto de 2019), por isso não entra nesta contagem. Sem uma fonte para a origem de cada espécie, não classificámos as restantes como autóctones ou alóctones.</p>
-      </div>
-      <div class="passo" data-r="30-20-10" data-estado="diversidade">
-        <h3>Nenhuma espécie deve passar dos 10 %</h3>
-        <p>Uma regra de gestão do arvoredo, a <dfn>30-20-10</dfn>, diz que nenhuma espécie deve passar 10 % das árvores, nenhum género 20 % e nenhuma família 30 %. Serve para que uma praga ou doença não varra a cidade de uma vez.</p>
-        <p>No concelho todo o Porto cumpre: a espécie mais comum, a cameleira-do-Japão (<i>{{div_esp_nome}}</i>), tem {{div_esp_cid}} das árvores, e o género mais comum, <i>{{div_gen_nome}}</i>, {{div_gen_cid}}. Por freguesia, passam dos 10 % numa espécie: {{div_freg_esp}}. Passam dos 20 % num género: {{div_freg_gen}}.</p>
-        <p class="nota">As famílias não se calculam: o inventário não as indica e não há fonte que as atribua a cada espécie. Cada freguesia é um universo pequeno, por isso passar o limite numa delas não é o mesmo que falhá-lo na cidade.</p>
-      </div>
-      <div class="passo passo--fecho" data-r="Em 3 números" data-estado="barras">
-        <div class="rot">Em três números</div>
-        <div class="tres">
-          <div><b>{{rs_Acer}}</b><span>das árvores de rua são bordos, o género mais comum junto às ruas</span></div>
-          <div><b>{{rs_Pinus}}</b><span>das árvores de rua são pinheiros, que ficam longe do passeio</span></div>
-          <div><b>{{simpson_gen}}</b><span>variedade por género no concelho: duas árvores ao acaso quase sempre diferem</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="parte" id="parte-3" aria-labelledby="t3">
-      <div class="passo passo--titulo" data-r="Visão geral" data-estado="ruas">
-        <div class="rot">Prancha III de IV</div>
-        <h2 id="t3">Onde falta <em>sombra</em></h2>
-        <p>Uma rua com árvores dá sombra, frescura e abrigo. Aqui, cada rua é uma linha: verde onde há árvores por perto, cinzenta onde não há.</p>
-        <h3>Em {{pct_ruas_com}} do comprimento das ruas há árvores à porta</h3>
+    <section class="parte" id="parte-4" data-id="sombra">
+      <div class="passo" data-estado="ruas">
+        <p class="lead">Em <b>{{pct_ruas_com}}</b> do comprimento das ruas há árvores à porta. Verde: rua com árvores por perto. Cinzento: rua sem elas.</p>
         <p>Contámos {{km_ruas}} km de ruas e vimos quantas têm uma árvore do inventário a menos de 15 metros, em metade ou mais da sua extensão: {{km_com}} km. As restantes {{km_sem}} km passam sem ela.</p>
-        <p class="nota">O Plano de Arborização chega a outro número, 30,5 %, porque conta só as árvores plantadas nas próprias ruas, em 2021.<sup><a href="#nota-plano">1</a></sup> Este mapa conta também as de jardins e parques à beira da rua. Os dois valores não se comparam; mostram duas faces do mesmo problema. O resultado depende muito da distância escolhida: com 10 m em vez de 15 m, só 30,8 % do comprimento das ruas tem árvore; com 7 m, 15,3 %.</p>
-      </div>
-      <div class="passo" data-r="Largura e espaço" data-estado="ruas">
+        <h3>A sombra que se vê do ar</h3>
+        <p>Uma árvore nova dá pouca sombra, uma velha dá muita. A <dfn>copa</dfn> (a parte de cima da árvore, com folhas) mede-se do ar com o laser do LiDAR da Direcção-Geral do Território: {{copa_cid}} do concelho está coberto por copas mais altas que 3 m. Nas ruas, {{copa_r_baixa}} do comprimento ({{copa_km_baixa}} km) tem menos de 10 % de copa à volta; só {{copa_r_alta}} chega aos 30 %, o valor da regra 3-30-300.</p>
         <h3>Quanto mais estreita a rua, menos árvores</h3>
-        <p>O Plano separou as ruas por largura e viu a proporção das que têm árvores:<sup><a href="#nota-plano">1</a></sup></p>
+        <p>O Plano de Arborização separou as ruas por largura e viu a proporção das que têm árvores:<sup><a href="#nota-plano" data-fonte>1</a></sup></p>
         <figure class="barras" aria-label="Proporção de ruas arborizadas por classe de largura">
           <div class="barras__l"><span>Muito largas</span><i style="--v:88.7"></i><b>88,7 %</b></div>
           <div class="barras__l"><span>Largas</span><i style="--v:69.1"></i><b>69,1 %</b></div>
@@ -170,97 +107,65 @@ __NAV__
           <div class="barras__l"><span>Estreitas</span><i style="--v:27.2"></i><b>27,2 %</b></div>
           <div class="barras__l"><span>Muito estreitas</span><i style="--v:6"></i><b>6,0 %</b></div>
         </figure>
-        <p>Segundo o Plano, as ruas com árvores concentram-se a poente, em grandes eixos como a Avenida da Boavista, a de Montevideu e a Rua do Campo Alegre. O centro histórico e o interior da Via de Cintura Interna têm as ruas sem árvores.</p>
-        <h3 class="sub-t">Onde ainda cabe uma árvore</h3>
-        <p>O Plano considera «arborizáveis» as ruas com 10 metros de largura ou mais: 216,5 km, 52,6 % das ruas elegíveis. Das arborizáveis que ainda não têm árvores, a maioria é estreita (61,0 %) ou média (26,9 %), e pede desenho cuidadoso.<sup><a href="#nota-plano">1</a></sup></p>
-        <p>O Plano dá prioridade às ruas centrais sem árvores, como a Rua da Constituição, a de Santa Catarina, a de Camões e a do Vale Formoso.</p>
-        <p>A <dfn>rede prioritária</dfn> do Plano ordena as ruas arborizáveis em cinco níveis, de «muito alta» a «muito baixa», cruzando três coisas: as árvores que já existem, a ligação à estrutura ecológica da cidade e a rede de mobilidade suave (a pé e de bicicleta). O resultado concentra a necessidade no interior da VCI, a zona mais construída e com menos espaços verdes públicos. Entre os troços que o Plano desenhou como exemplo, a Rua de Camões, a da Constituição e a de Serpa Pinto são de prioridade muito alta e a do Heroísmo de prioridade alta.<sup><a href="#nota-plano">1</a></sup></p>
-        <p class="nota">O mapa desta rede existe só como figura no Plano (fig. 68, p. 129); a Câmara não publica as linhas como dados abertos. Por isso não a desenhamos aqui: seria inventar geometria.</p>
+        <p>As ruas com árvores concentram-se a poente, em grandes eixos como a Avenida da Boavista, a de Montevideu e a Rua do Campo Alegre. O centro histórico e o interior da Via de Cintura Interna têm as ruas sem árvores. O Plano considera «arborizáveis» as ruas com 10 metros de largura ou mais (216,5 km) e dá prioridade às centrais sem árvores, como a Rua da Constituição, a de Santa Catarina e a de Camões.<sup><a href="#nota-plano" data-fonte>1</a></sup></p>
+        <p class="nota">O Plano chega a outro número, 30,5 % das ruas arborizadas, porque conta só as árvores plantadas nas próprias ruas, em 2021. Este mapa conta também as de jardins e parques à beira da rua; os dois valores não se comparam. Com 10 m em vez de 15 m, só 30,8 % do comprimento das ruas tem árvore; com 7 m, 15,3 %. A rede prioritária do Plano (fig. 68, p. 129) existe só como figura: a Câmara não publica as linhas, por isso não as desenhamos.</p>
+        <p class="nota">Só conta onde há dados LiDAR fiáveis ({{copa_cob}} do concelho). Menos cobertura: {{copa_cob_baixa}}.</p>
       </div>
-      <div class="passo" data-r="Por freguesia" data-estado="densidade">
-        <h3>Uma árvore a cada {{m_melhor}} m, ou a cada {{m_pior}} m</h3>
-        <p>Contando as árvores junto às ruas de cada freguesia por cada 100 metros de rua, a mais verde é {{freg_melhor}} ({{d_melhor}} árvores por 100 m). A menos verde é {{freg_pior}}, com {{d_pior}}.</p>
+    </section>
+
+    <section class="parte" id="parte-5" data-id="freguesias">
+      <div class="passo" data-estado="densidade">
+        <p class="lead">Uma árvore a cada {{m_melhor}} m de rua em {{ach_f_melhor}}; uma a cada {{m_pior}} m em {{ach_f_pior}}.</p>
         <div class="tab" data-tab="densidade"></div>
-        <p class="nota">Conta árvores, não copas: uma árvore jovem pesa o mesmo que um carvalho centenário. Diz onde há sombra, não porquê.</p>
+        <p class="nota">As árvores por 100 m contam as árvores junto às ruas, sem distinguir copa nem idade. A copa é a parte da freguesia coberta por copas mais altas que 3 m (LiDAR). A coluna «Novas» é a proporção das árvores com até 10 anos.</p>
       </div>
-      <div class="passo" data-r="100 m de rua" data-estado="faixas">
-        <h3>Cem metros de rua, vistos de cima</h3>
-        <p>{{Freg_melhor}} tem uma árvore a cada {{m_melhor}} m de rua; {{freg_pior}}, uma a cada {{m_pior}} m. Cada bola é uma árvore, em 100 m de rua e à escala.</p>
-        <p class="nota">Média das árvores junto às ruas de cada freguesia, sem distinguir copa nem idade.</p>
-      </div>
-      <div class="passo" data-r="Copa real" data-estado="copa">
-        <h3>A sombra que se vê do ar</h3>
-        <p>Contar árvores não é medir sombra: uma árvore nova dá pouca, uma velha dá muita. A <dfn>copa</dfn> (a parte de cima da árvore, com folhas) mede-se do ar com o laser do LiDAR da Direcção-Geral do Território: {{copa_cid}} do concelho está coberto por copas mais altas que 3 m.</p>
-        <p>Nas ruas, {{copa_r_baixa}} do comprimento ({{copa_km_baixa}} km) tem menos de 10 % de copa à volta; só {{copa_r_alta}} chega aos 30 %, o valor da regra 3-30-300. {{Copa_pior_f}} é a freguesia com menos copa ({{copa_pior_p}}).</p>
-        <p class="nota">Só conta onde há dados LiDAR fiáveis ({{copa_cob}} do concelho). Menos cobertura: {{copa_cob_baixa}}. Folhas LiDAR más foram retiradas (ver Fontes).</p>
-      </div>
-      <div class="passo" data-r="Árvores novas" data-estado="novas">
-        <h3>{{nov_n}} árvores ainda sem sombra</h3>
-        <p>O inventário só tem a classe de idade, não o ano de plantação. As árvores com 0 a 10 anos são {{nov_pct}} do total: {{nov_n}}. Ainda são pequenas, por isso a sombra que hoje lhes falta é a que vão dar.</p>
-        <p>{{nov_max_f}} tem a maior proporção ({{nov_max_p}}); {{nov_min_f}} a menor ({{nov_min_p}}).</p>
-      </div>
-      <div class="passo" data-r="Escolas e hospitais" data-estado="equip">
-        <h3>Sombra onde há crianças e doentes</h3>
-        <p>Das {{eq_esc_n}} escolas do OpenStreetMap, {{eq_esc_sem}} não têm uma só árvore do inventário a {{eq_raio}} m do recinto. Nos hospitais são {{eq_hosp_sem}} em {{eq_hosp_n}}.</p>
+    </section>
+
+    <section class="parte" id="parte-6" data-id="escolas">
+      <div class="passo" data-estado="equip">
+        <p class="lead">Das {{eq_esc_n}} escolas do OpenStreetMap, <b>{{eq_esc_sem}}</b> não têm uma só árvore do inventário a {{eq_raio}} m do recinto. Nos hospitais são {{eq_hosp_sem}} em {{eq_hosp_n}}.</p>
         <p>No total, {{eq_sem}} de {{eq_n}} equipamentos (escolas, jardins de infância, creches, hospitais) não têm árvore pública à volta, e {{eq_abaixo10}} têm menos de 10 % de copa.</p>
         <p class="nota">O raio de {{eq_raio}} m é uma escolha nossa. O inventário só tem árvores do domínio público: o pátio da escola, que é do recinto, não entra. As creches estão incompletas no OpenStreetMap.</p>
       </div>
-      <div class="passo passo--fecho" data-r="Em 3 números" data-estado="ruas">
-        <div class="rot">Em três números</div>
-        <div class="tres">
-          <div><b>{{pct_ruas_com}}</b><span>do comprimento das ruas tem árvores à porta</span></div>
-          <div><b>{{km_sem}} km</b><span>de ruas passam sem árvore perto</span></div>
-          <div><b>{{d_melhor}}</b><span>árvores por 100 m em {{freg_melhor}}, a freguesia mais arborizada</span></div>
-        </div>
-      </div>
     </section>
 
-    <section class="parte" id="parte-4" aria-labelledby="t4">
-      <div class="passo passo--titulo" data-r="Visão geral" data-estado="classif">
-        <div class="rot">Prancha IV de IV</div>
-        <h2 id="t4">As árvores <em>classificadas</em></h2>
-        <p>Algumas árvores têm estatuto de património. As <dfn>árvores de interesse público</dfn> são classificadas pelo Instituto da Conservação da Natureza e das Florestas (ICNF) pela idade, porte, raridade ou história.</p>
-        <h3>{{n_classif}} árvores, em 11 espécies</h3>
-        <p>Cada anel no mapa é uma árvore classificada no concelho. Qualquer intervenção nelas, ou na sua zona de protecção, precisa de autorização prévia do ICNF. Toque num anel para ver o diploma.</p>
+    <section class="parte" id="parte-7" data-id="classificadas">
+      <div class="passo" data-estado="classif">
+        <p class="lead"><b>{{n_classif}}</b> árvores têm estatuto de património, em 11 espécies. Cada anel no mapa é uma. Toque num anel para ver o diploma.</p>
+        <p>As <dfn>árvores de interesse público</dfn> são classificadas pelo Instituto da Conservação da Natureza e das Florestas (ICNF) pela idade, porte, raridade ou história. Qualquer intervenção nelas, ou na sua zona de protecção, precisa de autorização prévia do ICNF.</p>
         <p>A maior parte foi classificada em 2005 ({{n_2005}}). {{n_81_100}} têm entre 81 e 100 anos. No conjunto são {{pct_classif}} do inventário.</p>
-      </div>
-      <div class="passo" data-r="Metrósideros e palmeiras" data-estado="classif" data-arg="Metrosideros">
-        <h3>Os metrósideros</h3>
-        <p>O metrósidero (<i>Metrosideros excelsa</i>) é a espécie mais classificada: {{n_Metrosideros}} árvores. O Plano aponta a Avenida de Montevideu, arborizada com esta espécie de folha perene, como excepção: 89,2 % das ruas arborizadas do Porto têm árvores de folha caduca.<sup><a href="#nota-plano">1</a></sup> Em 2023, árvores classificadas dessa avenida apareceram com furos nos troncos. <a href="../casos/lista/">O caso está nos Horrores e sucessos.</a></p>
-        <h3 class="sub-t">As palmeiras</h3>
-        <p>As {{n_Phoenix}} palmeiras-das-canárias (<i>Phoenix canariensis</i>) classificadas são, a seguir, o grupo mais numeroso.</p>
-      </div>
-      <div class="passo" data-r="Casos" data-estado="classif">
-        <h3>Árvores nos nossos casos</h3>
-        <p>As árvores aparecem em {{n_casos}} casos de «Horrores e sucessos», o registo do que se perdeu ou se salvou na cidade. Cada um tem fotografias de antes e depois.</p>
-        {{lista_casos}}
-      </div>
-      <div class="passo passo--fecho" data-r="Em 3 números" data-estado="classif" data-arg="Metrosideros">
-        <div class="rot">Em três números</div>
-        <div class="tres">
-          <div><b>{{n_classif}}</b><span>árvores de interesse público classificadas</span></div>
-          <div><b>{{n_2005}}</b><span>foram classificadas em 2005</span></div>
-          <div><b>{{n_Metrosideros}}</b><span>são metrósideros, a espécie mais classificada</span></div>
-        </div>
+        <p>O metrósidero (<i>Metrosideros excelsa</i>) é a espécie mais classificada: {{n_Metrosideros}} árvores, a seguir as {{n_Phoenix}} palmeiras-das-canárias (<i>Phoenix canariensis</i>). O Plano aponta a Avenida de Montevideu, arborizada com metrósideros de folha perene, como excepção: 89,2 % das ruas arborizadas do Porto têm árvores de folha caduca.<sup><a href="#nota-plano" data-fonte>1</a></sup></p>
       </div>
     </section>
 
-    <section class="notas parte" id="parte-5" aria-labelledby="tn">
+    <section class="parte" id="parte-8" data-id="casos">
+      <div class="passo" data-estado="cidade">
+        <p class="lead">As árvores aparecem em <b>{{n_casos}}</b> casos de «Horrores e sucessos», o registo do que se perdeu ou se salvou na cidade. Cada um tem fotografias de antes e depois.</p>
+        {{lista_casos}}
+        <p class="nota">Em 2023, árvores classificadas da Avenida de Montevideu apareceram com furos nos troncos: o caso está na lista.</p>
+      </div>
+    </section>
+
+    <section class="notas parte" id="parte-9" data-id="fontes" aria-labelledby="tn">
+      <div class="passo" data-estado="cidade">
       <h2 id="tn">Como se contou, e o que fica de fora</h2>
       <ul>
         <li><b>Árvores:</b> inventário «Identificação e caracterização do arvoredo do Município do Porto», Câmara Municipal do Porto (actualizado a 1 de Outubro de 2026). Entraram {{n_total}} árvores dentro do concelho (CAOP 2025); {{n_fora}} com coordenadas fora do limite ficaram de fora.</li>
         <li><b>Idade:</b> classe estimada pela Câmara, não ano de plantação. {{n_sem_idade}} árvores não têm classe.</li>
         <li><b>Classificadas:</b> «Identificação e caracterização das árvores classificadas no Município do Porto», {{n_classif}} árvores.</li>
         <li><b>Ruas:</b> OpenStreetMap, vias para circulação (sem vias rápidas nem acessos de serviço). Uma rua «tem árvores» se, amostrada de 10 em 10 metros, metade ou mais dos pontos têm uma árvore do inventário a 15 metros ou menos.</li>
+        <li><b>Copa:</b> LiDAR da Direcção-Geral do Território, vegetação acima de 3 m fora das pegadas de edifícios; folhas LiDAR más foram retiradas.</li>
         <li id="nota-plano"><b>Plano de Arborização:</b> «Plano de Arborização da Cidade do Porto», Câmara Municipal do Porto, 2025. Os números do Plano referem-se a 2021 e a árvores de rua (20 154, cerca de 30 % do arvoredo); não se somam nem se comparam directamente com os do inventário de 2026.</li>
-        <li><b>Invasoras:</b> anexo II do Decreto-Lei n.º 92/2019, de 10 de Julho (Diário da República, 1.ª série, n.º 130), só as espécies invasoras em Portugal continental; as marcadas com asterisco no anexo (invasoras apenas nas regiões autónomas, como o <i>Acer pseudoplatanus</i>) ficam de fora. A Lei n.º 25/2023 (anexo I) alterou os anexos II e III, mas só na secção dos peixes (o achigã passou para o regime de excepção); as plantas ficaram como estavam.</li>
+        <li><b>Invasoras:</b> anexo II do Decreto-Lei n.º 92/2019, de 10 de Julho (Diário da República, 1.ª série, n.º 130), só as espécies invasoras em Portugal continental; as marcadas com asterisco no anexo (invasoras apenas nas regiões autónomas, como o <i>Acer pseudoplatanus</i>) ficam de fora. A Lei n.º 25/2023 alterou os anexos II e III, mas só na secção dos peixes. O eucalipto-comum, que o Plano chama invasora, não consta do anexo e não entra na contagem. Sem uma fonte para a origem de cada espécie, não classificámos as restantes como autóctones ou alóctones.</li>
         <li><b>Modelo:</b> o atlas «A forest in the grid», de databites.tech, com os dados de Barcelona, inspirou o desenho desta página.</li>
-        <li><b>Fotografias das espécies:</b> {{fotos_creditos}}.</li>
         <li><b>Licenças:</b> mapas das ruas © contribuidores do OpenStreetMap (ODbL); limites administrativos da CAOP 2025 (Direcção-Geral do Território).</li>
       </ul>
+      </div>
     </section>
 
     </div>
+
+    <div class="pe"><button type="button" id="b-fontes">Fontes e método</button></div>
   </aside>
 </main>
 <script type="application/json" id="dados">__DADOS__</script>

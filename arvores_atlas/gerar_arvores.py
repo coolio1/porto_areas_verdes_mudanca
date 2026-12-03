@@ -85,10 +85,15 @@ def numeros(d):
     m["pct_ruas_com"] = pct(com / km, 0)
     pf = sorted(d["por_freguesia"], key=lambda f: f["por_100m"])
     pior, melhor = pf[0], pf[-1]
-    curto = quem
-    m["freg_melhor"], m["d_melhor"], m["m_melhor"] = curto(melhor["freguesia"]), decimal(melhor["por_100m"], 2), str(round(100 / melhor["por_100m"]))
+    m["freg_melhor"], m["d_melhor"], m["m_melhor"] = quem(melhor["freguesia"]), decimal(melhor["por_100m"], 2), str(round(100 / melhor["por_100m"]))
     m["Freg_melhor"] = m["freg_melhor"][0].upper() + m["freg_melhor"][1:]
-    m["freg_pior"], m["d_pior"], m["m_pior"] = curto(pior["freguesia"]), decimal(pior["por_100m"], 2), str(round(100 / pior["por_100m"]))
+    m["freg_pior"], m["d_pior"], m["m_pior"] = quem(pior["freguesia"]), decimal(pior["por_100m"], 2), str(round(100 / pior["por_100m"]))
+    m["ach_f_melhor"], m["ach_f_pior"] = curto(melhor["freguesia"]), curto(pior["freguesia"])
+    m["ach_razao"] = str(round(melhor["por_100m"] / pior["por_100m"]))
+    novas_esp = Counter(a["esp"][i] for i in range(n) if a["idade"][i] == 0)
+    j, c_novas = novas_esp.most_common(1)[0]
+    m["ach_n"] = inteiro(c_novas)
+    m["ach_esp"] = (esp[j]["comum"].split(";")[0] or esp[j]["nome"]).strip().lower()
     cl = d["classificadas"]
     m["n_classif"] = str(len(cl))
     m["n_2005"] = str(sum(1 for c in cl if c["data"].startswith("2005")))
@@ -104,7 +109,7 @@ def numeros(d):
 def curto(nome):
     t = nome.replace("União das freguesias de ", "")
     ps = re.split(r", | e ", t)
-    return ps[0] + " e outras" if len(ps) > 1 else t
+    return ps[0] + " e outras" if len(ps) > 2 else t
 
 
 def lista_pt(itens):
@@ -156,12 +161,7 @@ def renderizar(d):
     if "extras" not in d:
         juntar_extras(d)
     t = (AQUI / "template.html").read_text(encoding="utf-8")
-    fotos = json.loads((AQUI / "fotos.json").read_text(encoding="utf-8"))
-    d["fotos"] = {k: v["f"] for k, v in fotos.items()}
     m = numeros(d)
-    m["fotos_creditos"] = "; ".join(
-        f'<i>{k.replace(" x ", " × ")}</i> ({v["o"]}): {v["autor"]}, {v["lic"]}, <a href="https://commons.wikimedia.org/wiki/File:{v["ficheiro"].replace(" ", "_")}">Wikimedia Commons</a>'
-        for k, v in fotos.items())
     t = re.sub(r"(\d) %", lambda x: x.group(1) + NBSP + "%", t)  # «30 %» nunca parte em fim de linha
     t = re.sub(r"\{\{(\w+)\}\}", lambda x: m[x.group(1)], t)           # KeyError = placeholder sem dado: falha alto
     dados = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

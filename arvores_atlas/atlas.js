@@ -9,25 +9,10 @@
 
   // ---- cores (tokens do site + uma cor por género em destaque) ----
   var VERDE = '#0B5232', PALIDO = '#AFBBB3', TINTA = '#1B2420';
-  var FORMA_GEN = { Pinus: 'conica', Cedrus: 'conica', Abies: 'conica', Picea: 'conica', Araucaria: 'conica',
-    Phoenix: 'palma', Washingtonia: 'palma', Trachycarpus: 'palma', Butia: 'palma', Chamaerops: 'palma', Cycas: 'palma',
-    Populus: 'colunar', Cupressus: 'colunar', Taxus: 'colunar', Thuja: 'colunar',
-    Camellia: 'arbusto', Magnolia: 'arbusto', Laurus: 'arbusto', Prunus: 'arbusto', Citrus: 'arbusto', Nerium: 'arbusto',
-    Quercus: 'ampla', Platanus: 'ampla', Tilia: 'ampla', Ulmus: 'ampla', Celtis: 'ampla', Fraxinus: 'ampla', Ficus: 'ampla' };
-  var TRONCO = '#6B4F3A';
-  function iconeSVG(forma, cor) {
-    var c = 'fill="' + cor + '"', t = 'fill="' + TRONCO + '"', f;
-    if (forma === 'conica') f = '<rect x="11" y="19" width="2" height="3" ' + t + '/><path d="M12 2 18.5 11H15l5 7H4l5-7H5.5z" ' + c + '/>';
-    else if (forma === 'palma') f = '<path d="M11 22q.6-8 1-12h1q-.4 4 0 12z" ' + t + '/><path d="M12 10Q5 4 2 9q5-3 10 1zM12 10q7-6 10-1-5-3-10 1zM12 10Q8 2 5 3q5 0 7 7zM12 10q4-8 7-7-5 0-7 7z" ' + c + '/>';
-    else if (forma === 'colunar') f = '<rect x="11" y="18" width="2" height="4" ' + t + '/><ellipse cx="12" cy="10" rx="3.6" ry="9" ' + c + '/>';
-    else if (forma === 'arbusto') f = '<rect x="11" y="16" width="2" height="5" ' + t + '/><ellipse cx="12" cy="12" rx="8.5" ry="5.5" ' + c + '/>';
-    else if (forma === 'ampla') f = '<rect x="11" y="15" width="2" height="7" ' + t + '/><ellipse cx="12" cy="10" rx="9.5" ry="7" ' + c + '/>';
-    else f = '<rect x="11" y="14" width="2" height="8" ' + t + '/><circle cx="12" cy="9" r="6.5" ' + c + '/>';
-    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + f + '</svg>';
-  }
-  function formaGenero(g) { return FORMA_GEN[g] || 'redonda'; }
-  var COR_GEN = { Quercus: '#8B5E34', Acer: '#A8324F', Platanus: '#6F9B2E', Pinus: '#1E6B8A', Populus: '#7A6BB0', Camellia: '#D9689A' };
+  var NOME_GEN = { Quercus: 'Carvalhos e sobreiros', Acer: 'Bordos', Platanus: 'Plátanos', Pinus: 'Pinheiros', Populus: 'Choupos', Camellia: 'Cameleiras', Tilia: 'Tílias', Metrosideros: 'Metrósideros', Cupressus: 'Ciprestes', Celtis: 'Lódãos', Liquidambar: 'Liquidâmbares', Prunus: 'Prunus' };
+  var COR_GEN = { Quercus: '#8B5E34', Acer: '#A8324F', Platanus: '#3E9467', Pinus: '#1E6B8A', Populus: '#6B8E23', Camellia: '#D9689A', Tilia: '#C28A1E', Metrosideros: '#B8472B' };
   var COR_INV = '#A8324F';
+  var X = D.extras || {};
   var INVASORAS = D.invasoras;                         // espécies do anexo II do Decreto-Lei 92/2019 presentes no inventário
 
   // ---- espécies e géneros por árvore ----
@@ -45,7 +30,7 @@
 
   // ---- estado ----
   var estado = { nome: 'cidade', arg: null };
-  var selEsp = -1;                                   // espécie isolada (passo «especies»)
+  var selEsp = -1, selGen = -1, selInv = false;      // um só filtro de conjunto: espécie, género ou invasoras
   var idadesOn = D.idades.map(function () { return true; });
   var cls = new Uint8Array(N);                       // 0 oculta, 1 verde, 2 destaque, 3 pálida
   var corDestaque = VERDE;
@@ -104,7 +89,7 @@
   });
   var nomeCurto = D.freguesias.map(function (n) {
     var t = n.replace('União das freguesias de ', ''), partes = t.split(/, | e /);
-    return partes.length > 1 ? partes[0] + ' e outras' : t;
+    return partes.length > 2 ? partes[0] + ' e outras' : t;
   });
   var porFreg = {}; D.por_freguesia.forEach(function (r) { porFreg[r.freguesia] = r; });
   var dens = D.freguesias.map(function (n) { return porFreg[n].por_100m; });
@@ -140,20 +125,20 @@
     if (a === 255) return idadesOn.every(Boolean);
     return idadesOn[a];
   }
+  function temSel() { return selEsp >= 0 || selGen >= 0 || selInv; }
+  function casa(i) { return selEsp >= 0 ? te[i] === selEsp : selGen >= 0 ? espGen[te[i]] === selGen : espInv[te[i]]; }
+  function corSel() { return selInv ? COR_INV : selGen >= 0 ? (COR_GEN[genNomes[selGen]] || '#3E9467') : selEsp >= 0 ? (COR_GEN[esp[selEsp].nome.split(' ')[0]] || '#3E9467') : VERDE; }
   function recalcular() {
-    var nome = estado.nome, arg = estado.arg;
-    var g = (nome === 'genero' && arg in genIdx) ? genIdx[arg] : -1;
-    corDestaque = nome === 'genero' ? (COR_GEN[arg] || VERDE) : nome === 'invasoras' ? COR_INV : VERDE;
-    var pale = ['freguesias', 'densidade', 'ruas', 'classif'].indexOf(nome) >= 0;
+    var nome = estado.nome, sel = temSel();
+    corDestaque = corSel();
+    var pale = ['densidade', 'ruas', 'classif'].indexOf(nome) >= 0;
     nVis = 0;
     for (var i = 0; i < N; i++) {
       if (!visivelIdade(i)) { cls[i] = 0; continue; }
       var c = 1;
-      if (selEsp >= 0) { if (te[i] === selEsp) c = 2; else if (pale) { cls[i] = 0; continue; } else c = 3; }
-      else if (pale) c = 3;
-      else if (g >= 0) c = espGen[te[i]] === g ? 2 : 3;
-      else if (nome === 'invasoras') c = espInv[te[i]] ? 2 : 3;
-      cls[i] = c; if (selEsp < 0 || te[i] === selEsp) nVis++;
+      if (sel) { if (casa(i)) { c = 2; nVis++; } else if (pale) { cls[i] = 0; continue; } else c = 3; }
+      else { if (pale) c = 3; nVis++; }
+      cls[i] = c;
     }
     $('c-n').textContent = fmt(nVis);
     $('c-txt').textContent = nVis === N ? 'árvores' : (nVis === 1 ? 'árvore' : 'árvores') + ' com os filtros';
@@ -210,7 +195,7 @@
       ctx.fillStyle = estilos[c][0]; ctx.globalAlpha = estilos[c][1];
       ctx.beginPath();
       var d = raio * 2;
-      var dd = (c === 2 && selEsp >= 0) ? d * 1.7 : d, rr = dd / 2;
+      var dd = (c === 2 && temSel()) ? d * 1.5 : d, rr = dd / 2;
       for (var i = 0; i < N; i++) {
         if (cls[i] !== c) continue;
         var x = tx[i], y = ty[i];
@@ -227,7 +212,9 @@
       D.classificadas.forEach(function (k) {
         if (k.idade && !visivelIdadeNome(k.idade)) return;
         if (selEsp >= 0 && k.especie.indexOf(esp[selEsp].nome) !== 0 && esp[selEsp].nome.indexOf(k.especie) !== 0) return;
-        var dentro = !estado.arg || k.especie.indexOf(estado.arg) === 0;
+        if (selGen >= 0 && k.especie.split(' ')[0] !== genNomes[selGen]) return;
+        if (selInv && INVASORAS.indexOf(k.especie) < 0) return;
+        var dentro = true;
         ctx.globalAlpha = dentro ? 1 : 0.18;
         ctx.beginPath(); ctx.arc(k.x, k.y, 6.2 * px, 0, 6.2832); ctx.fillStyle = '#FAFAF7'; ctx.fill();
         ctx.beginPath(); ctx.arc(k.x, k.y, 4.2 * px, 0, 6.2832); ctx.fillStyle = VERDE; ctx.fill();
@@ -344,74 +331,110 @@
 
   // ---- legenda (por estado) ----
   var elLeg = $('legenda');
+  function nomeSel() {
+    return selInv ? 'Invasoras' : selGen >= 0 ? (NOME_GEN[genNomes[selGen]] || genNomes[selGen]) : selEsp >= 0 ? (esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) : '';
+  }
   function legenda() {
     var n = estado.nome, h = '';
-    if (n === 'genero') {
-      var g = estado.arg, tot = 0, cnt = 0; esp.forEach(function (e, j) { if (genNomes[espGen[j]] === g) cnt += e.n; tot += e.n; });
-      h = '<h4>Género <i>' + g + '</i></h4><ul><li>' + iconeSVG(formaGenero(g), COR_GEN[g]) + '<span>' + g + '</span><span class="v">' + fmt(cnt) + '</span></li>' +
-        '<li><span class="sw" style="background:' + PALIDO + '"></span><span>Outros géneros</span><span class="v">' + fmt(tot - cnt) + '</span></li></ul>';
-    } else if (n === 'freguesias') {
-      h = '';
-    } else if (n === 'invasoras') {
-      h = '<h4>Invasoras (Decreto-Lei 92/2019)</h4><ul><li><span class="sw" style="background:' + COR_INV + '"></span><span>' + INVASORAS.length + ' espécies</span><span class="v">' + fmt(contarInv()) + '</span></li>' +
-        '<li><span class="sw" style="background:' + PALIDO + '"></span><span>Restantes árvores</span><span class="v">' + fmt(N - contarInv()) + '</span></li></ul><p>Acácias, bordo-negundo, espanta-lobos, ailanto, robínia, falsa-acácia-de-três-espinhos e outras.</p>';
-    } else if (n === 'ruas') {
+    if (n === 'ruas') {
       h = '<h4>Ruas</h4><ul><li><span class="sw sw--q" style="background:#1F8A55"></span><span>Com árvores a ≤ 15 m</span><span class="v">' + fmt1(D.rua_km_com_arvore) + ' km</span></li>' +
         '<li><span class="sw sw--q" style="background:#B7ADA0"></span><span>Sem árvores perto</span><span class="v">' + fmt1(D.rua_km_total - D.rua_km_com_arvore) + ' km</span></li></ul>';
-    } else if (n === 'densidade') {
-      h = '';
     } else if (n === 'classif') {
       h = '<h4>Árvores classificadas</h4><ul><li><span class="sw" style="background:' + VERDE + ';box-shadow:0 0 0 2px #FAFAF7,0 0 0 3px ' + VERDE + '"></span><span>Árvore classificada</span><span class="v">' + D.classificadas.length + '</span></li></ul><p>Toque num anel para ver o diploma.</p>';
+    } else if (temSel() && n !== 'densidade') {
+      h = '<h4>' + escapar(nomeSel()) + '</h4><ul><li><span class="sw" style="background:' + corSel() + '"></span><span>Escolhidas</span><span class="v">' + fmt(nVis) + '</span></li>' +
+        '<li><span class="sw" style="background:' + PALIDO + '"></span><span>Outras árvores</span><span class="v">' + fmt(N - nVis) + '</span></li></ul>';
     }
     elLeg.innerHTML = h; elLeg.hidden = !h;
   }
   function tabelas() {
-    var tf = document.querySelector('.tab[data-tab="freguesias"]'), td = document.querySelector('.tab[data-tab="densidade"]');
-    if (tf) tf.innerHTML = '<table><thead><tr><th></th><th>Género mais comum</th><th>Variedade</th><th>Árvores</th></tr></thead><tbody>' + D.freguesias.map(function (f, q) {
-      var r = porFreg[f]; return '<tr><td><span class="sw sw--q" style="background:' + (COR_GEN[r.genero_dominante] || '#8C9A91') + '"></span></td><td>' + nomeCurto[q] +
-        '<span class="sub"><i>' + r.genero_dominante + '</i>, ' + String(Math.round(r.quota_dominante * 1000) / 10).replace('.', ',') + ' %</span></td><td>' + String(r.simpson).replace('.', ',') + '</td><td>' + fmt(r.arvores) + '</td></tr>';
-    }).join('') + '</tbody></table>';
+    var td = document.querySelector('.tab[data-tab="densidade"]');
+    var cop = {}; (X.copa ? X.copa.por_freguesia : []).forEach(function (r) { cop[r.freguesia] = r.copa_pct; });
+    var nov = {}; (X.novas ? X.novas.por_freguesia : []).forEach(function (r) { nov[r.freguesia] = r.pct; });
+    function p1(v) { return v == null ? '–' : String(v.toFixed(0)) + ' %'; }
     if (td) {
       var ord = D.freguesias.map(function (f, q) { return q; }).sort(function (a, b) { return dens[b] - dens[a]; }), mx = Math.max.apply(null, dens);
-      td.innerHTML = '<table><thead><tr><th>Freguesia</th><th>Árvores por 100 m de rua</th></tr></thead><tbody>' + ord.map(function (q) {
-        return '<tr><td>' + nomeCurto[q] + '</td><td><span class="bar" style="width:' + (dens[q] / mx * 100) + '%"></span><b>' + String(dens[q]).replace('.', ',') + '</b></td></tr>'; }).join('') + '</tbody></table>';
+      td.innerHTML = '<table><thead><tr><th>Freguesia</th><th>Árvores por 100 m</th><th>Copa</th><th>Novas</th></tr></thead><tbody>' + ord.map(function (q) {
+        var f = D.freguesias[q];
+        return '<tr><td>' + nomeCurto[q] + '</td><td><span class="bar" style="width:' + (dens[q] / mx * 3.2) + 'rem"></span><b>' + String(dens[q]).replace('.', ',') + '</b></td><td>' + p1(cop[f]) + '</td><td>' + p1(nov[f]) + '</td></tr>'; }).join('') + '</tbody></table>';
     }
   }
   function fmt1(n) { return n.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   var _inv = -1; function contarInv() { if (_inv < 0) { _inv = 0; esp.forEach(function (e, j) { if (espInv[j]) _inv += e.n; }); } return _inv; }
 
-  // ---- filtro de espécie: pesquisa + atalhos (as mais comuns), um só estado ----
-  var elEsp = $('f-esp'), elEspX = $('f-esp-x'), boxChips = $('chips-especies'), rotEsp = {}, rotLista = [];
+  // ---- filtro de conjunto (um só): género, espécie ou invasoras; réguas, atalhos, pesquisa e ficha automática ----
+  var elEsp = $('f-esp'), elEspX = $('f-esp-x'), boxChips = $('chips-especies'), boxGen = $('lista-gen'), elFS = $('ficha-sel'), rotEsp = {}, rotLista = [], btsGen = [], btsEsp = [], btInv;
+  var nGenero = genNomes.map(function () { return 0; }); for (var q0 = 0; q0 < N; q0++) nGenero[espGen[te[q0]]]++;
+  var ordGen = genNomes.map(function (g, k) { return k; }).sort(function (a, b) { return nGenero[b] - nGenero[a]; });
   function rotuloEsp(j) { return (esp[j].comum.split(';')[0] || esp[j].nome) + ' · ' + esp[j].nome; }
+  function rotuloGen(k) { return (NOME_GEN[genNomes[k]] || genNomes[k]) + ' · género ' + genNomes[k]; }
+  function pcN(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }) + ' %'; }
   (function () {
     var dl = $('l-esp'), h = '';
-    esp.forEach(function (e, j) { var r = rotuloEsp(j); rotEsp[r.toLowerCase()] = j; rotLista.push(r.toLowerCase()); h += '<option value="' + escapar(r).replace(/"/g, '&quot;') + '">'; });
+    esp.forEach(function (e, j) { var r = rotuloEsp(j); rotEsp[r.toLowerCase()] = ['esp', j]; rotLista.push(r.toLowerCase()); h += '<option value="' + escapar(r).replace(/"/g, '&quot;') + '">'; });
+    genNomes.forEach(function (g, k) { var r = rotuloGen(k); rotEsp[r.toLowerCase()] = ['gen', k]; rotLista.push(r.toLowerCase()); h += '<option value="' + escapar(r).replace(/"/g, '&quot;') + '">'; });
     dl.innerHTML = h;
-    esp.slice(0, 14).forEach(function (e, j) {
+    var mx = nGenero[ordGen[0]];
+    ordGen.slice(0, 8).forEach(function (k) {
+      var g = genNomes[k], bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', 'false'); bt.style.setProperty('--c', COR_GEN[g] || '#8C9A91');
+      bt.innerHTML = '<span class="sw"></span><span class="nm"><i>' + g + '</i></span><span class="b"><span style="width:' + (nGenero[k] / mx * 100) + '%"></span></span><span class="v">' + pcN(nGenero[k] / N * 100, 1) + '</span>';
+      bt.title = NOME_GEN[g] || g; bt.onclick = function () { definirSel(selGen === k ? null : 'gen', k); };
+      bt.dataset.k = k; boxGen.appendChild(bt); btsGen.push(bt);
+    });
+    var ni = contarInv();
+    btInv = document.createElement('button'); btInv.type = 'button'; btInv.setAttribute('aria-pressed', 'false'); btInv.style.setProperty('--c', COR_INV);
+    btInv.innerHTML = '<span class="sw"></span><span class="nm">Invasoras</span><span class="b"><span style="width:' + (ni / mx * 100) + '%"></span></span><span class="v">' + pcN(ni / N * 100, 1) + '</span>';
+    btInv.title = 'Espécies do anexo II do Decreto-Lei 92/2019'; btInv.onclick = function () { definirSel(selInv ? null : 'inv', 0); };
+    boxGen.appendChild(btInv);
+    esp.slice(0, 8).forEach(function (e, j) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.setAttribute('aria-pressed', 'false');
-      var gn = e.nome.split(' ')[0], ft = (D.fotos || {})[e.nome];
-      bt.innerHTML = (ft ? '<img class="foto" src="../assets/images/arvores/' + ft + '" alt="" loading="lazy" width="28" height="28">' : iconeSVG(formaGenero(gn), COR_GEN[gn] || '#3E9467')) + '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
-      bt.onclick = function () { definirEsp(selEsp === j ? -1 : j); };
-      boxChips.appendChild(bt);
+      bt.innerHTML = '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
+      bt.onclick = function () { definirSel(selEsp === j ? null : 'esp', j); };
+      boxChips.appendChild(bt); btsEsp.push(bt);
     });
   })();
-  function definirEsp(j) {
-    selEsp = j;
-    Array.prototype.forEach.call(boxChips.children, function (c, q) { c.setAttribute('aria-pressed', String(q === j)); });
-    elEsp.value = j >= 0 ? rotuloEsp(j) : ''; elEsp.classList.toggle('on', j >= 0); elEspX.hidden = j < 0;
-    recalcular(); desenhar();
+  function definirSel(tipo, i) {
+    selEsp = tipo === 'esp' ? i : -1; selGen = tipo === 'gen' ? i : -1; selInv = tipo === 'inv';
+    btsGen.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.k === selGen)); });
+    btInv.setAttribute('aria-pressed', String(selInv));
+    btsEsp.forEach(function (c, q) { c.setAttribute('aria-pressed', String(q === selEsp)); });
+    elEsp.value = selEsp >= 0 ? rotuloEsp(selEsp) : selGen >= 0 ? rotuloGen(selGen) : selInv ? 'Invasoras' : ''; elEsp.classList.toggle('on', temSel()); elEspX.hidden = !temSel();
+    fichaSel(); recalcular(); legenda(); desenhar();
+  }
+  function definirEsp(j) { if (j >= 0) definirSel('esp', j); else definirSel(null, 0); }
+  function fichaSel() {
+    $('nota-esp').hidden = temSel();
+    if (!temSel()) { elFS.hidden = true; return; }
+    var n = 0, rua = 0, novas = 0, porF = D.freguesias.map(function () { return 0; });
+    var ruaT = 0, novasT = 0;
+    for (var i = 0; i < N; i++) {
+      if (tr[i]) ruaT++; if (ti[i] === 0) novasT++;
+      if (!casa(i)) continue;
+      n++; if (tr[i]) rua++; if (ti[i] === 0) novas++; porF[tf[i]]++;
+    }
+    var ord = porF.map(function (v, q) { return q; }).sort(function (a, b) { return porF[b] - porF[a]; });
+    var topo = ord[0], parte = porF[topo] / n * 100;
+    var tit = selInv ? 'Invasoras (DL 92/2019)' : selGen >= 0 ? '<i>' + genNomes[selGen] + '</i>' + (NOME_GEN[genNomes[selGen]] ? ' · ' + NOME_GEN[genNomes[selGen]].toLowerCase() : '') : escapar(nomeSel()) + ' · <i>' + escapar(esp[selEsp].nome) + '</i>';
+    var h = '<div class="rot">' + tit + ' · ' + fmt(n) + ' árvores</div>';
+    h += '<p>' + (parte >= 40 ? 'Cerca de ' + pcN(parte) + ' está' : 'A maior parte, ' + pcN(parte) + ', está') + ' em ' + escapar(nomeCurto[topo]) + '. ' +
+      pcN(rua / n * 100) + ' estão junto a uma rua (no total, ' + pcN(ruaT / N * 100) + '); ' + pcN(novas / n * 100) + ' têm até 10 anos (no total, ' + pcN(novasT / N * 100) + ').</p><ul>';
+    ord.slice(0, 4).forEach(function (q) {
+      h += '<li>' + escapar(nomeCurto[q]) + '<span>' + fmt(porF[q]) + ' · ' + pcN(porF[q] / porFreg[D.freguesias[q]].arvores * 100, 1) + ' das árvores da freguesia</span></li>';
+    });
+    elFS.innerHTML = h + '</ul>'; elFS.hidden = false;
   }
   function lerEsp() {
     var t = elEsp.value.trim().toLowerCase();
-    if (!t) { if (selEsp >= 0) definirEsp(-1); return; }
-    var j = rotEsp[t];
-    if (j === undefined) { var k = rotLista.findIndex(function (r) { return r.indexOf(t) === 0; }); if (k < 0) k = rotLista.findIndex(function (r) { return r.indexOf(t) >= 0; }); if (k >= 0) j = k; }
-    if (j !== undefined) definirEsp(j);
+    if (!t) { if (temSel()) definirSel(null, 0); return; }
+    if (t === 'invasoras') { definirSel('inv', 0); return; }
+    var r = rotEsp[t];
+    if (!r) { var k = rotLista.findIndex(function (x) { return x.indexOf(t) === 0; }); if (k < 0) k = rotLista.findIndex(function (x) { return x.indexOf(t) >= 0; }); if (k >= 0) r = rotEsp[rotLista[k]]; }
+    if (r) definirSel(r[0], r[1]);
   }
   elEsp.addEventListener('change', lerEsp);
   elEsp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lerEsp(); elEsp.blur(); } });
   elEsp.addEventListener('input', function () { if (rotEsp[elEsp.value.trim().toLowerCase()] !== undefined) lerEsp(); else if (!elEsp.value) lerEsp(); });
-  elEspX.onclick = function () { definirEsp(-1); };
+  elEspX.onclick = function () { definirSel(null, 0); };
 
   // ---- filtro de idades: toque alterna uma classe; arrastar escolhe um intervalo ----
   (function () {
@@ -461,89 +484,20 @@
   }
   function resumoFiltros() {
     var ni = nomeIdades(), fe = $('ff-esp'), fi = $('ff-ida');
-    fe.hidden = selEsp < 0; fi.hidden = !ni;
-    if (selEsp >= 0) fe.innerHTML = escapar(esp[selEsp].comum.split(';')[0] || esp[selEsp].nome) + ' <span aria-hidden="true">×</span>';
+    fe.hidden = !temSel(); fi.hidden = !ni;
+    if (temSel()) fe.innerHTML = escapar(nomeSel()) + ' <span aria-hidden="true">×</span>';
     if (ni) fi.innerHTML = escapar(ni) + ' <span aria-hidden="true">×</span>';
-    fe.setAttribute('aria-label', 'Tirar o filtro de espécie'); fi.setAttribute('aria-label', 'Tirar o filtro de idade');
-    $('filtros').hidden = selEsp < 0 && !ni;
-    $('f-esp-x').hidden = selEsp < 0; $('i-tudo').hidden = !ni;
+    fe.setAttribute('aria-label', 'Tirar o filtro de espécies'); fi.setAttribute('aria-label', 'Tirar o filtro de idade');
+    $('filtros').hidden = !temSel() && !ni;
+    $('f-esp-x').hidden = !temSel(); $('i-tudo').hidden = !ni;
   }
-  $('ff-esp').onclick = function () { definirEsp(-1); };
+  $('ff-esp').onclick = function () { definirSel(null, 0); };
   $('ff-ida').onclick = function () { $('i-tudo').click(); };
   // ---- gráficos do palco: barras (prancha II) e faixas de 100 m (prancha III) ----
   var elPalco = $('palco'), elGraf = $('graf');
   function pc(x, c) { return x.toLocaleString('pt-PT', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' %'; }
-  function desenharBarras() {
-    var tot = {}, rua = {}, nRua = 0;
-    for (var i = 0; i < N; i++) { var g = genNomes[espGen[te[i]]]; tot[g] = (tot[g] || 0) + 1; if (tr[i]) { rua[g] = (rua[g] || 0) + 1; nRua++; } }
-    var lista = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; }).slice(0, 8);
-    var NOME = { Quercus: 'Carvalhos e sobreiros', Acer: 'Bordos', Platanus: 'Plátanos', Pinus: 'Pinheiros', Populus: 'Choupos', Camellia: 'Cameleiras', Tilia: 'Tílias', Metrosideros: 'Metrósideros', Cupressus: 'Ciprestes', Celtis: 'Lódãos', Liquidambar: 'Liquidâmbares', Prunus: 'Prunus' };
-    var ESC = 16;
-    var h = '<div class="gv-cab"><span>% das árvores, por género</span><span>cheio = todas · contorno = junto a rua (≤ 15 m)</span></div><div class="gv-barras">';
-    lista.forEach(function (g) {
-      var a = tot[g] / N * 100, b = (rua[g] || 0) / nRua * 100;
-      h += '<div class="gv-l"><span>' + (NOME[g] || g) + '</span><div class="gv-trilho"><i class="gv-todas" style="width:' + (a / ESC * 100) + '%;background:' + (COR_GEN[g] || '#8C9A91') + '"></i><i class="gv-rua" style="width:' + (b / ESC * 100) + '%"></i></div><b>' + pc(a, 1) + '</b></div>';
-    });
-    h += '<i class="gv-linha" style="left:calc(var(--gv-col) + .75rem + (100% - var(--gv-col) - var(--gv-val) - 1.5rem) * ' + (15 / ESC) + ')"></i></div>';
-    h += '<div class="gv-ref">Tracejado: tecto de 15 % de Barcelona (o Plano do Porto não fixa tecto)</div>';
-    h += '<div class="gv-rodape">Fonte: Câmara Municipal do Porto, inventário de 1 Out 2026; ' + fmt(N) + ' árvores dentro do concelho. «Junto a rua» = a 15 m ou menos de uma rua do OpenStreetMap. A barra de contorno é a quota entre as ' + fmt(nRua) + ' árvores de rua.</div>';
-    return h;
-  }
-  function desenharFaixas() {
-    var ord = D.freguesias.map(function (f, q) { return q; }).sort(function (a, b) { return dens[b] - dens[a]; });
-    var mediana = ord[Math.floor(ord.length / 2)];
-    var sel = [[ord[0], 'a mais arborizada'], [mediana, 'a do meio'], [ord[ord.length - 1], 'a menos arborizada']];
-    var h = '<div class="gv-cab"><span>100 m de rua, à escala</span><span>uma bola = uma árvore</span></div>';
-    sel.forEach(function (s) {
-      var q = s[0], d = dens[q], esp = 100 / d, n = Math.floor(d), bolas = '';
-      for (var k = 0; k < Math.max(1, Math.round(d)); k++) bolas += '<i style="left:' + Math.min(97, (k + 0.5) * esp) + '%"></i>';
-      h += '<div class="gv-fx"><h5><span>' + nomeCurto[q] + '</span><em>' + s[1] + ' · 1 árvore a cada ' + Math.round(esp) + ' m</em></h5><div class="gv-faixa">' + bolas + '</div></div>';
-    });
-    h += '<div class="gv-rodape">Árvores do inventário a 15 m ou menos de ruas do OpenStreetMap, por 100 m de rua de cada freguesia (' + String(dens[ord[ord.length - 1]]).replace('.', ',') + ' a ' + String(dens[ord[0]]).replace('.', ',') + '). Média por freguesia, sem copa nem idade.</div>';
-    return h;
-  }
-  // ---- gráficos novos (extras.json): diversidade 30-20-10, árvores novas, copa, equipamentos ----
-  var X = D.extras || {};
-  function curtoF(n) { var t = n.replace('União das freguesias de ', ''), p = t.split(/, | e /); return p.length > 1 ? p[0] + ' e outras' : t; }
+  function curtoF(n) { var t = n.replace('União das freguesias de ', ''), p = t.split(/, | e /); return p.length > 2 ? p[0] + ' e outras' : t; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function linhaBarra(nome, valor, escala, cor, txt, rot) {
-    var w = Math.min(100, valor / escala * 100);
-    return '<div class="gv-l"><span>' + esc(nome) + (rot ? '<small>' + esc(rot) + '</small>' : '') + '</span><div class="gv-trilho"><i class="gv-todas" style="width:' + w + '%;background:' + cor + '"></i></div><b>' + txt + '</b></div>';
-  }
-  function marca(v, escala, rot) {
-    return '<i class="gv-linha" title="' + esc(rot) + '" style="left:calc(var(--gv-col) + .75rem + (100% - var(--gv-col) - var(--gv-val) - 1.5rem) * ' + (v / escala) + ')"></i>';
-  }
-  function desenharDiversidade() {
-    var f = X.diversidade.por_freguesia, c = X.diversidade.cidade, VERDE = '#3E9467', ALERTA = '#A8324F';
-    function bloco(tit, lim, esc_, chave, rotulo) {
-      var h = '<div class="gv-cab"><span>' + tit + '</span><span>tracejado = limite ' + lim + ' %</span></div><div class="gv-barras">';
-      f.slice().sort(function (a, b) { return b[chave] - a[chave]; }).forEach(function (r) {
-        h += linhaBarra(curtoF(r.freguesia), r[chave], esc_, r[chave] > lim ? ALERTA : VERDE, pc(r[chave], 1), rotulo(r));
-      });
-      return h + marca(lim, esc_, 'limite ' + lim + ' %') + '</div>';
-    }
-    return bloco('Espécie mais comum, % das árvores da freguesia', 10, 14, 'esp_top_pct', function (r) { return r.esp_top_comum; }) +
-      '<div style="height:1.1rem"></div>' +
-      bloco('Género mais comum, % das árvores da freguesia', 20, 28, 'gen_top_pct', function (r) { return r.gen_top; }) +
-      '<div class="gv-rodape">Concelho: espécie mais comum ' + pc(c.esp_top_pct, 1) + ', género mais comum ' + pc(c.gen_top_pct, 1) + '. Vermelho = acima do limite. Família não calculada (sem fonte). Fonte: inventário da Câmara, 1 Out 2026.</div>';
-  }
-  function desenharNovas() {
-    var f = X.novas.por_freguesia, c = X.novas.cidade, ESC = 45;
-    var h = '<div class="gv-cab"><span>% das árvores com 0 a 10 anos</span><span>tracejado = concelho (' + pc(c.pct, 1) + ')</span></div><div class="gv-barras">';
-    f.slice().sort(function (a, b) { return b.pct - a.pct; }).forEach(function (r) {
-      h += linhaBarra(curtoF(r.freguesia), r.pct, ESC, '#7DBF9A', pc(r.pct, 1), fmt(r.novas) + ' árvores');
-    });
-    return h + marca(c.pct, ESC, 'concelho') + '</div><div class="gv-rodape">' + fmt(c.novas) + ' árvores novas no concelho' + (c.sem_classe ? '; ' + c.sem_classe + ' sem classe de idade' : '') + '. O inventário só tem a classe de idade, não o ano de plantação.</div>';
-  }
-  function desenharCopa() {
-    var f = X.copa.por_freguesia, ESC = 40, L = X.copa.limites;
-    var h = '<div class="gv-cab"><span>% da freguesia coberta por copas (≥ 3 m)</span><span>tracejado = 30 % (regra 3-30-300)</span></div><div class="gv-barras">';
-    f.slice().sort(function (a, b) { return b.copa_pct - a.copa_pct; }).forEach(function (r) {
-      h += linhaBarra(curtoF(r.freguesia) + (r.cobertura_dados_pct < 95 ? '*' : ''), r.copa_pct, ESC, '#2F7D52', pc(r.copa_pct, 1), '');
-    });
-    h += marca(L[1], ESC, '30 %') + '</div><div class="gv-ref">Ruas: ' + pc(X.copa.ruas_pct[0], 0) + ' com menos de 10 % de copa, ' + pc(X.copa.ruas_pct[1], 0) + ' entre 10 e 30 %, ' + pc(X.copa.ruas_pct[2], 0) + ' com 30 % ou mais (janela de 10 m)</div>';
-    return h + '<div class="gv-rodape">Copa = vegetação acima de 3 m (LiDAR, Direcção-Geral do Território), fora das pegadas de edifícios. * Só com dados LiDAR fiáveis em parte da freguesia (ver texto). Concelho: ' + pc(X.copa.cidade_pct, 1) + ', com dados em ' + pc(X.copa.cobertura_dados_pct, 0) + ' do território.</div>';
-  }
   function desenharEquip() {
     var t = X.equipamentos.por_tipo, ordem = ['Escola', 'Jardim de infância', 'Creche', 'Escola superior', 'Hospital'];
     var h = '<div class="gv-cab"><span>Árvores públicas a ' + X.equipamentos.raio + ' m do recinto</span><span>copa = % do raio coberto</span></div>' +
@@ -557,8 +511,8 @@
     h += '<tr class="gv-tot"><td>Todos</td><td>' + tot.n + '</td><td>' + tot.s + '</td><td>' + tot.c + '</td><td></td><td>' + tot.b + '</td></tr></tbody></table>';
     return h + '<div class="gv-rodape">Escolas, jardins de infância, creches e hospitais do OpenStreetMap (ODbL); árvores do inventário da Câmara (só domínio público: o pátio do recinto não entra). Creches incompletas no OpenStreetMap. Raio de ' + X.equipamentos.raio + ' m: escolha nossa.</div>';
   }
-  var FAB_GRAF = { barras: desenharBarras, faixas: desenharFaixas };
-  if (X.diversidade) { FAB_GRAF.diversidade = desenharDiversidade; FAB_GRAF.novas = desenharNovas; FAB_GRAF.copa = desenharCopa; FAB_GRAF.equip = desenharEquip; }
+  var FAB_GRAF = {};
+  if (X.equipamentos) FAB_GRAF.equip = desenharEquip;
   var HTML_GRAF = {};
   function mostrarGraf() {
     var g = FAB_GRAF[estado.nome];
@@ -566,91 +520,37 @@
     if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = g(); elGraf.innerHTML = HTML_GRAF[estado.nome]; elGraf.scrollTop = 0; }
   }
 
-  // ---- painel: 5 separadores; em cada um, botões de vista (uma vista de cada vez, sem rolar) ----
+  // ---- painel: menu secundário (.menu2) com 8 vistas; cada uma é uma só secção, sem sub-níveis ----
   var partes = Array.prototype.slice.call(document.querySelectorAll('.parte'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.partes button'));
-  var passos = [], parteActual = -1, vistaActual = -1, vistaDe = [];
-  partes.forEach(function (parte, pi) {
-    var ps = Array.prototype.slice.call(parte.querySelectorAll('.passo'));
-    ps.forEach(function (p) { passos.push(p); });
-    vistaDe[pi] = 0;
-    if (!ps.length) return;
-    var nav = document.createElement('div'); nav.className = 'vistas'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Vistas desta prancha');
-    var tit = document.createElement('span'); tit.className = 'vistas__t'; nav.appendChild(tit);
-    var pts = document.createElement('span'); pts.className = 'dots'; nav.appendChild(pts);
-    ps.forEach(function (p, k) {
-      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vista'; bt.title = p.dataset.r || ('Vista ' + (k + 1)); bt.setAttribute('aria-label', bt.title); bt.setAttribute('aria-pressed', 'false');
-      bt.onclick = function () { ir(pi, k); };
-      pts.appendChild(bt);
-    });
-    parte.insertBefore(nav, ps[0]);
-  });
-  // sequência única de vistas (e das fontes), para «Anterior» e «Seguinte» atravessarem as pranchas
-  var seq = []; partes.forEach(function (parte, pi) { var n = parte.querySelectorAll('.passo').length; if (!n) seq.push([pi, 0]); for (var k = 0; k < n; k++) seq.push([pi, k]); });
-  function rotuloSeq(q) {
-    var parte = partes[q[0]], ps = parte.querySelectorAll('.passo'), nome = tabs[q[0]].textContent.replace(/^[IV]+/, '');
-    return ps.length ? (q[1] === 0 ? nome + ' · ' : '') + ps[q[1]].dataset.r : nome;
-  }
-  function posSeq() { for (var i = 0; i < seq.length; i++) if (seq[i][0] === parteActual && (seq[i][1] === vistaActual || !partes[parteActual].querySelector('.passo'))) return i; return 0; }
-  function passo(d) { var i = posSeq() + d; if (i < 0 || i >= seq.length) return; ir(seq[i][0], seq[i][1]); }
-  partes.forEach(function (parte, pi) {
-    if (!parte.querySelector('.passo')) return;
-    var nav = document.createElement('div'); nav.className = 'vnav';
-    nav.innerHTML = '<button type="button" class="vnav__a"></button><button type="button" class="vnav__s"></button>';
-    nav.firstChild.onclick = function () { passo(-1); }; nav.lastChild.onclick = function () { passo(1); };
-    parte.appendChild(nav);
-  });
-  function actualizarNav() {
-    var i = posSeq(), nav = partes[parteActual].querySelector('.vnav'); if (!nav) return;
-    var a = nav.firstChild, s = nav.lastChild;
-    a.hidden = i === 0; s.hidden = i === seq.length - 1;
-    if (i > 0) a.innerHTML = '<span aria-hidden="true">←</span> ' + escapar(rotuloSeq(seq[i - 1]));
-    if (i < seq.length - 1) s.innerHTML = escapar(rotuloSeq(seq[i + 1])) + ' <span aria-hidden="true">→</span>';
-  }
-  var passoGen = document.querySelector('.passo[data-estado="genero"]'), generoActual = 'Quercus';
-  function escolherGenero(g) {
-    generoActual = g;
-    Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === g)); });
-    Array.prototype.forEach.call(passoGen.querySelectorAll('.sub'), function (q) { q.hidden = q.dataset.g !== g; });
-    activar(passoGen);
-  }
-  if (passoGen) Array.prototype.forEach.call(passoGen.querySelectorAll('.gsel__b'), function (b) {
-    var g = b.dataset.g; b.querySelector('.ico-l').innerHTML = iconeSVG(formaGenero(g), COR_GEN[g]);
-    b.onclick = function () { escolherGenero(g); };
-  });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#menu button'));
+  var ids = partes.map(function (p) { return p.dataset.id; });
+  var parteActual = -1, anterior = 0, btFontes = $('b-fontes');
   function activar(p) {
-    var novo = { nome: p.dataset.estado, arg: p === passoGen ? generoActual : (p.dataset.arg || null) };
-    if (novo.nome === estado.nome && novo.arg === estado.arg) return;
+    var novo = { nome: p.dataset.estado, arg: null };
+    if (novo.nome === estado.nome) return;
     estado = novo; if (estado.nome !== 'classif') fecharFicha();
     legenda(); mostrarGraf(); recalcular(); desenhar();
   }
   function ir(pi, k, semHash) {
+    if (typeof pi === 'string') pi = ids.indexOf(pi);
     if (pi < 0 || pi >= partes.length) return;
-    var ps = partes[pi].querySelectorAll('.passo');
-    if (ps.length) { k = Math.max(0, Math.min(ps.length - 1, k == null ? vistaDe[pi] : k)); vistaDe[pi] = k; }
+    if (pi < tabs.length) anterior = pi;
     partes.forEach(function (q, i) { q.classList.toggle('on', i === pi); });
     tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === pi)); t.tabIndex = i === pi ? 0 : -1; });
-    Array.prototype.forEach.call(partes[pi].querySelectorAll('.passo'), function (p, i) { p.classList.toggle('on', i === k); });
-    Array.prototype.forEach.call(partes[pi].querySelectorAll('.vista'), function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
-    var vt = partes[pi].querySelector('.vistas__t'); if (vt && ps.length) vt.textContent = ps[k].dataset.r + ' · ' + (k + 1) + ' de ' + ps.length;
-    parteActual = pi; vistaActual = k; actualizarNav();
-    if (ps.length) { ps[k].scrollTop = 0; if (ps[k] === passoGen) escolherGenero(generoActual); else activar(ps[k]); }
-    if (!semHash && history.replaceState) history.replaceState(null, '', '#p' + (pi + 1) + (ps.length ? 'v' + (k + 1) : ''));
+    var p = partes[pi].querySelector('.passo'); p.classList.add('on'); p.scrollTop = 0;
+    btFontes.textContent = pi === ids.length - 1 ? '← Voltar ao atlas' : 'Fontes e método';
+    parteActual = pi; activar(p);
+    if (!semHash && history.replaceState) history.replaceState(null, '', '#' + ids[pi]);
   }
   tabs.forEach(function (t, i) {
-    t.onclick = function () { ir(i, null); };
+    t.onclick = function () { ir(i); };
     t.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      var j = (i + d + tabs.length) % tabs.length; ir(j, null); tabs[j].focus(); e.preventDefault();
+      var j = (i + d + tabs.length) % tabs.length; ir(j); tabs[j].focus(); e.preventDefault();
     });
   });
-  // setas ← → trocam de vista quando o foco não está num campo
-  document.addEventListener('keydown', function (e) {
-    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA' || e.target === cv || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target && e.target.closest && e.target.closest('.partes')) return;
-    if (e.key === 'ArrowRight') { passo(1); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft') { passo(-1); e.preventDefault(); }
-  });
+  btFontes.onclick = function () { ir(parteActual === ids.length - 1 ? anterior : ids.length - 1); };
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-fonte]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ir(ids.length - 1); var n = $('nota-plano'); if (n) n.scrollIntoView(); }); });
   var movel = window.matchMedia('(max-width: 820px)');
   movel.addEventListener('change', function () { ajustar(); });
 
@@ -659,7 +559,7 @@
   window.addEventListener('resize', function () { medirBarra(); ajustar(); });
   window.addEventListener('load', function () { medirBarra(); ajustar(); });
   medirBarra(); tabelas(); recalcular(); legenda(); ajustar();
-  (function () { var m = /^#p(\d)(?:v(\d+))?$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] - 1 : 0, !m); })();
+  (function () { var m = location.hash.slice(1), k = ids.indexOf(m); ir(k >= 0 ? k : 0, 0, k < 0); })();
   if (!REDUZIDO) revelar(performance.now());
-  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; }, ir: ir, esp: definirEsp };   // para os testes
+  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; }, ir: ir, esp: definirEsp, sel: definirSel };   // para os testes
 })();
