@@ -1,10 +1,10 @@
 /* casos.css — «Dossiê» (proposta B, escolhida 2026-11-21): ficha de cada caso (_layouts/caso.html) e lista /casos/lista/.
    Tudo dentro de .caso. IBM Plex (plex.css, ligada pela moldura). Vermelho/azul = galeria (marca, nunca texto corrido). */
 .caso {
-  --papel: #FAFAF7; --tinta: #1A1714; --suave: #6B6358; --verde: #0B5232; --fio: #D9D3C7;
+  --papel: #FAFAF7; --tinta: #10212C; --suave: #3E5260; --verde: #0B5232; --fio: #C9D3D0;
   --horrores: #B42F2F; --sucessos: #3E6AB3;
   --serif: "IBM Plex Serif", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  max-width: 1344px; margin: 0 auto; padding: 0 0 90px; color: var(--tinta); font-family: var(--sans); hyphens: none; -webkit-hyphens: none;
+  max-width: 1344px; margin: 24px auto; padding: 0 0 60px; background: var(--papel); border: 1px solid var(--tinta); color: var(--tinta); font-family: var(--sans); hyphens: none; -webkit-hyphens: none;
 }
 .caso a { color: var(--verde); }
 .caso :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
@@ -30,7 +30,7 @@
 .caso-etiqueta.caso-horrores { background: none; color: var(--horrores); } .caso-etiqueta.caso-horrores i { background: var(--horrores); }
 .caso-etiqueta.caso-sucessos { background: none; color: var(--sucessos); } .caso-etiqueta.caso-sucessos i { background: var(--sucessos); }
 .caso h1 { font: 600 clamp(34px, 5.4vw, 72px)/1.02 var(--serif); letter-spacing: -.025em; margin: 14px 0 0; max-width: 18ch; }
-.caso-lead { margin: 24px 0 0; max-width: 40ch; font: 400 clamp(19px, 2vw, 25px)/1.4 var(--serif); color: #3F392F; border-top: 1px solid var(--tinta); padding-top: 20px; }
+.caso-lead { margin: 24px 0 0; max-width: 40ch; font: 400 clamp(19px, 2vw, 25px)/1.4 var(--serif); color: #3E5260; border-top: 1px solid var(--tinta); padding-top: 20px; }
 
 .caso-colunas { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px; align-items: flex-start; }
 .caso-coluna-texto { flex: 999 1 560px; min-width: 0; }
@@ -76,7 +76,7 @@
 .caso-abas a + a { border-left: 1px solid var(--tinta); }
 .caso-abas a.on { background: var(--tinta); color: var(--papel); }
 .casos-indice h1 { font: 600 clamp(40px, 7vw, 96px)/.98 var(--serif); max-width: none; margin: 0; }
-.caso-intro { margin: 18px 0 26px; max-width: 46ch; font: 400 20px/1.5 var(--serif); color: #3F392F; border-bottom: 3px double var(--tinta); padding-bottom: 24px; }
+.caso-intro { margin: 18px 0 26px; max-width: 46ch; font: 400 20px/1.5 var(--serif); color: #3E5260; border-bottom: 3px double var(--tinta); padding-bottom: 24px; }
 .caso-filtros { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
 .caso-filtros i { width: 12px; height: 12px; }
 .caso-grupo { display: flex; flex-wrap: wrap; border: 1px solid var(--tinta); font: 500 13px/1 var(--mono); }

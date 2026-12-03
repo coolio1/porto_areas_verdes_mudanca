@@ -18,8 +18,8 @@
 .cap-4 { --cc: #9B3F8C; --ct: #86327A; }
 .cap-5 { --cc: #3F9C80; --ct: #226F59; }
 
-body { background: var(--a-paper); }
-main:has(> article.post) { max-width: 1000px; margin: 0 auto; padding: 0 32px 0 116px; }
+body { background: var(--pv-mesa, #E6EDEB); }
+main:has(> article.post) { max-width: 1000px; margin: 24px auto; padding: 0 32px 24px 116px; }
 article.post { font-family: var(--a-serif); color: var(--a-ink); hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; }
 article.post a { color: var(--a-brand); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 article.post a:focus-visible { outline: 2px solid var(--a-brand); outline-offset: 3px; }

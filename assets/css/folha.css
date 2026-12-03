@@ -10,7 +10,7 @@
   --marca: #0B5232;
   --fundo: #E6EDEB;          /* mesa por trás da folha */
   --folha: #FAFAF7;          /* papel */
-  --tinta: #10212C; --tinta2: #3E5260; --tinta3: #6B7E89;
+  --tinta: #10212C; --tinta2: #3E5260; --tinta3: #56697A;
   --fio: #10212C; --grid: #CBD5D3;
   --placa: #E6EDEB;          /* fundo das figuras */
   /* capítulos: preenchimento (--cap-*) */
@@ -137,14 +137,6 @@
 .folha-pg .leaflet-popup-tip { box-shadow: none; border: 1px solid var(--fio); }
 .folha-pg .leaflet-control-attribution { font: 10px var(--mono); }
 
-/* rodapé (moldura.js, data-rodape="leitura"): uma linha sob a folha */
-.folha-pg .pv-rodape--leitura { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; text-align: left;
-  max-width: 1400px; margin: 0 auto; padding: 16px 20px 28px; font-size: 13px; color: var(--tinta2); }
-.folha-pg .pv-rodape--leitura .pv-rodape__logo img { width: 26px; height: 26px; opacity: 1; }
-.folha-pg .pv-rodape--leitura p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; flex: 1; }
-.folha-pg .pv-rodape--leitura p br { display: none; }
-.folha-pg .pv-rodape__nome { font-weight: 700; color: var(--tinta); }
-.folha-pg .pv-rodape__fontes { font: 11.5px var(--mono); }
 
 @media (max-width: 900px) {
   .pg { padding: 12px 0 0; }
@@ -160,6 +152,5 @@
   [data-abas] { width: 100%; }   /* abas: as três à vista, sem deslizar escondido */
   [data-abas] #abas-mobilidade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
   [data-abas] #abas-mobilidade a { white-space: normal; line-height: 1.25; padding: 8px 7px; display: flex; align-items: center; }
-  .folha-pg .pv-rodape--leitura { padding: 14px 16px 22px; }
 }
 @media print { .folha-pg { background: #fff; } }

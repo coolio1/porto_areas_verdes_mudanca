@@ -14,7 +14,7 @@
    cantos redondos, etiquetas mono, IBM Plex. Só modo claro (escuro = fase 2: redefinir estes tokens sob
    prefers-color-scheme e :root[data-theme="dark"], como na V2b). */
 :root{
-  --papel:#FAFAF7;--tinta:#10212C;--suave:#4B6270;--filete:#10212C;--fino:#C9D3D0;--painel:#FAFAF7;--realce:#EEF2EF;--marca:#0B5232;
+  --papel:#FAFAF7;--tinta:#10212C;--suave:#3E5260;--filete:#10212C;--fino:#C9D3D0;--painel:#FAFAF7;--realce:#EEF2EF;--marca:#0B5232;
   /* placa do mapa (fundo «Carta») */
   --map-papel:#E6EDEB;--map-agua:#A9CADB;--map-fora:#F3F4F0;--map-grade:rgba(16,33,44,.10);--map-rot-agua:#2F5A70;--map-halo:#E6EDEB;
   /* cor-guia de cada tema (cromo, AA sobre o papel) */
@@ -292,11 +292,6 @@ body.mu .pv-rodape__nome{font:700 12.5px var(--sans);color:var(--tinta)}
 /* «Dossiê» (/casos/, template_casos.html): a mesma folha da Mobilidade (assets/css/folha.css): mesa, barra emoldurada, folha de filete,
    título 700 34 px com a 2.ª parte a verde; por baixo, números, mapa + índice e cartões */
 body.mu-dossie{display:block;height:auto;overflow:auto;background:#E6EDEB;font-family:var(--sans)}
-body.mu-dossie .pv-rodape--leitura{display:flex;align-items:center;gap:12px;max-width:1400px;margin:0 auto;padding:16px 20px 28px;font-size:13px;color:#3E5260;position:static;background:none;border:0}
-body.mu-dossie .pv-rodape--leitura p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;flex:1;margin:0}
-body.mu-dossie .pv-rodape--leitura p br{display:none}
-body.mu-dossie .pv-rodape--leitura .pv-rodape__logo img{width:26px;height:26px}
-body.mu-dossie .pv-rodape__nome{font-weight:700}body.mu-dossie .pv-rodape__fontes{font:11.5px var(--mono)}
 .dos-pg{padding:18px 20px 0}
 .dos-frame{--m:26px;position:relative;overflow:hidden;margin:0 auto;max-width:1400px;background:#FAFAF7;border:1.5px solid var(--tinta);padding:var(--m)}
 .dos-frame::before{content:"";position:absolute;inset:calc(var(--m) - 6px);border:1px solid var(--tinta);pointer-events:none}
@@ -715,7 +710,7 @@ body.mu-dossie .pv-rodape__nome{font-weight:700}body.mu-dossie .pv-rodape__fonte
       CV.width = Math.round(W * d); CV.height = Math.round(H * d); CV.style.width = W + 'px'; CV.style.height = H + 'px';
     }
     var x = CV.getContext('2d'), carta = MU.fundoActual === 'carta';
-    var SUAVE = '#4B6270', GRADE = 'rgba(16,33,44,.10)', FORA = '#F3F4F0', HALO = carta ? '#E6EDEB' : '#FFFFFF';
+    var SUAVE = '#3E5260', GRADE = 'rgba(16,33,44,.10)', FORA = '#F3F4F0', HALO = carta ? '#E6EDEB' : '#FFFFFF';
     x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
     var a0 = map.latLngToContainerPoint([B.N, B.W]), a1 = map.latLngToContainerPoint([B.S, B.E]);
     /* esquadria da área de estudo */
@@ -1481,7 +1476,7 @@ MU.registarTema({
             filter: function (f) { return f.properties.c === c[0]; },
             style: function () { return { stroke: false, fillColor: c[2], fillOpacity: 0.75 }; },
             onEachFeature: function (f, layer) {
-              layer.bindPopup('<b style="font-size:13px;">' + c[1] + '</b><br><span style="color:#4B6270;">1979 &mdash; ' +
+              layer.bindPopup('<b style="font-size:13px;">' + c[1] + '</b><br><span style="color:#3E5260;">1979 &mdash; ' +
                 f.properties.ha.toLocaleString('pt-PT') + ' ha</span>');
             }
           });

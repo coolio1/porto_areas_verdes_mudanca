@@ -349,7 +349,7 @@
       CV.width = Math.round(W * d); CV.height = Math.round(H * d); CV.style.width = W + 'px'; CV.style.height = H + 'px';
     }
     var x = CV.getContext('2d'), carta = MU.fundoActual === 'carta';
-    var SUAVE = '#4B6270', GRADE = 'rgba(16,33,44,.10)', FORA = '#F3F4F0', HALO = carta ? '#E6EDEB' : '#FFFFFF';
+    var SUAVE = '#3E5260', GRADE = 'rgba(16,33,44,.10)', FORA = '#F3F4F0', HALO = carta ? '#E6EDEB' : '#FFFFFF';
     x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
     var a0 = map.latLngToContainerPoint([B.N, B.W]), a1 = map.latLngToContainerPoint([B.S, B.E]);
     /* esquadria da área de estudo */

@@ -1,39 +1,18 @@
 /* 50 Espaços — «Dossiê de campo». Tudo sob .e50 para não colidir com o layout default. */
 
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("../fonts/schibsted-grotesk-vf.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Literata";
-  src: url("../fonts/literata-vf.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Literata";
-  src: url("../fonts/literata-vf-italic.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: italic;
-  font-display: swap;
-}
-
 .e50 {
-  --papel: #f6f7f4;
+  --papel: #FAFAF7;
   --superficie: #ffffff;
-  --floresta: #1f4d2b;
+  --floresta: #0B5232;
   --verde: #2e7d32;
   --sinal: #e8c21a;
-  --grafite: #23282b;
-  --rio: #2b6c8f;
-  --suave: #5d665f;
-  --traco: #c9cfc6;
+  --grafite: #10212C;
+  --rio: #0B5232;
+  --suave: #3E5260;
+  --traco: #C9D3D0;
 
-  --sans: "Schibsted Grotesk", system-ui, sans-serif;
-  --serif: "Literata", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, serif;
 
   background: var(--papel);
   color: var(--grafite);
@@ -41,6 +20,7 @@
   font-size: 1.0625rem;
   line-height: 1.65;
   padding: 0 1rem 4rem;
+  max-width: 1100px; margin: 24px auto; border: 1px solid var(--grafite);   /* folha sobre a mesa do site */
 }
 
 /* O layout default do site é sempre claro: o tema escuro só se activa com data-theme="dark". */
@@ -139,12 +119,12 @@
 .e50 .filtros { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; font-family: var(--sans); margin: 0 0 1.4rem; }
 .e50 .filtro-select { display: inline-flex; align-items: center; gap: 0.6rem; font: 600 0.95rem var(--sans); }
 .e50 .filtros select {
-  font: 500 1rem var(--sans); color: var(--grafite); background: var(--superficie);
-  border: 1.5px solid var(--grafite); padding: 0.4rem 0.7rem; border-radius: 0;
+  font: 400 13px var(--sans); color: var(--grafite); background: var(--papel);
+  border: 1px solid var(--grafite); padding: 6px 8px; border-radius: 0;
 }
 .e50 .filtro-pilula input { position: absolute; opacity: 0; }
 .e50 .filtro-pilula span { display: inline-block; padding: 0.4rem 0.9rem; border: 1.5px solid var(--grafite); font: 600 0.95rem var(--sans); cursor: pointer; background: var(--superficie); }
-.e50 .filtro-pilula input:checked + span { background: var(--sinal); color: #23282b; }
+.e50 .filtro-pilula input:checked + span { background: var(--sinal); color: #10212C; }
 .e50 .filtro-pilula input:focus-visible + span, .e50 .filtros select:focus-visible { outline: 3px solid var(--rio); outline-offset: 2px; }
 .e50 .contagem { margin: 0 0 0 auto; font: 500 0.95rem var(--sans); color: var(--suave); }
 
@@ -159,12 +139,12 @@
 .e50 .espacos-lista .info { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
 .e50 .espacos-lista .nome { font: 700 1.05rem/1.25 var(--sans); }
 .e50 .espacos-lista .local { font: 450 0.9rem/1.3 var(--sans); color: var(--suave); }
-.e50 .espacos-lista .de-50 { align-self: flex-start; margin-top: 0.25rem; padding: 0.05rem 0.45rem; background: var(--sinal); color: #23282b; font: 650 0.8rem/1.4 var(--sans); }
+.e50 .espacos-lista .de-50 { align-self: flex-start; margin-top: 0.25rem; padding: 0.05rem 0.45rem; background: var(--sinal); color: #10212C; font: 650 0.8rem/1.4 var(--sans); }
 .e50 .espacos-lista li:hover, .e50 .espacos-lista li.activo, .e50 .espacos-lista li:focus-within { background: var(--superficie); }
 .e50 .espacos-lista li:hover .nome, .e50 .espacos-lista li.activo .nome { color: var(--floresta); text-decoration: underline; }
 .e50 .vazio { font: 500 1rem var(--sans); color: var(--suave); padding: 1rem 0; }
-.e50 .legenda-mapa { background: rgba(255, 255, 255, 0.92); border: 1.5px solid #23282b; padding: 0.35rem 0.6rem; font: 600 0.85rem/1.5 var(--sans); color: #23282b; display: flex; flex-direction: column; }
-.e50 .legenda-mapa .ponto { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid #23282b; background: #f6f7f4; vertical-align: -0.1rem; margin-right: 0.35rem; }
+.e50 .legenda-mapa { background: rgba(255, 255, 255, 0.92); border: 1.5px solid #10212C; padding: 0.35rem 0.6rem; font: 600 0.85rem/1.5 var(--sans); color: #10212C; display: flex; flex-direction: column; }
+.e50 .legenda-mapa .ponto { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid #10212C; background: #f6f7f4; vertical-align: -0.1rem; margin-right: 0.35rem; }
 .e50 .legenda-mapa .ponto.sel { background: #2e7d32; }
 @media (min-width: 56rem) {
   .e50 .lista-mapa { grid-template-columns: minmax(20rem, 28rem) minmax(0, 1fr); gap: 2rem; }

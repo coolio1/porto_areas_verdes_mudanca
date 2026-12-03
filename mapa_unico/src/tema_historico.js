@@ -141,7 +141,7 @@
             filter: function (f) { return f.properties.c === c[0]; },
             style: function () { return { stroke: false, fillColor: c[2], fillOpacity: 0.75 }; },
             onEachFeature: function (f, layer) {
-              layer.bindPopup('<b style="font-size:13px;">' + c[1] + '</b><br><span style="color:#4B6270;">1979 &mdash; ' +
+              layer.bindPopup('<b style="font-size:13px;">' + c[1] + '</b><br><span style="color:#3E5260;">1979 &mdash; ' +
                 f.properties.ha.toLocaleString('pt-PT') + ' ha</span>');
             }
           });

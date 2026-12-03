@@ -1,2 +1,2 @@
-Schibsted Grotesk e Literata: SIL Open Font License 1.1 (fonte: fontsource, via jsDelivr, 2026-10-25).
+(Schibsted Grotesk e Literata retiradas em 2026-12-03: o site usa só IBM Plex.)
 IBM Plex Sans, Serif e Mono: SIL Open Font License 1.1 (fonte: Google Fonts, subconjunto latin, 2026-11-15).

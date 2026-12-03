@@ -11,6 +11,12 @@ Raiz = site Jekyll/GitHub Pages; detalhe em `docs/estrutura.md`.
 - `layers/`, `layers_historico/` — layers partilhados na raiz; `docs/` — planos e specs (fora do Jekyll).
 - `assets/js/moldura.js` (menu, abas da Mobilidade e rodapé: única fonte), `nav.py` (atalho que devolve a etiqueta `<script>`), `assets/css/porto-verde.css`, `check_leaflet_init.py`.
 
+## Estilo único do site (2026-12-03, pedido do utilizador)
+- **Só IBM Plex** (Sans interface e títulos 700, Serif texto, Mono rótulos); Schibsted Grotesk e Literata retiradas. `moldura.js` liga `plex.css` em todas as páginas.
+- **Fundo = mesa `#E6EDEB` (`--pv-mesa`) em todas as páginas**, com o conteúdo numa «folha» de papel `#FAFAF7` com filete (`main` no `default.html`, `.caso`, `.e50`, folhas de `folha.css`); mapa único, atlas e entrada ocupam o ecrã e não mostram a mesa.
+- **Tinta `#10212C`; cinzentos de texto só `#3E5260` (secundário) e `#56697A` (terciário)**; sem tintas quentes nem `#1B2420`/`#4B6270`. Rodapé único (`.pv-rodape--leitura` em `porto-verde.css`; só o mapa único tem a versão compacta). Botões/selectores: Plex Sans 13 px, 7×12, filete 1 px, activo = tinta cheia.
+- Largura do texto corrido (Sobre 780 px, artigos 1000 px): por decidir.
+
 ## Navegação entre páginas
 **Menus (2026-12-03):** principal = barra do site «Herbário» (excepto na entrada `index.html`, que já é o menu e fica sem barra; pedido do utilizador 2026-12-03) (papel, uma cor por secção, activa cheia; sem preto, pedido do utilizador 2026-12-03; igual em TODAS as páginas; `.pv-barra` só em `porto-verde.css`, nenhuma página a reestila);  secundário = `.menu2` (`assets/css/menu2.css`, aparência dos separadores do mapa único: ícone de linha + nome, traço de 3 px no activo), 1 só por página, vistas todas à vista, nomes de 1 palavra, nunca 3.º nível; regra completa em `docs/template-pagina.md`. Página nova → usar `.menu2`, não inventar menu.
 Menu, abas e rodapé: `assets/js/moldura.js` em todas as páginas (`docs/navegacao.md`); os geradores só escrevem a etiqueta `<script>` (`nav.get_nav`). Rodapé: «Porto Verde» (nunca o nome pessoal do utilizador) e fontes curtas por página (`FONTES` no JS).

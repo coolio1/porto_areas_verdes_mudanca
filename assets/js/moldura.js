@@ -77,10 +77,8 @@
   }
   var m2 = RAIZ + 'assets/css/menu2.css'; // menu secundário (.menu2), único para o site todo
   if (!document.querySelector('link[href="' + m2 + '"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: m2 }));
-  if (MENU === 'barra') { // IBM Plex (barra e artigos), alojada em assets/fonts
-    var plex = RAIZ + 'assets/css/plex.css';
-    document.head.appendChild(el('link', { rel: 'stylesheet', href: plex }));
-  }
+  var plex = RAIZ + 'assets/css/plex.css'; // IBM Plex (única família do site), alojada em assets/fonts
+  if (!document.querySelector('link[href="' + plex + '"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: plex }));
 
   function montar() {
     // menu
