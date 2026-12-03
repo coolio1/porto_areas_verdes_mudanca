@@ -247,6 +247,9 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 }
 .idades + .nota { margin-top: 1rem; }
 
+/* 7 vistas em 4 colunas: a última ocupa as 2 células que sobram */
+#menu > :last-child { grid-column: span 2; }
+
 </style>
 </head>
 <body class="atlas-pagina">
@@ -272,7 +275,6 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
     <h1 class="cab">O Porto, <em>árvore a árvore</em></h1>
 
     <nav class="menu2" id="menu" style="--n:4" aria-label="Vistas do atlas">
-      <button type="button" data-v="arvores" style="--c:#0B5232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>Árvores</button>
       <button type="button" data-v="especies" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7"/></svg>Espécies</button>
       <button type="button" data-v="idades" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M6 20v-4M10 20v-9M14 20V5M18 20v-6"/></svg>Idades</button>
       <button type="button" data-v="sombra" style="--c:#7C6526"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 3h18L3 21z" fill="currentColor"/></svg>Sombra</button>
@@ -290,20 +292,10 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 
     <div class="corpo" id="corpo">
 
-    <section class="parte" id="parte-1" data-id="arvores">
-      <div class="passo" data-estado="cidade">
-        <p class="lead">Cada ponto é uma árvore dos espaços públicos do Porto: <b>71 622</b>, de 343 espécies. Arraste o mapa, aproxime com a roda do rato ou dois dedos, toque num ponto para saber que árvore é.</p>
-        <div class="achados">
-          <div><b>727</b><span>árvores de pinheiro-manso com até 10 anos: a espécie com mais árvores novas.</span></div>
-          <div><b>38,6 %</b><span>das árvores de Campanhã têm até 10 anos, o máximo da cidade.</span></div>
-          <div><b>3×</b><span>mais árvores por 100 m de rua em Lordelo do Ouro e Massarelos (5,85) do que em Cedofeita e outras (1,94).</span></div>
-        </div>
-        <p class="nota">O inventário só cobre o domínio público municipal. Faltam os quintais, os logradouros e as matas privadas.</p>
-      </div>
-    </section>
-
     <section class="parte" id="parte-2" data-id="especies">
       <div class="passo" data-estado="especies">
+        <p class="lead">Cada ponto é uma árvore dos espaços públicos do Porto: <b>71 622</b>, de 343 espécies. Arraste o mapa, aproxime com a roda do rato ou dois dedos, toque num ponto para saber que árvore é.</p>
+        <div class="achados"><div><b>727</b><span>árvores de pinheiro-manso com até 10 anos: a espécie com mais árvores novas.</span></div></div>
         <div class="campo">
           <label for="f-esp">Procurar uma espécie ou um género</label>
           <div class="campo__l">
@@ -316,7 +308,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
         <div class="rot">Géneros mais comuns, % das árvores</div>
         <div class="lg" id="lista-gen"></div>
         <div class="chips" id="chips-especies"></div>
-        <p class="nota" id="nota-esp">Um <dfn>género</dfn> junta espécies aparentadas: <i>Quercus</i> é o carvalho e o sobreiro. Toque num género, numa espécie ou em «Invasoras» para a isolar em todas as vistas do mapa.</p>
+        <p class="nota" id="nota-esp">Um <dfn>género</dfn> junta espécies aparentadas: <i>Quercus</i> é o carvalho e o sobreiro. Toque num género, numa espécie ou em «Invasoras» para a isolar em todas as vistas do mapa. O inventário só cobre o domínio público municipal: faltam os quintais, os logradouros e as matas privadas.</p>
       </div>
     </section>
 
@@ -328,6 +320,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
           <div class="idades__barras" id="i-barras"></div>
           <div class="idades__dica">Toque numa barra para a esconder ou mostrar, ou arraste sobre várias para ficar só com esse intervalo. O mapa mostra as idades escolhidas em todas as vistas.</div>
         </div>
+        <div class="achados"><div><b>38,6 %</b><span>das árvores de Campanhã têm até 10 anos, o máximo da cidade.</span></div></div>
         <p class="nota">15 159 árvores têm até 10 anos (21,2 %). Ainda são pequenas: a sombra que hoje lhes falta é a que vão dar.</p>
       </div>
     </section>
@@ -355,7 +348,7 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
 
     <section class="parte" id="parte-5" data-id="freguesias">
       <div class="passo" data-estado="densidade">
-        <p class="lead">Uma árvore a cada 17 m de rua em Lordelo do Ouro e Massarelos; uma a cada 52 m em Cedofeita e outras.</p>
+        <p class="lead">Uma árvore a cada 17 m de rua em Lordelo do Ouro e Massarelos; uma a cada 52 m em Cedofeita e outras: 3× mais árvores por 100 m de rua em Lordelo do Ouro e Massarelos (5,85) do que em Cedofeita e outras (1,94).</p>
         <div class="tab" data-tab="densidade"></div>
         <p class="nota">As árvores por 100 m contam as árvores junto às ruas, sem distinguir copa nem idade. A copa é a parte da freguesia coberta por copas mais altas que 3 m (LiDAR). A coluna «Novas» é a proporção das árvores com até 10 anos.</p>
       </div>

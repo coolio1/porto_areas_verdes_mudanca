@@ -238,3 +238,6 @@ body.atlas-pagina { background: var(--a-papel); color: var(--a-tinta); margin: 0
   .passo { padding-top: .8rem; }
 }
 .idades + .nota { margin-top: 1rem; }
+
+/* 7 vistas em 4 colunas: a última ocupa as 2 células que sobram */
+#menu > :last-child { grid-column: span 2; }
