@@ -156,13 +156,11 @@ __NAV__
         <div class="rot">Prancha III de IV</div>
         <h2 id="t3">Onde falta <em>sombra</em></h2>
         <p>Uma rua com árvores dá sombra, frescura e abrigo. Aqui, cada rua é uma linha: verde onde há árvores por perto, cinzenta onde não há.</p>
-      </div>
-      <div class="passo" data-r="Ruas com árvores" data-estado="ruas">
         <h3>Em {{pct_ruas_com}} do comprimento das ruas há árvores à porta</h3>
         <p>Contámos {{km_ruas}} km de ruas e vimos quantas têm uma árvore do inventário a menos de 15 metros, em metade ou mais da sua extensão: {{km_com}} km. As restantes {{km_sem}} km passam sem ela.</p>
         <p class="nota">O Plano de Arborização chega a outro número, 30,5 %, porque conta só as árvores plantadas nas próprias ruas, em 2021.<sup><a href="#nota-plano">1</a></sup> Este mapa conta também as de jardins e parques à beira da rua. Os dois valores não se comparam; mostram duas faces do mesmo problema. O resultado depende muito da distância escolhida: com 10 m em vez de 15 m, só 30,8 % do comprimento das ruas tem árvore; com 7 m, 15,3 %.</p>
       </div>
-      <div class="passo" data-r="Largura da rua" data-estado="ruas">
+      <div class="passo" data-r="Largura e espaço" data-estado="ruas">
         <h3>Quanto mais estreita a rua, menos árvores</h3>
         <p>O Plano separou as ruas por largura e viu a proporção das que têm árvores:<sup><a href="#nota-plano">1</a></sup></p>
         <figure class="barras" aria-label="Proporção de ruas arborizadas por classe de largura">
@@ -173,6 +171,11 @@ __NAV__
           <div class="barras__l"><span>Muito estreitas</span><i style="--v:6"></i><b>6,0 %</b></div>
         </figure>
         <p>Segundo o Plano, as ruas com árvores concentram-se a poente, em grandes eixos como a Avenida da Boavista, a de Montevideu e a Rua do Campo Alegre. O centro histórico e o interior da Via de Cintura Interna têm as ruas sem árvores.</p>
+        <h3 class="sub-t">Onde ainda cabe uma árvore</h3>
+        <p>O Plano considera «arborizáveis» as ruas com 10 metros de largura ou mais: 216,5 km, 52,6 % das ruas elegíveis. Das arborizáveis que ainda não têm árvores, a maioria é estreita (61,0 %) ou média (26,9 %), e pede desenho cuidadoso.<sup><a href="#nota-plano">1</a></sup></p>
+        <p>O Plano dá prioridade às ruas centrais sem árvores, como a Rua da Constituição, a de Santa Catarina, a de Camões e a do Vale Formoso.</p>
+        <p>A <dfn>rede prioritária</dfn> do Plano ordena as ruas arborizáveis em cinco níveis, de «muito alta» a «muito baixa», cruzando três coisas: as árvores que já existem, a ligação à estrutura ecológica da cidade e a rede de mobilidade suave (a pé e de bicicleta). O resultado concentra a necessidade no interior da VCI, a zona mais construída e com menos espaços verdes públicos. Entre os troços que o Plano desenhou como exemplo, a Rua de Camões, a da Constituição e a de Serpa Pinto são de prioridade muito alta e a do Heroísmo de prioridade alta.<sup><a href="#nota-plano">1</a></sup></p>
+        <p class="nota">O mapa desta rede existe só como figura no Plano (fig. 68, p. 129); a Câmara não publica as linhas como dados abertos. Por isso não a desenhamos aqui: seria inventar geometria.</p>
       </div>
       <div class="passo" data-r="Por freguesia" data-estado="densidade">
         <h3>Uma árvore a cada {{m_melhor}} m, ou a cada {{m_pior}} m</h3>
@@ -202,13 +205,6 @@ __NAV__
         <p>No total, {{eq_sem}} de {{eq_n}} equipamentos (escolas, jardins de infância, creches, hospitais) não têm árvore pública à volta, e {{eq_abaixo10}} têm menos de 10 % de copa.</p>
         <p class="nota">O raio de {{eq_raio}} m é uma escolha nossa. O inventário só tem árvores do domínio público: o pátio da escola, que é do recinto, não entra. As creches estão incompletas no OpenStreetMap.</p>
       </div>
-      <div class="passo" data-r="Onde cabem" data-estado="ruas">
-        <h3>Onde ainda cabe uma árvore</h3>
-        <p>O Plano considera «arborizáveis» as ruas com 10 metros de largura ou mais: 216,5 km, 52,6 % das ruas elegíveis. Das arborizáveis que ainda não têm árvores, a maioria é estreita (61,0 %) ou média (26,9 %), e pede desenho cuidadoso.<sup><a href="#nota-plano">1</a></sup></p>
-        <p>O Plano dá prioridade às ruas centrais sem árvores, como a Rua da Constituição, a de Santa Catarina, a de Camões e a do Vale Formoso.</p>
-        <p>A <dfn>rede prioritária</dfn> do Plano ordena as ruas arborizáveis em cinco níveis, de «muito alta» a «muito baixa», cruzando três coisas: as árvores que já existem, a ligação à estrutura ecológica da cidade e a rede de mobilidade suave (a pé e de bicicleta). O resultado concentra a necessidade no interior da VCI, a zona mais construída e com menos espaços verdes públicos. Entre os troços que o Plano desenhou como exemplo, a Rua de Camões, a da Constituição e a de Serpa Pinto são de prioridade muito alta e a do Heroísmo de prioridade alta.<sup><a href="#nota-plano">1</a></sup></p>
-        <p class="nota">O mapa desta rede existe só como figura no Plano (fig. 68, p. 129); a Câmara não publica as linhas como dados abertos. Por isso não a desenhamos aqui: seria inventar geometria.</p>
-      </div>
       <div class="passo passo--fecho" data-r="Em 3 números" data-estado="ruas">
         <div class="rot">Em três números</div>
         <div class="tres">
@@ -224,18 +220,14 @@ __NAV__
         <div class="rot">Prancha IV de IV</div>
         <h2 id="t4">As árvores <em>classificadas</em></h2>
         <p>Algumas árvores têm estatuto de património. As <dfn>árvores de interesse público</dfn> são classificadas pelo Instituto da Conservação da Natureza e das Florestas (ICNF) pela idade, porte, raridade ou história.</p>
-      </div>
-      <div class="passo" data-r="Classificadas" data-estado="classif">
         <h3>{{n_classif}} árvores, em 11 espécies</h3>
         <p>Cada anel no mapa é uma árvore classificada no concelho. Qualquer intervenção nelas, ou na sua zona de protecção, precisa de autorização prévia do ICNF. Toque num anel para ver o diploma.</p>
         <p>A maior parte foi classificada em 2005 ({{n_2005}}). {{n_81_100}} têm entre 81 e 100 anos. No conjunto são {{pct_classif}} do inventário.</p>
       </div>
-      <div class="passo" data-r="Metrósideros" data-estado="classif" data-arg="Metrosideros">
+      <div class="passo" data-r="Metrósideros e palmeiras" data-estado="classif" data-arg="Metrosideros">
         <h3>Os metrósideros</h3>
         <p>O metrósidero (<i>Metrosideros excelsa</i>) é a espécie mais classificada: {{n_Metrosideros}} árvores. O Plano aponta a Avenida de Montevideu, arborizada com esta espécie de folha perene, como excepção: 89,2 % das ruas arborizadas do Porto têm árvores de folha caduca.<sup><a href="#nota-plano">1</a></sup> Em 2023, árvores classificadas dessa avenida apareceram com furos nos troncos. <a href="../casos/lista/">O caso está nos Horrores e sucessos.</a></p>
-      </div>
-      <div class="passo" data-r="Palmeiras" data-estado="classif" data-arg="Phoenix">
-        <h3>As palmeiras</h3>
+        <h3 class="sub-t">As palmeiras</h3>
         <p>As {{n_Phoenix}} palmeiras-das-canárias (<i>Phoenix canariensis</i>) classificadas são, a seguir, o grupo mais numeroso.</p>
       </div>
       <div class="passo" data-r="Casos" data-estado="classif">

@@ -68,7 +68,7 @@ with sync_playwright() as p:
             if not pg.locator(".parte.on .vnav__s:not([hidden])").count():
                 break
             pg.click(".parte.on .vnav__s"); pg.wait_for_timeout(120)
-        ok(n == 28, f"{nome}: esperava 28 vistas (27 + fontes), vi {n}")
+        ok(n == 24, f"{nome}: esperava 24 vistas (23 + fontes), vi {n}")
         ok(not erros, f"{nome}: erros na consola: {erros[:3]}")
         pg.close()
     b.close()
