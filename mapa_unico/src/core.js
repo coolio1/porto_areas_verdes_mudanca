@@ -388,7 +388,7 @@
       var faixas = [[a1.x, 0, W - a1.x, H], [0, 0, a0.x, H], [0, a1.y, W, H - a1.y], [0, 0, W, a0.y]]
         .filter(function (f) { return f[2] > 150 && f[3] > 40; })
         .sort(function (u, v) { return (v[1] === 0 && v[2] === W) - (u[1] === 0 && u[2] === W) || v[2] * v[3] - u[2] * u[3]; });   // faixa de cima primeiro, como na V2b (em baixo ficam os controlos)
-      if (faixas.length) {
+      if (faixas.length && W > 600) {   // em telemóvel o rótulo ficava por baixo dos selectores
         var f = faixas[0], fx = f[0] + f[2] / 2, fy = f[1] + f[3] / 2;
         if (f[1] === 0 && f[3] < H) fy = Math.max(14, Math.min(fy, f[3] - 40));
         if (f[1] > 0) fy = Math.max(fy, f[1] + 40);

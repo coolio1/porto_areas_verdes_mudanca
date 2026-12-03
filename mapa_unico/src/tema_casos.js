@@ -157,6 +157,22 @@
         });
       });
       self._aplicar();
+      // página só de Horrores e sucessos: o selector do topo leva a um caso, não a um parque
+      var irSel = document.getElementById('ir');
+      if (irSel && document.body.classList.contains('mu-um')) {
+        var novo = irSel.cloneNode(false);   // clone sem os ouvintes dos parques
+        novo.setAttribute('aria-label', 'Ir para um caso');
+        novo.innerHTML = '<option value="">Ir para um caso…</option>' + D.casos.slice().sort(function (a, b) { return a.titulo.localeCompare(b.titulo, 'pt'); })
+          .map(function (c) { return '<option value="' + attr(c.slug) + '">' + c.titulo + '</option>'; }).join('');
+        irSel.parentNode.replaceChild(novo, irSel);
+        novo.addEventListener('change', function () {
+          var e = self._entradas.filter(function (x) { return x.c.slug === novo.value; })[0];
+          if (!e) return;
+          if (!self._grupo.hasLayer(e.m)) self._grupo.addLayer(e.m);
+          self._fecharCartao(); self._abrir(e.c, true);
+          novo.value = '';
+        });
+      }
     },
 
     _dossie(D) {   // página «Dossiê» (/casos/): barra de números e cartões «Para ler já» fora do painel

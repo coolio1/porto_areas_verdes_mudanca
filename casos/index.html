@@ -785,7 +785,7 @@ body.mu-dossie{display:block;height:auto;overflow:auto;background:#E6EDEB;font-f
       var faixas = [[a1.x, 0, W - a1.x, H], [0, 0, a0.x, H], [0, a1.y, W, H - a1.y], [0, 0, W, a0.y]]
         .filter(function (f) { return f[2] > 150 && f[3] > 40; })
         .sort(function (u, v) { return (v[1] === 0 && v[2] === W) - (u[1] === 0 && u[2] === W) || v[2] * v[3] - u[2] * u[3]; });   // faixa de cima primeiro, como na V2b (em baixo ficam os controlos)
-      if (faixas.length) {
+      if (faixas.length && W > 600) {   // em telemóvel o rótulo ficava por baixo dos selectores
         var f = faixas[0], fx = f[0] + f[2] / 2, fy = f[1] + f[3] / 2;
         if (f[1] === 0 && f[3] < H) fy = Math.max(14, Math.min(fy, f[3] - 40));
         if (f[1] > 0) fy = Math.max(fy, f[1] + 40);
@@ -1248,6 +1248,22 @@ body.mu-dossie{display:block;height:auto;overflow:auto;background:#E6EDEB;font-f
         });
       });
       self._aplicar();
+      // página só de Horrores e sucessos: o selector do topo leva a um caso, não a um parque
+      var irSel = document.getElementById('ir');
+      if (irSel && document.body.classList.contains('mu-um')) {
+        var novo = irSel.cloneNode(false);   // clone sem os ouvintes dos parques
+        novo.setAttribute('aria-label', 'Ir para um caso');
+        novo.innerHTML = '<option value="">Ir para um caso…</option>' + D.casos.slice().sort(function (a, b) { return a.titulo.localeCompare(b.titulo, 'pt'); })
+          .map(function (c) { return '<option value="' + attr(c.slug) + '">' + c.titulo + '</option>'; }).join('');
+        irSel.parentNode.replaceChild(novo, irSel);
+        novo.addEventListener('change', function () {
+          var e = self._entradas.filter(function (x) { return x.c.slug === novo.value; })[0];
+          if (!e) return;
+          if (!self._grupo.hasLayer(e.m)) self._grupo.addLayer(e.m);
+          self._fecharCartao(); self._abrir(e.c, true);
+          novo.value = '';
+        });
+      }
     },
 
     _dossie(D) {   // página «Dossiê» (/casos/): barra de números e cartões «Para ler já» fora do painel
