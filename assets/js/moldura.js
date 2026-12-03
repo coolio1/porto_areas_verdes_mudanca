@@ -90,8 +90,8 @@
       if (entrada) menu = null; // a entrada já é o menu (cartões das secções): sem barra no topo, para não repetir
       else {
       var marca = '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
-        '<img class="pv-barra__emb" src="' + RAIZ + 'assets/images/inicio/emblema.png" alt="" width="40" height="40">' +
-        '<img class="pv-barra__logo" src="' + RAIZ + 'assets/images/wordmark-verde.png" alt="Porto Verde" height="30"></a>'; // o logótipo (emblema + palavras a verde, como na entrada), nunca texto
+        '<img class="pv-barra__emb" src="' + RAIZ + 'assets/images/inicio/emblema.png" alt="" width="38" height="38">' +
+        '<img class="pv-barra__logo" src="' + RAIZ + 'assets/images/wordmark-verde.png" alt="Porto Verde" height="32"></a>'; // o logótipo (emblema + palavras a verde, como na entrada), nunca texto
       var kA = 0; PAGINAS.forEach(function (i, k) { if (ativo(i[0])) kA = k; });
       menu = el('header', { 'class': 'pv-barra', style: '--c:' + CORES[kA] },
         marca + '<nav class="pv-barra__links" aria-label="Menu">' + ligacoes(PAGINAS, 'active') + '</nav>' +

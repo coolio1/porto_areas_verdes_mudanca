@@ -103,9 +103,9 @@ main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-seri
    traço de 4 px no topo em cada uma e, na activa, a célula enche-se com a sua cor. Sem preto. */
 .pv-barra { display: flex; align-items: stretch; height: 56px; padding: 0; background: var(--pv-papel); border-bottom: 1px solid #C9D3D0; position: sticky; top: 0; z-index: 20;
   font-family: "IBM Plex Sans", var(--pv-sans); color: var(--pv-tinta); --c: #0B5232; }
-.pv-barra a.pv-barra__marca { display: flex; align-items: center; gap: 12px; flex: none; padding: 0 24px 0 16px; color: var(--pv-tinta); }
-.pv-barra__emb { display: block; width: 40px; height: 40px; border-radius: 50%; }
-.pv-barra__logo { display: block; height: 30px; width: auto; } /* o logótipo (emblema + palavras a verde, como na entrada; wordmark-verde.png), não alterar nem escrever em texto */
+.pv-barra a.pv-barra__marca { display: flex; align-items: center; gap: 12px; flex: none; padding: 4px 24px 0 16px; color: var(--pv-tinta); box-shadow: inset 0 4px 0 var(--pv-verde); } /* mesmo traço de topo das outras células, a verde do logótipo */
+.pv-barra__emb { display: block; width: 38px; height: 38px; border-radius: 50%; }
+.pv-barra__logo { display: block; height: 32px; width: auto; } /* o logótipo (emblema + palavras a verde, como na entrada; wordmark-verde.png), não alterar nem escrever em texto */
 .pv-barra__links { flex: 1; display: flex; flex-wrap: nowrap; gap: 1px; background: #E4E9E6; min-width: 0; }
 .pv-barra__links a { flex: 1 1 auto; justify-content: center; text-align: center; padding: 0 12px; color: var(--pv-tinta); text-decoration: none; font-size: 13px; font-weight: 500;
   display: flex; align-items: center; white-space: nowrap; box-shadow: inset 0 4px 0 var(--c); }
@@ -122,3 +122,4 @@ main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-seri
 .pv-barra { box-shadow: inset 0 -4px 0 var(--c); }
 @media (min-width: 1061px) { .pv-barra { box-shadow: none; } }
 @media (max-width: 1060px) { .pv-barra__links { display: none; } .pv-barra__menu { display: flex; } }
+@media (max-width: 1060px) { .pv-barra a.pv-barra__marca { box-shadow: none; padding-top: 0; } }   /* no telemóvel o traço está em baixo, na barra toda */
