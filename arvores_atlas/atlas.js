@@ -389,7 +389,8 @@
     dl.innerHTML = h;
     esp.slice(0, 14).forEach(function (e, j) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.setAttribute('aria-pressed', 'false');
-      var gn = e.nome.split(' ')[0]; bt.innerHTML = iconeSVG(formaGenero(gn), COR_GEN[gn] || '#3E9467') + '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
+      var gn = e.nome.split(' ')[0], ft = (D.fotos || {})[e.nome];
+      bt.innerHTML = (ft ? '<img class="foto" src="../assets/images/arvores/' + ft + '" alt="" loading="lazy" width="28" height="28">' : iconeSVG(formaGenero(gn), COR_GEN[gn] || '#3E9467')) + '<b>' + escapar(e.comum.split(';')[0]) + '</b><span>' + fmt(e.n) + '</span>'; bt.title = e.nome;
       bt.onclick = function () { definirEsp(selEsp === j ? -1 : j); };
       boxChips.appendChild(bt);
     });

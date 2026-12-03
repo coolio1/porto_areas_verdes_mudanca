@@ -156,7 +156,12 @@ def renderizar(d):
     if "extras" not in d:
         juntar_extras(d)
     t = (AQUI / "template.html").read_text(encoding="utf-8")
+    fotos = json.loads((AQUI / "fotos.json").read_text(encoding="utf-8"))
+    d["fotos"] = {k: v["f"] for k, v in fotos.items()}
     m = numeros(d)
+    m["fotos_creditos"] = "; ".join(
+        f'<i>{k.replace(" x ", " × ")}</i> ({v["o"]}): {v["autor"]}, {v["lic"]}, <a href="https://commons.wikimedia.org/wiki/File:{v["ficheiro"].replace(" ", "_")}">Wikimedia Commons</a>'
+        for k, v in fotos.items())
     t = re.sub(r"(\d) %", lambda x: x.group(1) + NBSP + "%", t)  # «30 %» nunca parte em fim de linha
     t = re.sub(r"\{\{(\w+)\}\}", lambda x: m[x.group(1)], t)           # KeyError = placeholder sem dado: falha alto
     dados = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
