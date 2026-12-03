@@ -12,7 +12,7 @@ Raiz = site Jekyll/GitHub Pages; detalhe em `docs/estrutura.md`.
 - `assets/js/moldura.js` (menu, abas da Mobilidade e rodapé: única fonte), `nav.py` (atalho que devolve a etiqueta `<script>`), `assets/css/porto-verde.css`, `check_leaflet_init.py`.
 
 ## Navegação entre páginas
-**Menus (2026-12-03):** principal = barra do site «Herbário» (papel, uma cor por secção, activa cheia; sem preto, pedido do utilizador 2026-12-03; igual em TODAS as páginas; `.pv-barra` só em `porto-verde.css`, nenhuma página a reestila);  secundário = `.menu2` (`assets/css/menu2.css`, aparência dos separadores do mapa único: ícone de linha + nome, traço de 3 px no activo), 1 só por página, vistas todas à vista, nomes de 1 palavra, nunca 3.º nível; regra completa em `docs/template-pagina.md`. Página nova → usar `.menu2`, não inventar menu.
+**Menus (2026-12-03):** principal = barra do site «Herbário» (excepto na entrada `index.html`, que já é o menu e fica sem barra; pedido do utilizador 2026-12-03) (papel, uma cor por secção, activa cheia; sem preto, pedido do utilizador 2026-12-03; igual em TODAS as páginas; `.pv-barra` só em `porto-verde.css`, nenhuma página a reestila);  secundário = `.menu2` (`assets/css/menu2.css`, aparência dos separadores do mapa único: ícone de linha + nome, traço de 3 px no activo), 1 só por página, vistas todas à vista, nomes de 1 palavra, nunca 3.º nível; regra completa em `docs/template-pagina.md`. Página nova → usar `.menu2`, não inventar menu.
 Menu, abas e rodapé: `assets/js/moldura.js` em todas as páginas (`docs/navegacao.md`); os geradores só escrevem a etiqueta `<script>` (`nav.get_nav`). Rodapé: «Porto Verde» (nunca o nome pessoal do utilizador) e fontes curtas por página (`FONTES` no JS).
 
 ## Regras de organização

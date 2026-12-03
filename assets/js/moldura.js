@@ -89,7 +89,9 @@
       // barra de filete com o logo (páginas Jekyll); a mesma lista de PAGINAS, também no menu de telemóvel
       // na entrada sem marca na barra: o logótipo grande já está na página
       var entrada = P === '' || P === 'index.html';
-      var marca = entrada ? '' : '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
+      if (entrada) menu = null; // a entrada já é o menu (cartões das secções): sem barra no topo, para não repetir
+      else {
+      var marca = '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
         '<img class="pv-barra__mini" src="' + RAIZ + 'assets/images/mini-logo.png" alt="" width="34" height="34">' +
         '<span class="pv-barra__nome">Porto <i>Verde</i></span></a>';
       var kA = 0; PAGINAS.forEach(function (i, k) { if (ativo(i[0])) kA = k; });
@@ -98,6 +100,7 @@
         '<details class="pv-barra__menu"><summary>Menu</summary><nav aria-label="Menu (telemóvel)">' +
         ligacoes(PAGINAS, 'active') + '</nav></details>');
       document.body.insertBefore(menu, document.body.firstChild);
+      }
     } else {
       menu = el('div', { id: 'nav' }, ligacoes(PAGINAS, 'active'));
       document.body.insertBefore(menu, document.body.firstChild);
