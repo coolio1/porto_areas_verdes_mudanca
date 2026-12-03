@@ -16,3 +16,10 @@ Todas as páginas de leitura e dados partilham o mesmo topo; mudar em `assets/cs
 - **Páginas geradas (Mobilidade):** marcação própria em `gerar_*.py`, mesmas classes (`.pg .folha .int .fila .p.tit`).
 - **Mapa de Horrores e sucessos (`/casos/`):** não usa `folha.css` (colide com `estilo.css`); replica a folha em `.dos-*` de `mapa_unico/src/estilo.css`. Mudar o topo → mudar nos dois sítios.
 - Cores de capítulo/dados nunca no cromo. Título sempre sem hífen em fim de linha (`hyphens:none`).
+
+## Menus (regra do site, 2026-12-03; vale para toda a página nova)
+- **Principal** = a barra do site (`moldura.js`). **Secundário** = o menu da página específica, componente `.menu2` (`assets/css/menu2.css`, ligado por `moldura.js`): botões rectos de filete, Plex Sans 500 12,5 px, activo preenchido a tinta; é a mesma aparência das abas da Mobilidade.
+- **Só estes 2 níveis.** Nunca separadores + submenu, pontos de progresso, «Anterior/Seguinte» nem selectores sobre o mapa; escolhas (filtros) vão dentro do painel.
+- Todas as vistas da página à vista no `.menu2`, lado a lado, **nomes de 1 palavra** (sem frases como «o que se planta»); «Fontes» nunca é vista: linha pequena no rodapé do painel.
+- Marcação: `<nav class="menu2" aria-label="…"><a href="…" class="on">Nome</a>…</nav>` (ou `<button aria-pressed="true">`); quadrado de cor opcional `data-c` + `style="--c:#…"`.
+- **Página de mapa com painel** (atlas das árvores): barra do site + painel à esquerda (`.menu2` no topo, texto da vista, linha de fontes no fim) + palco do mapa à direita; um painel, um menu.

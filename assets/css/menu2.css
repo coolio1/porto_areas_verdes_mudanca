@@ -1,0 +1,17 @@
+/* menu2.css — MENU SECUNDÁRIO do site (o menu da página específica; o principal é a barra de moldura.js).
+   Aparência = abas da Mobilidade: botões rectos de filete 1 px, Plex Sans 500 12,5 px, activo preenchido a tinta.
+   ÚNICA definição para páginas novas. Uso:
+     <nav class="menu2" aria-label="…"><a href="…" class="on">Nome</a><a href="…">Outro</a></nav>
+     (ou <button aria-pressed|aria-selected="true">); quadrado de cor opcional: <a data-c style="--c:#24589E">.
+   Regras: um só menu secundário por página (nunca um 3.º nível); nomes de 1 palavra; todas as vistas à vista, lado a lado.
+   Liga-se sozinho: moldura.js carrega este ficheiro em todas as páginas. Ver docs/template-pagina.md. */
+.menu2 { display: flex; flex-wrap: wrap; padding: 1px 0 0 1px; font: 500 12.5px/1 var(--sans, "IBM Plex Sans", system-ui, sans-serif); }
+.menu2 > a, .menu2 > button {
+  margin: -1px 0 0 -1px; padding: 8px 11px; border: 1px solid var(--fio, #10212C); border-radius: 0;
+  background: var(--folha, #FAFAF7); color: var(--tinta, #10212C); font: inherit; line-height: 1;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+}
+.menu2 > a:not(.on):hover, .menu2 > button:not(.on):not([aria-pressed="true"]):not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--tinta, #10212C) 7%, var(--folha, #FAFAF7)); }
+.menu2 > .on, .menu2 > [aria-current], .menu2 > [aria-pressed="true"], .menu2 > [aria-selected="true"] { background: var(--tinta, #10212C); color: var(--folha, #FAFAF7); position: relative; }
+.menu2 > [data-c]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; background: var(--c, #0B5232); }
+.menu2 > :focus-visible { outline: 2px solid var(--marca, #0B5232); outline-offset: 2px; position: relative; z-index: 1; }

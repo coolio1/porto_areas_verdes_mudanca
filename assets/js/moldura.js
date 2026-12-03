@@ -74,6 +74,8 @@
   if (!document.querySelector('link[href="' + href + '"]')) {
     document.head.appendChild(el('link', { rel: 'stylesheet', href: href }));
   }
+  var m2 = RAIZ + 'assets/css/menu2.css'; // menu secundário (.menu2), único para o site todo
+  if (!document.querySelector('link[href="' + m2 + '"]')) document.head.appendChild(el('link', { rel: 'stylesheet', href: m2 }));
   if (MENU === 'barra') { // IBM Plex (barra e artigos), alojada em assets/fonts
     var plex = RAIZ + 'assets/css/plex.css';
     document.head.appendChild(el('link', { rel: 'stylesheet', href: plex }));
