@@ -22,6 +22,11 @@ body.atlas-pagina { background: var(--pv-mesa, #E6EDEB); color: var(--a-tinta); 
 .cab em, .passo h2 em { font: italic 400 1.08em/1 var(--a-serif); letter-spacing: -.01em; color: var(--a-verde); }
 .atlas { display: grid; grid-template-columns: minmax(340px, 28rem) 1fr; height: calc(100vh - var(--barra)); height: calc(100svh - var(--barra)); min-height: 520px; }
 
+/* mesa e folha como no resto do site (2026-12-03): no ecrã grande o atlas assenta na mesa, com filete e 12 px à volta */
+@media (min-width: 821px) {
+  .atlas { margin: 12px; height: calc(100svh - var(--barra) - 24px); border: 1px solid var(--a-tinta); background: var(--a-papel); }
+}
+
 /* ---- palco (mapa ou gráfico fixo) ---- */
 .palco { position: relative; min-height: 0;
   grid-column: 2; grid-row: 1; background: var(--a-palco); border-left: 1px solid var(--a-tinta); overflow: hidden; }

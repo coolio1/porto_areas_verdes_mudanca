@@ -22,6 +22,9 @@
   padding: 0 1rem 4rem;
   max-width: 1100px; margin: 24px auto; border: 1px solid var(--grafite);   /* folha sobre a mesa do site */
 }
+/* dentro da folha das páginas da campanha (folha-abre.html) já há filete: sem segunda moldura; o <main> interior não é uma folha */
+.folha .e50 { max-width: none; margin: 0 auto; border: 0; }
+.e50 main.coluna { max-width: 66ch; margin: 0 auto; padding: 0; background: none; border: 0; }
 
 /* O layout default do site é sempre claro: o tema escuro só se activa com data-theme="dark". */
 :root[data-theme="dark"] .e50 {

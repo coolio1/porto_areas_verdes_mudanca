@@ -13,7 +13,7 @@ Raiz = site Jekyll/GitHub Pages; detalhe em `docs/estrutura.md`.
 
 ## Estilo único do site (2026-12-03, pedido do utilizador)
 - **Só IBM Plex** (Sans interface e títulos 700, Serif texto, Mono rótulos); Schibsted Grotesk e Literata retiradas. `moldura.js` liga `plex.css` em todas as páginas.
-- **Fundo = mesa `#E6EDEB` (`--pv-mesa`) em todas as páginas**, com o conteúdo numa «folha» de papel `#FAFAF7` com filete (`main` no `default.html`, `.caso`, `.e50`, folhas de `folha.css`); mapa único, atlas e entrada ocupam o ecrã e não mostram a mesa.
+- **Fundo = mesa `#E6EDEB` (`--pv-mesa`) em todas as páginas**, com o conteúdo numa «folha» de papel `#FAFAF7` com filete (`main` no `default.html`, `.caso`, `.e50`, folhas de `folha.css`); **mapa único e atlas também assentam na mesa (2026-12-03, pedido do utilizador): 12 px de mesa e filete à volta do painel+mapa no ecrã grande, ecrã inteiro só no telemóvel**; só a entrada ocupa o ecrã sem mesa. **Páginas `wide` (`main.wide`): o `main` não leva papel nem filete, a página desenha a folha** (o filete a toda a largura tapava a mesa em 50 Espaços, Artigos, casos). **«Porto Verde» na barra = o logótipo `assets/images/wordmark.png`, nunca texto nem alterado.** Títulos de página = Plex Sans 700 (também nos casos).
 - **Tinta `#10212C`; cinzentos de texto só `#3E5260` (secundário) e `#56697A` (terciário)**; sem tintas quentes nem `#1B2420`/`#4B6270`. Rodapé único (`.pv-rodape--leitura` em `porto-verde.css`; só o mapa único tem a versão compacta). Botões/selectores: Plex Sans 13 px, 7×12, filete 1 px, activo = tinta cheia.
 - Largura do texto corrido (Sobre 780 px, artigos 1000 px): por decidir.
 

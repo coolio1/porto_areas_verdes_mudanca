@@ -25,7 +25,6 @@
       background: var(--pv-mesa);
       line-height: 1.7;
     }
-    main.wide { max-width: none; margin: 0; padding: 0; }
     main {
       max-width: 780px;
       margin: 24px auto;
@@ -33,6 +32,8 @@
       background: var(--pv-papel);
       border: 1px solid var(--pv-filete);
     }
+    /* páginas largas (folha, fichas, artigos): a própria página desenha a folha sobre a mesa; o main não leva papel nem filete */
+    main.wide { max-width: none; margin: 0; padding: 0; background: none; border: 0; }
     article h2 { margin-top: 2.5rem; }
     article h3 { margin-top: 2rem; }
     a { color: var(--accent); }

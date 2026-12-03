@@ -286,7 +286,14 @@ body.mu .pv-rodape__nome{font:700 12.5px var(--sans);color:var(--tinta)}
   body.mu .pv-rodape p{display:block}
   body.mu .pv-rodape__nome{display:block}
 }
-@media (min-width:761px) and (max-height:820px){
+/* Mesa e folha como nas outras páginas (2026-12-03, pedido do utilizador): no ecrã grande, painel e mapa assentam sobre a mesa,
+   cada um com o seu filete, com 12 px de mesa em volta; o telemóvel mantém o ecrã inteiro */
+@media (min-width:761px){
+  body.mu{background:#E6EDEB;grid-template-columns:12px 384px minmax(0,1fr) 12px;grid-template-rows:auto 12px minmax(0,1fr) 12px auto;
+    grid-template-areas:"cab cab cab cab" ". . . ." ". painel mapa ." ". . . ." "rod rod rod rod"}
+  #panel{border:1px solid var(--filete);border-right:0}
+  #map{border:1px solid var(--filete)}
+  body.mu .pv-rodape--mapa{background:transparent;border-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* «Dossiê» (/casos/, template_casos.html): a mesma folha da Mobilidade (assets/css/folha.css): mesa, barra emoldurada, folha de filete,
