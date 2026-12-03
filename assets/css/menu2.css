@@ -1,17 +1,19 @@
 /* menu2.css — MENU SECUNDÁRIO do site (o menu da página específica; o principal é a barra de moldura.js).
-   Aparência = abas da Mobilidade: botões rectos de filete 1 px, Plex Sans 500 12,5 px, activo preenchido a tinta.
+   Aparência = separadores do mapa único (.tab): grelha de colunas iguais à largura do painel, ícone de linha fina (24 px, traço 1,6)
+   por cima do nome, filetes finos entre células, activo com traço de 3 px no topo na cor-guia e nome a negrito.
    ÚNICA definição para páginas novas. Uso:
-     <nav class="menu2" aria-label="…"><a href="…" class="on">Nome</a><a href="…">Outro</a></nav>
-     (ou <button aria-pressed|aria-selected="true">); quadrado de cor opcional: <a data-c style="--c:#24589E">.
-   Regras: um só menu secundário por página (nunca um 3.º nível); nomes de 1 palavra; todas as vistas à vista, lado a lado.
+     <nav class="menu2" style="--n:4" aria-label="…"><a href="…" class="on" style="--c:#0B5232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">…</svg>Nome</a>…</nav>
+     (ou <button aria-pressed|aria-selected="true">); --n = colunas por linha (por defeito 4); --c = cor-guia do item.
+   Regras: um só menu secundário por página (nunca um 3.º nível); nomes de 1 palavra; todas as vistas à vista (2 linhas no máximo).
    Liga-se sozinho: moldura.js carrega este ficheiro em todas as páginas. Ver docs/template-pagina.md. */
-.menu2 { display: flex; flex-wrap: wrap; padding: 1px 0 0 1px; font: 500 12.5px/1 var(--sans, "IBM Plex Sans", system-ui, sans-serif); }
+.menu2 { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1px; border-bottom: 1px solid var(--filete, #10212C); background: var(--fino, #C9D3D0); }
 .menu2 > a, .menu2 > button {
-  margin: -1px 0 0 -1px; padding: 8px 11px; border: 1px solid var(--fio, #10212C); border-radius: 0;
-  background: var(--folha, #FAFAF7); color: var(--tinta, #10212C); font: inherit; line-height: 1;
-  white-space: nowrap; text-decoration: none; cursor: pointer;
+  all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 0;
+  padding: 9px 2px 8px; border-top: 3px solid transparent; background: var(--painel, #FAFAF7);
+  font: 500 12.5px/1.1 var(--sans, "IBM Plex Sans", system-ui, sans-serif); color: var(--suave, #4B6270); text-align: center;
 }
-.menu2 > a:not(.on):hover, .menu2 > button:not(.on):not([aria-pressed="true"]):not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--tinta, #10212C) 7%, var(--folha, #FAFAF7)); }
-.menu2 > .on, .menu2 > [aria-current], .menu2 > [aria-pressed="true"], .menu2 > [aria-selected="true"] { background: var(--tinta, #10212C); color: var(--folha, #FAFAF7); position: relative; }
-.menu2 > [data-c]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; background: var(--c, #0B5232); }
-.menu2 > :focus-visible { outline: 2px solid var(--marca, #0B5232); outline-offset: 2px; position: relative; z-index: 1; }
+.menu2 > svg, .menu2 > a > svg, .menu2 > button > svg { width: 20px; height: 20px; color: var(--c, #0B5232); display: block; }
+.menu2 > a:hover, .menu2 > button:hover { background: var(--realce, #EEF2EF); }
+.menu2 > .on, .menu2 > [aria-current], .menu2 > [aria-pressed="true"], .menu2 > [aria-selected="true"] {
+  border-top-color: var(--c, #0B5232); color: var(--tinta, #10212C); font-weight: 700; background: var(--painel, #FAFAF7); }
+.menu2 > :focus-visible { outline: 2px solid var(--tinta, #10212C); outline-offset: -4px; }

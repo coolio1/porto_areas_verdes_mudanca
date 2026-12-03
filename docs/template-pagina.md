@@ -18,8 +18,8 @@ Todas as páginas de leitura e dados partilham o mesmo topo; mudar em `assets/cs
 - Cores de capítulo/dados nunca no cromo. Título sempre sem hífen em fim de linha (`hyphens:none`).
 
 ## Menus (regra do site, 2026-12-03; vale para toda a página nova)
-- **Principal** = a barra do site (`moldura.js`). **Secundário** = o menu da página específica, componente `.menu2` (`assets/css/menu2.css`, ligado por `moldura.js`): botões rectos de filete, Plex Sans 500 12,5 px, activo preenchido a tinta; é a mesma aparência das abas da Mobilidade.
+- **Principal** = a barra do site (`moldura.js`). **Secundário** = o menu da página específica, componente `.menu2` (`assets/css/menu2.css`, ligado por `moldura.js`), com a aparência dos separadores do mapa único: colunas iguais à largura do painel, ícone de linha fina (24 px, traço 1,6, geométrico, como os de `mapa_unico/src/core.js`) por cima do nome, filetes finos, activo com traço de 3 px no topo na cor-guia.
 - **Só estes 2 níveis.** Nunca separadores + submenu, pontos de progresso, «Anterior/Seguinte» nem selectores sobre o mapa; escolhas (filtros) vão dentro do painel.
 - Todas as vistas da página à vista no `.menu2`, lado a lado, **nomes de 1 palavra** (sem frases como «o que se planta»); «Fontes» nunca é vista: linha pequena no rodapé do painel.
-- Marcação: `<nav class="menu2" aria-label="…"><a href="…" class="on">Nome</a>…</nav>` (ou `<button aria-pressed="true">`); quadrado de cor opcional `data-c` + `style="--c:#…"`.
+- Marcação: `<nav class="menu2" style="--n:4"><a class="on" style="--c:#0B5232"><svg …/>Nome</a>…</nav>` (ou `<button aria-pressed="true">`); `--n` = colunas por linha (máx. 2 linhas), `--c` = cor-guia (as `--g-*` do mapa único).
 - **Página de mapa com painel** (atlas das árvores): barra do site + painel à esquerda (`.menu2` no topo, texto da vista, linha de fontes no fim) + palco do mapa à direita; um painel, um menu.
