@@ -80,6 +80,8 @@ Criação de artigos: skill `porto-verde-posts`. **Lista `/artigos/` (maquete A 
 - **Antes de juntar um polígono:** existe no PDM? Senão, OSM. Nunca inventar nem aproximar geometrias.
 
 ## Lições aprendidas
+- **Componente global novo (barra, rodapé, fonte) → ver TODOS os tipos de página antes de dar por feito (2026-12-03):** pus a barra na entrada, que já era o menu (cartões) e ficou repetida; o utilizador teve de pedir para a tirar. Tipos: entrada, mapa único, atlas, folhas (casos, Mobilidade, artigos), texto (Sobre, artigo, caso, ficha 50 Espaços).
+- **Mapa de pontos com categoria (género, espécie, idade) → colorir por categoria por defeito (2026-12-03):** o atlas mostrava tudo a verde na vista Espécies; o utilizador: «não pensaste em colorir o mapa?». Verde único só como fundo ou quando há filtro.
 - **Método do Histórico mudou → grep do artigo (2026-11-18):** o artigo `_posts/2026-03-21-mudanca-verde-porto-1947-2025.md` e a animação repetem números do Histórico e do Sentinel-2; ao mudar `ndvi_historico.py` ou `porto_stats.py`, `Grep` dos valores antigos em `_posts/` e `animacao/` e corrigir (o artigo ficou com a queda artificial 45→30 %). Cálculos só do concelho, nunca do rectângulo do mapa.
 - **Verificar consumidores antes de alterar dados** — ao editar `parques_porto.geojson` ou outra fonte partilhada, grep por todos os que a referenciam e actualizar em cadeia.
 - Lições técnicas antigas (OBIA 1947, Overpass): fim de `docs/estrutura.md`.
