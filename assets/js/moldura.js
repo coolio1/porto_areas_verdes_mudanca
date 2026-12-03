@@ -89,9 +89,8 @@
       // na entrada sem marca na barra: o logótipo grande já está na página
       var entrada = P === '' || P === 'index.html';
       var marca = entrada ? '' : '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
-        '<img class="pv-barra__mini" src="' + RAIZ + 'assets/images/mini-logo.png" alt="" width="34" height="34">' +
-        '<img class="pv-barra__nome" src="' + RAIZ + 'assets/images/wordmark.png" alt="Porto Verde" width="150" height="31">' +
-        '</a>';
+        '<span class="pv-barra__pastilha"><img class="pv-barra__mini" src="' + RAIZ + 'assets/images/mini-logo.png" alt="" width="34" height="34"></span>' +
+        '<span class="pv-barra__nome">Porto <i>Verde</i></span></a>';
       menu = el('header', { 'class': 'pv-barra' },
         marca + '<nav class="pv-barra__links" aria-label="Menu">' + ligacoes(PAGINAS, 'active') + '</nav>' +
         '<details class="pv-barra__menu"><summary>Menu</summary><nav aria-label="Menu (telemóvel)">' +

@@ -26,6 +26,8 @@
   var espInv = esp.map(function (e) {
     return INVASORAS.indexOf(e.nome) >= 0;
   });
+  var corGenLista = Object.keys(COR_GEN), corGenIdx = [];   // género em destaque → classe 4+k (vista Espécies sem filtro)
+  genNomes.forEach(function (g, k) { corGenIdx[k] = corGenLista.indexOf(g); });
   var tx = A.x, ty = A.y, te = A.esp, ti = A.idade, tf = A.fr, tr = A.rua;
 
   // ---- estado ----
@@ -137,7 +139,7 @@
       if (!visivelIdade(i)) { cls[i] = 0; continue; }
       var c = 1;
       if (sel) { if (casa(i)) { c = 2; nVis++; } else if (pale) { cls[i] = 0; continue; } else c = 3; }
-      else { if (pale) c = 3; nVis++; }
+      else { if (pale) c = 3; else if (nome === 'especies') { var gc = corGenIdx[espGen[te[i]]]; if (gc >= 0) c = 4 + gc; } nVis++; }
       cls[i] = c;
     }
     $('c-n').textContent = fmt(nVis);
@@ -189,9 +191,11 @@
     // árvores, por classe
     var raio = Math.max(0.95, Math.min(6, 0.95 + 0.9 * Math.log(Math.max(1, s / vista0.s)) / Math.LN2)) * px;
     var lim = reveal >= 1.001 ? 1e9 : reveal * O.largura;
-    var estilos = [null, [VERDE, 0.62], [corDestaque, 0.95], [PALIDO, nome === 'classif' ? 0.55 : 0.5]];
+    var estilos = [null, [PALIDO, 0.55], [corDestaque, 0.95], [PALIDO, nome === 'classif' ? 0.55 : 0.5]];
+    if (nome !== 'especies' || temSel()) estilos[1] = [VERDE, 0.62];
+    else corGenLista.forEach(function (g, k) { estilos[4 + k] = [COR_GEN[g], 0.85]; });
     var xmin = paraMundo(-10, 0)[0], xmax = paraMundo(W + 10, 0)[0], ymin = paraMundo(0, H + 10)[1], ymax = paraMundo(0, -10)[1];
-    for (var c = 3; c >= 1; c--) {
+    for (var c = estilos.length - 1; c >= 1; c--) {
       ctx.fillStyle = estilos[c][0]; ctx.globalAlpha = estilos[c][1];
       ctx.beginPath();
       var d = raio * 2;

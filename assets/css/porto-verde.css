@@ -114,22 +114,24 @@ main > p, main > ul, main > ol, article:not(.ficha) { font-family: var(--pv-seri
 /* etiquetas e cartões (índice, listagem): sans pequeno, tinta; sem cores próprias */
 .map-card .card-body h3, .section-title { font-family: var(--pv-sans); color: var(--pv-tinta); }
 
-/* ---------- Barra de filete com o logo (páginas Jekyll; desenhada por moldura.js, data-menu="barra") ---------- */
-.pv-barra { display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 20px; background: #fff;
-  border-bottom: 1px solid var(--pv-tinta); position: sticky; top: 0; z-index: 20; font-family: "IBM Plex Sans", var(--pv-sans); }
-.pv-barra__marca { display: flex; align-items: center; gap: 10px; flex: none; }
+/* ---------- Barra do site «Tinta» (proposta B, escolhida em 2026-12-03): UMA só definição para todas as páginas ----------
+   Desenhada por moldura.js (data-menu="barra"): faixa escura de ponta a ponta, marca numa pastilha branca, activo invertido para o papel. */
+.pv-barra { display: flex; align-items: stretch; height: 52px; padding: 0; background: var(--pv-tinta); position: sticky; top: 0; z-index: 20;
+  font-family: "IBM Plex Sans", var(--pv-sans); }
+.pv-barra a.pv-barra__marca { display: flex; align-items: center; gap: 12px; flex: none; padding: 0 18px 0 0; color: #fff; }
+.pv-barra__pastilha { width: 52px; height: 52px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
 .pv-barra__mini { width: 34px; height: 34px; border-radius: 0; }
-.pv-barra__nome { width: 150px; height: auto; border-radius: 0; mix-blend-mode: multiply; }
-.pv-barra__links { display: flex; gap: 4px; flex-wrap: nowrap; }
-.pv-barra a { color: var(--pv-tinta); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; white-space: nowrap; }
-.pv-barra__links a:hover, .pv-barra__menu a:hover { text-decoration: underline; }
-.pv-barra a.active { background: var(--pv-verde); color: #fff; }
-.pv-barra a:focus-visible, .pv-barra summary:focus-visible { outline: 3px solid var(--pv-verde); outline-offset: 2px; }
-.pv-barra__marca:hover { text-decoration: none; }
-.pv-barra__menu { display: none; margin-left: auto; position: relative; }
-.pv-barra__menu summary { list-style: none; cursor: pointer; font: 500 14px "IBM Plex Sans", var(--pv-sans); border: 1px solid var(--pv-tinta); padding: 6px 12px; }
+.pv-barra__nome { font: 600 17px/1 "IBM Plex Serif", Georgia, serif; color: #fff; white-space: nowrap; letter-spacing: .01em; }
+.pv-barra__nome i { font-style: italic; font-weight: 400; color: #9FD3B5; }
+.pv-barra__links { display: flex; flex-wrap: nowrap; margin-left: auto; padding-right: 8px; }
+.pv-barra a { color: #DDE6E1; text-decoration: none; font-size: 13.5px; font-weight: 400; padding: 0 16px; display: flex; align-items: center; white-space: nowrap; }
+.pv-barra__links a:hover { background: rgba(255, 255, 255, .09); }
+.pv-barra a.active { background: var(--pv-papel); color: var(--pv-tinta); font-weight: 600; }
+.pv-barra a:focus-visible, .pv-barra summary:focus-visible { outline: 2px solid #9FD3B5; outline-offset: -4px; }
+.pv-barra__menu { display: none; margin-left: auto; align-items: center; padding-right: 12px; }
+.pv-barra__menu summary { list-style: none; cursor: pointer; font: 500 13.5px "IBM Plex Sans", var(--pv-sans); color: #fff; border: 1px solid #fff; padding: 6px 12px; }
 .pv-barra__menu summary::-webkit-details-marker { display: none; }
-.pv-barra__menu nav { position: absolute; right: 0; top: calc(100% + 8px); background: #fff; border: 1px solid var(--pv-tinta);
-  display: flex; flex-direction: column; min-width: 220px; padding: 6px; }
-.pv-barra__menu nav a { padding: 10px 12px; }
-@media (max-width: 1060px) { .pv-barra__links { display: none; } .pv-barra__menu { display: block; } }
+.pv-barra__menu nav { position: absolute; right: 0; top: 100%; background: var(--pv-tinta); border: 1px solid #2B3F4D; border-top: 0;
+  display: flex; flex-direction: column; min-width: 240px; }
+.pv-barra__menu nav a { padding: 12px 16px; border-top: 1px solid #2B3F4D; }
+@media (max-width: 1060px) { .pv-barra__links { display: none; } .pv-barra__menu { display: flex; } }

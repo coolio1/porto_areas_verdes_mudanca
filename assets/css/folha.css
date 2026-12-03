@@ -40,13 +40,6 @@
 .folha-pg button { font: inherit; color: inherit; }
 .nw { white-space: nowrap; }
 
-/* ---- barra do site (moldura.js, data-menu="barra"): emoldurada como a folha ---- */
-.folha-pg .pv-barra { position: relative; height: 48px; max-width: 1400px; gap: 22px; padding: 0 14px;
-  margin: 20px max(20px, calc((100% - 1400px) / 2)) 0; background: var(--folha); border: 1px solid var(--fio); }
-.folha-pg .pv-barra__mini { width: 30px; height: 30px; }
-.folha-pg .pv-barra__nome { width: 128px; }
-.folha-pg .pv-barra a { font-size: 13.5px; padding: 5px 10px; }
-
 /* ---- folha ---- */
 .pg { padding: 18px 20px 0; }
 .folha { --m: 26px; position: relative; overflow: hidden; margin: 0 auto; max-width: 1400px; background: var(--folha);
@@ -154,7 +147,6 @@
 .folha-pg .pv-rodape__fontes { font: 11.5px var(--mono); }
 
 @media (max-width: 900px) {
-  .folha-pg .pv-barra { margin: 12px 16px 0; }
   .pg { padding: 12px 0 0; }
   .folha { --m: 0px; border-left: 0; border-right: 0; padding: 0 16px; }
   .folha::before, .colz, .fila > .zm { display: none; }

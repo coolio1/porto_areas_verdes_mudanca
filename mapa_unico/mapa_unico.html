@@ -26,25 +26,12 @@
 html,body{margin:0;height:100%}
 body.mu{background:var(--papel);color:var(--tinta);font-family:var(--sans);hyphens:none;-webkit-hyphens:none;overflow:hidden;
   height:100dvh;display:grid;grid-template-columns:384px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
-  grid-template-areas:"cab mapa" "painel mapa" "rod rod"}
+  grid-template-areas:"cab cab" "painel mapa" "rod rod"}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body.mu :focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 
-/* ===== cabeçalho: a barra do site (moldura.js, data-menu="barra") arrumada na coluna do painel ===== */
-body.mu .pv-barra{grid-area:cab;display:block;height:auto;padding:0;gap:0;position:static;background:var(--painel);
-  border-right:1px solid var(--filete);border-bottom:1px solid var(--filete);font-family:var(--sans)}
-body.mu .pv-barra__marca{padding:14px 20px 12px;gap:10px;text-decoration:none}
-body.mu .pv-barra__mini{width:38px;height:38px;border-radius:50%}
-body.mu .pv-barra__nome{width:160px}
-body.mu .pv-barra__links{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--filete)}
-body.mu .pv-barra__links a{display:block;padding:7px 10px;font-size:13px;font-weight:500;border-right:1px solid var(--filete);
-  border-bottom:1px solid var(--filete)}
-body.mu .pv-barra__links a:nth-child(3n){border-right:0}
-body.mu .pv-barra__links a:nth-child(n+4){border-bottom:0}
-body.mu .pv-barra__links a:hover{background:var(--realce);text-decoration:none}
-body.mu .pv-barra__links a.active{background:var(--tinta);color:var(--painel)}
-body.mu .pv-barra__links a:focus-visible{outline-offset:-3px}
-body.mu .pv-barra__menu{display:none}
+/* ===== cabeçalho: a barra do site (moldura.js, data-menu="barra"; desenho único em porto-verde.css), a toda a largura ===== */
+body.mu .pv-barra{grid-area:cab;position:static}
 
 /* ===== rodapé (moldura.js): faixa de filete a toda a largura ===== */
 body.mu .pv-rodape--mapa{grid-area:rod;position:static;inset:auto;max-width:none;display:block;padding:7px 20px;border:0;
@@ -270,12 +257,6 @@ body.mu .pv-rodape__nome{font:700 12.5px var(--sans);color:var(--tinta)}
 
 @media (max-width:760px){
   body.mu{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "mapa" "rod";position:relative}
-  body.mu .pv-barra{border-right:0}
-  body.mu .pv-barra__marca{padding:8px 16px 6px}
-  body.mu .pv-barra__mini{width:28px;height:28px}
-  body.mu .pv-barra__nome{width:112px}
-  body.mu .pv-barra__links{display:flex;overflow-x:auto;scrollbar-width:none}
-  body.mu .pv-barra__links a{flex:none;border-bottom:0!important;border-right:1px solid var(--filete)!important}
   #panel{position:absolute;left:0;right:0;bottom:var(--rodh,52px);z-index:1100;border-right:0;border-top:1px solid var(--filete);
     max-height:var(--espia,200px);overflow:hidden;transition:max-height .25s ease}
   #panel.aberto{max-height:calc(100% - var(--rodh,52px) - 40px)}
@@ -306,21 +287,11 @@ body.mu .pv-rodape__nome{font:700 12.5px var(--sans);color:var(--tinta)}
   body.mu .pv-rodape__nome{display:block}
 }
 @media (min-width:761px) and (max-height:820px){
-  body.mu .pv-barra__marca{padding:8px 20px 6px}
-  body.mu .pv-barra__mini{width:30px;height:30px}
-  body.mu .pv-barra__nome{width:128px}
-  body.mu .pv-barra__links a{padding:5px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* «Dossiê» (/casos/, template_casos.html): a mesma folha da Mobilidade (assets/css/folha.css): mesa, barra emoldurada, folha de filete,
    título 700 34 px com a 2.ª parte a verde; por baixo, números, mapa + índice e cartões */
 body.mu-dossie{display:block;height:auto;overflow:auto;background:#E6EDEB;font-family:var(--sans)}
-body.mu-dossie .pv-barra{position:relative;display:flex;align-items:center;gap:22px;flex-wrap:wrap;height:auto;min-height:48px;max-width:1400px;padding:0 14px;margin:20px max(20px,calc((100% - 1400px)/2)) 0;background:#FAFAF7;border:1px solid var(--tinta)}
-body.mu-dossie .pv-barra__marca{padding:8px 0}
-body.mu-dossie .pv-barra__mini{width:30px;height:30px}
-body.mu-dossie .pv-barra__nome{width:128px}
-body.mu-dossie .pv-barra__links{display:flex;flex-wrap:wrap;gap:0;border-top:0}
-body.mu-dossie .pv-barra__links a{border:0;padding:5px 10px;font-size:13.5px}
 body.mu-dossie .pv-rodape--leitura{display:flex;align-items:center;gap:12px;max-width:1400px;margin:0 auto;padding:16px 20px 28px;font-size:13px;color:#3E5260;position:static;background:none;border:0}
 body.mu-dossie .pv-rodape--leitura p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;flex:1;margin:0}
 body.mu-dossie .pv-rodape--leitura p br{display:none}
