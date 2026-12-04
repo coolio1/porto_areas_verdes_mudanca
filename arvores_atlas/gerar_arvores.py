@@ -103,6 +103,7 @@ def numeros(d):
     m["n_Metrosideros"] = str(sum(1 for c in cl if c["especie"] == "Metrosideros excelsa"))
     m["n_Phoenix"] = str(sum(1 for c in cl if c["especie"] == "Phoenix canariensis"))
     m.update(numeros_extras(d.get("extras") or {}))
+    m.update(numeros_calor(d.get("calor")))
     return m
 
 
@@ -157,6 +158,23 @@ def numeros_extras(x):
     return m
 
 
+def numeros_calor(c):
+    """Números de `calor.json` (temperatura de superfície × copa, células de 90 m)."""
+    if not c:
+        return {}
+    cl, st = c["classes"], c["estrato"]
+    m = {"calor_c1": decimal(cl[0]["lst"], 1), "calor_c4": decimal(cl[-1]["lst"], 1), "calor_med": decimal(c["lst_mediana"], 1),
+         "calor_p5": decimal(c["lst_p5"], 1), "calor_p95": decimal(c["lst_p95"], 1), "calor_n": inteiro(c["n_celulas"]),
+         "calor_pub": decimal(abs(c["coef_10pp"]["publica"]), 1), "calor_priv": decimal(abs(c["coef_10pp"]["privada"]), 1),
+         "calor_priv_sinal": "mais" if c["coef_10pp"]["privada"] > 0 else "menos",
+         "calor_pouca": decimal(st["lst_pouca"], 1), "calor_muita": decimal(st["lst_muita"], 1),
+         "calor_copa_pub": decimal(c["copa_publica_pct"], 1), "calor_copa_priv": decimal(c["copa_privada_pct"], 1),
+         "calor_copa_tot": decimal(c["copa_total_pct"], 1), "calor_r2": decimal(c["r2"], 2)}
+    m["calor_tab"] = '<table class="calor-tab"><thead><tr><th>Copa na célula</th><th>Células</th><th>Temperatura mediana</th></tr></thead><tbody>' + "".join(
+        f'<tr><td>{"menos de 10" if r["de"] == 0 else str(r["de"]) + " a " + str(r["ate"]) if r["ate"] < 100 else str(r["de"]) + " ou mais"} %</td><td>{inteiro(r["n"])}</td><td>{decimal(r["lst"], 1)} °C</td></tr>' for r in cl) + "</tbody></table>"
+    return m
+
+
 def renderizar(d):
     if "extras" not in d:
         juntar_extras(d)
@@ -180,6 +198,9 @@ def juntar_extras(d):
         x = json.loads(f.read_text(encoding="utf-8"))
         x["copa"].pop("ruas", None)
         d["extras"] = x
+    c = AQUI / "saida" / "calor.json"
+    if c.exists():
+        d["calor"] = json.loads(c.read_text(encoding="utf-8"))
     return d
 
 

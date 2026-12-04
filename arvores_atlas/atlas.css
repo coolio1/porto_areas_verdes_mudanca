@@ -245,4 +245,10 @@ body.atlas-pagina { background: var(--pv-mesa, #E6EDEB); color: var(--a-tinta); 
 .idades + .nota { margin-top: 1rem; }
 
 /* 7 vistas em 4 colunas: a última ocupa as 2 células que sobram */
-#menu > :last-child { grid-column: span 2; }
+
+/* vista Calor */
+.calor-tab { border-collapse: collapse; width: 100%; font: 13px var(--a-sans); margin: .6rem 0 1rem; }
+.calor-tab th { text-align: right; font: 500 11.5px var(--a-mono); color: var(--a-suave); padding: 0 .5rem .45rem; border-bottom: 1px solid var(--a-tinta); }
+.calor-tab td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid #D5DDD9; }
+.calor-tab th:first-child, .calor-tab td:first-child { text-align: left; padding-left: 0; }
+.palco.calor .contador { visibility: hidden; }

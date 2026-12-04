@@ -172,6 +172,10 @@
       }
       ctx.globalAlpha = 1;
     }
+    if (nome === 'calor' && calorImg) {
+      var Gc = D.calor.grelha;
+      ctx.save(); ctx.translate(Gc.ox, Gc.oy + Gc.nr * Gc.cel); ctx.scale(Gc.cel, -Gc.cel); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 0.88; ctx.drawImage(calorImg, 0, 0); ctx.restore(); ctx.globalAlpha = 1;
+    }
     // ruas
     var ruasVivas = nome === 'ruas' || nome === 'densidade';
     ctx.lineWidth = (ruasVivas ? 1.5 : 0.8) * px;
@@ -195,7 +199,7 @@
     if (nome !== 'especies' || temSel()) estilos[1] = [VERDE, 0.62];
     else corGenLista.forEach(function (g, k) { estilos[4 + k] = [COR_GEN[g], 0.85]; });
     var xmin = paraMundo(-10, 0)[0], xmax = paraMundo(W + 10, 0)[0], ymin = paraMundo(0, H + 10)[1], ymax = paraMundo(0, -10)[1];
-    for (var c = estilos.length - 1; c >= 1; c--) {
+    for (var c = nome === 'calor' ? 0 : estilos.length - 1; c >= 1; c--) {
       ctx.fillStyle = estilos[c][0]; ctx.globalAlpha = estilos[c][1];
       ctx.beginPath();
       var d = raio * 2;
@@ -303,6 +307,7 @@
   function esconderDica() { elDica.hidden = true; }
   function escapar(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function dica(p) {
+    if (estado.nome === 'calor') { if (D.calor) dicaCalor(p); return; }
     var m = paraMundo(p[0], p[1]), raio = 9 / vista.s;
     var k = classifPerto(m, raio), i = k ? -1 : maisPerto(m[0], m[1], raio);
     if (!k && i < 0) { esconderDica(); return; }
@@ -333,6 +338,35 @@
   }
   function fecharFicha() { ficha = null; elFicha.hidden = true; }
 
+  // ---- calor: células de 90 m coloridas pela temperatura de superfície ----
+  var CALOR_PARAS = [[30, [59, 111, 160]], [34, [232, 227, 200]], [37, [240, 160, 80]], [40, [180, 47, 47]]];
+  function corCalor(t) {
+    var P = CALOR_PARAS, k = 0; if (t <= P[0][0]) return P[0][1]; if (t >= P[3][0]) return P[3][1];
+    while (t > P[k + 1][0]) k++;
+    var u = (t - P[k][0]) / (P[k + 1][0] - P[k][0]);
+    return P[k][1].map(function (v, q) { return Math.round(v + (P[k + 1][1][q] - v) * u); });
+  }
+  var calorImg = null;
+  (function () {
+    var G = D.calor && D.calor.grelha; if (!G) return;
+    var off = document.createElement('canvas'); off.width = G.nc; off.height = G.nr;
+    var c2 = off.getContext('2d'), im = c2.createImageData(G.nc, G.nr);
+    for (var r = 0; r < G.nr; r++) for (var q = 0; q < G.nc; q++) {
+      var v = G.lst[r * G.nc + q], o = ((G.nr - 1 - r) * G.nc + q) * 4;
+      if (v < 0) { im.data[o + 3] = 0; continue; }
+      var col = corCalor(v / 10); im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 255;
+    }
+    c2.putImageData(im, 0, 0); calorImg = off;
+  })();
+  function dicaCalor(p) {
+    var G = D.calor.grelha, m = paraMundo(p[0], p[1]), q = Math.floor((m[0] - G.ox) / G.cel), r = Math.floor((m[1] - G.oy) / G.cel);
+    if (q < 0 || r < 0 || q >= G.nc || r >= G.nr || G.lst[r * G.nc + q] < 0) { esconderDica(); return; }
+    var k = r * G.nc + q, f1 = function (n) { return n.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+    elDica.innerHTML = '<i>' + f1(G.lst[k] / 10) + ' °C</i><span>copa em parques e ruas ' + Math.round(G.pub[k]) + ' % · fora ' + Math.round(G.priv[k]) + ' % · edificado ' + Math.round(G.edif[k]) + ' %</span>';
+    elDica.hidden = false;
+    var pw = cv.getBoundingClientRect(); elDica.style.left = Math.min(p[0] + 14, pw.width - 260) + 'px'; elDica.style.top = Math.max(60, p[1] + 14) + 'px';
+  }
+
   // ---- legenda (por estado) ----
   var elLeg = $('legenda');
   function nomeSel() {
@@ -343,6 +377,8 @@
     if (n === 'ruas') {
       h = '<h4>Ruas</h4><ul><li><span class="sw sw--q" style="background:#1F8A55"></span><span>Com árvores a ≤ 15 m</span><span class="v">' + fmt1(D.rua_km_com_arvore) + ' km</span></li>' +
         '<li><span class="sw sw--q" style="background:#B7ADA0"></span><span>Sem árvores perto</span><span class="v">' + fmt1(D.rua_km_total - D.rua_km_com_arvore) + ' km</span></li></ul>';
+    } else if (n === 'calor' && D.calor) {
+      h = '<h4>Temperatura de superfície, no verão</h4><div style="height:9px;background:linear-gradient(90deg,#3B6FA0,#E8E3C8 40%,#F0A050 70%,#B42F2F)"></div><p>De 30 °C (azul) a 40 °C (vermelho). Células de 90 m. Passe o rato (ou toque) para ver a copa de cada uma.</p>';
     } else if (n === 'classif') {
       h = '<h4>Árvores classificadas</h4><ul><li><span class="sw" style="background:' + VERDE + ';box-shadow:0 0 0 2px #FAFAF7,0 0 0 3px ' + VERDE + '"></span><span>Árvore classificada</span><span class="v">' + D.classificadas.length + '</span></li></ul><p>Toque num anel para ver o diploma.</p>';
     } else if (temSel() && n !== 'densidade') {
@@ -520,7 +556,7 @@
   var HTML_GRAF = {};
   function mostrarGraf() {
     var g = FAB_GRAF[estado.nome];
-    elPalco.classList.toggle('graf', !!g);
+    elPalco.classList.toggle('graf', !!g); elPalco.classList.toggle('calor', estado.nome === 'calor');
     if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = g(); elGraf.innerHTML = HTML_GRAF[estado.nome]; elGraf.scrollTop = 0; }
   }
 

@@ -35,6 +35,7 @@ __NAV__
       <button type="button" data-v="especies" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7"/></svg>Espécies</button>
       <button type="button" data-v="idades" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M6 20v-4M10 20v-9M14 20V5M18 20v-6"/></svg>Idades</button>
       <button type="button" data-v="sombra" style="--c:#7C6526"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 3h18L3 21z" fill="currentColor"/></svg>Sombra</button>
+      <button type="button" data-v="calor" style="--c:#B42F2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/></svg>Calor</button>
       <button type="button" data-v="freguesias" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Freguesias</button>
       <button type="button" data-v="escolas" style="--c:#B42F2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6"/></svg>Escolas</button>
       <button type="button" data-v="classificadas" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2"/></svg>Classificadas</button>
@@ -103,6 +104,16 @@ __NAV__
       </div>
     </section>
 
+    <section class="parte" id="parte-calor" data-id="calor">
+      <div class="passo" data-estado="calor">
+        <p class="lead">Nas zonas com mais copa faz menos calor: <b>{{calor_c4}} °C</b> onde a copa cobre 35 % ou mais, <b>{{calor_c1}} °C</b> onde cobre menos de 10 %.</p>
+        {{calor_tab}}
+        <p>A copa em parques e ruas associa-se a menos {{calor_pub}} °C por cada 10 pontos percentuais a mais. Fora de parques e ruas (quintais, logradouros, recintos), a diferença não é clara: {{calor_priv_sinal}} {{calor_priv}} °C, depois de descontar o edificado.</p>
+        <p>Onde há pouco edificado (menos de 25 % da célula), as células com 25 % ou mais de copa fora de parques e ruas têm {{calor_muita}} °C, contra {{calor_pouca}} °C nas que têm menos de 10 %.</p>
+        <p class="nota">É a temperatura da superfície vista do satélite (Landsat 8 e 9, mediana das imagens de Junho a Setembro de 2019 a 2025, ao fim da manhã), não a do ar. Cada célula tem 90 m de lado: mostra zonas, não ruas nem quintais. É uma associação, não prova de que a copa arrefeça: o edificado, a distância ao mar e o solo também mudam de zona para zona (com eles, o modelo explica {{calor_r2}} da variação). A copa «fora de parques e ruas» junta quintais, logradouros, recintos e outros terrenos; não separa o privado do público. {{calor_n}} células; mediana {{calor_med}} °C (de {{calor_p5}} a {{calor_p95}} °C).</p>
+      </div>
+    </section>
+
     <section class="parte" id="parte-5" data-id="freguesias">
       <div class="passo" data-estado="densidade">
         <p class="lead">Uma árvore a cada {{m_melhor}} m de rua em {{ach_f_melhor}}; uma a cada {{m_pior}} m em {{ach_f_pior}}: {{ach_razao}}× mais árvores por 100 m de rua em {{ach_f_melhor}} ({{d_melhor}}) do que em {{ach_f_pior}} ({{d_pior}}).</p>
@@ -144,6 +155,7 @@ __NAV__
         <li><b>Idade:</b> classe estimada pela Câmara, não ano de plantação. {{n_sem_idade}} árvores não têm classe.</li>
         <li><b>Classificadas:</b> «Identificação e caracterização das árvores classificadas no Município do Porto», {{n_classif}} árvores.</li>
         <li><b>Ruas:</b> OpenStreetMap, vias para circulação (sem vias rápidas nem acessos de serviço). Uma rua «tem árvores» se, amostrada de 10 em 10 metros, metade ou mais dos pontos têm uma árvore do inventário a 15 metros ou menos.</li>
+        <li><b>Calor:</b> temperatura de superfície do Landsat 8 e 9 (nível 2, banda térmica), processada no Google Earth Engine só como raster; copa repartida em «parques e ruas» (parques do projecto, ruas do OpenStreetMap com 7 m para cada lado) e «fora de parques e ruas».</li>
         <li><b>Copa:</b> LiDAR da Direcção-Geral do Território, vegetação acima de 3 m fora das pegadas de edifícios; folhas LiDAR más foram retiradas.</li>
         <li id="nota-plano"><b>Plano de Arborização:</b> «Plano de Arborização da Cidade do Porto», Câmara Municipal do Porto, 2025. Os números do Plano referem-se a 2021 e a árvores de rua (20 154, cerca de 30 % do arvoredo); não se somam nem se comparam directamente com os do inventário de 2026.</li>
         <li><b>Invasoras:</b> anexo II do Decreto-Lei n.º 92/2019, de 10 de Julho (Diário da República, 1.ª série, n.º 130), só as espécies invasoras em Portugal continental; as marcadas com asterisco no anexo (invasoras apenas nas regiões autónomas, como o <i>Acer pseudoplatanus</i>) ficam de fora. A Lei n.º 25/2023 alterou os anexos II e III, mas só na secção dos peixes. O eucalipto-comum, que o Plano chama invasora, não consta do anexo e não entra na contagem. Sem uma fonte para a origem de cada espécie, não classificámos as restantes como autóctones ou alóctones.</li>
