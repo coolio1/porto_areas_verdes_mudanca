@@ -104,6 +104,7 @@ def numeros(d):
     m["n_Phoenix"] = str(sum(1 for c in cl if c["especie"] == "Phoenix canariensis"))
     m.update(numeros_extras(d.get("extras") or {}))
     m.update(numeros_calor(d.get("calor")))
+    m.update(numeros_plano(d.get("plano")))
     return m
 
 
@@ -175,6 +176,23 @@ def numeros_calor(c):
     return m
 
 
+def numeros_plano(ruas):
+    """Números de `plano.json`: ruas nomeadas no Plano de Arborização, com a copa e o calor de hoje."""
+    if not ruas:
+        return {}
+    from html import escape
+    ordem = sorted(ruas, key=lambda r: (r["copa_pct"], -(r["lst"] or 0)))
+    pior = ordem[0]
+    quente = max(ruas, key=lambda r: r["lst"] or 0)
+    sem = [r for r in ruas if r["copa_pct"] < 10]
+    m = {"plano_n": str(len(ruas)), "plano_sem_n": str(len(sem)), "plano_km": decimal(sum(r["km"] for r in ruas), 1),
+         "plano_quente": quente["rua"], "plano_quente_t": decimal(quente["lst"], 1), "plano_quente_c": decimal(quente["copa_pct"], 1),
+         "plano_pior": pior["rua"], "plano_pior_c": decimal(pior["copa_pct"], 1)}
+    m["plano_tab"] = '<table class="calor-tab plano-tab"><thead><tr><th>Rua</th><th>Km</th><th>Copa</th><th>Calor</th></tr></thead><tbody>' + "".join(
+        f'<tr data-rua="{escape(r["rua"])}"><td>{escape(r["rua"])}</td><td>{decimal(r["km"], 1)}</td><td>{decimal(r["copa_pct"], 1)} %</td><td>{decimal(r["lst"], 1)} °C</td></tr>' for r in ordem) + "</tbody></table>"
+    return m
+
+
 def renderizar(d):
     if "extras" not in d:
         juntar_extras(d)
@@ -201,6 +219,9 @@ def juntar_extras(d):
     c = AQUI / "saida" / "calor.json"
     if c.exists():
         d["calor"] = json.loads(c.read_text(encoding="utf-8"))
+    pl = AQUI / "saida" / "plano.json"
+    if pl.exists():
+        d["plano"] = json.loads(pl.read_text(encoding="utf-8"))
     return d
 
 

@@ -31,11 +31,12 @@ __NAV__
 
     <h1 class="cab">O Porto, <em>árvore a árvore</em></h1>
 
-    <nav class="menu2" id="menu" style="--n:4" aria-label="Vistas do atlas">
+    <nav class="menu2" id="menu" style="--n:3" aria-label="Vistas do atlas">
       <button type="button" data-v="especies" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7"/></svg>Espécies</button>
       <button type="button" data-v="idades" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M6 20v-4M10 20v-9M14 20V5M18 20v-6"/></svg>Idades</button>
       <button type="button" data-v="sombra" style="--c:#7C6526"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 3h18L3 21z" fill="currentColor"/></svg>Sombra</button>
       <button type="button" data-v="calor" style="--c:#B42F2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/></svg>Calor</button>
+      <button type="button" data-v="plantar" style="--c:#2E7D4F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21v-9M12 12c-4 0-6-2.5-6-6 4 0 6 2 6 6zM12 14c3.5 0 5.5-2 5.5-5-3.5 0-5.5 1.8-5.5 5z"/></svg>Plantar</button>
       <button type="button" data-v="freguesias" style="--c:#2E5C94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Freguesias</button>
       <button type="button" data-v="escolas" style="--c:#B42F2F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6"/></svg>Escolas</button>
       <button type="button" data-v="classificadas" style="--c:#7A4E22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2"/></svg>Classificadas</button>
@@ -114,6 +115,15 @@ __NAV__
       </div>
     </section>
 
+    <section class="parte" id="parte-plantar" data-id="plantar">
+      <div class="passo" data-estado="plantar">
+        <p class="lead">O Plano de Arborização nomeia {{plano_n}} ruas para arborizar. <b>{{plano_sem_n}}</b> têm hoje menos de 10 % de copa; a mais quente é a <b>{{plano_quente}}</b> ({{plano_quente_t}} °C, {{plano_quente_c}} % de copa).</p>
+        {{plano_tab}}
+        <p>As ruas estão por ordem de menos copa. As da Constituição, Serpa Pinto, Pinto Bessa, João Pedro Ribeiro e Antero de Quental juntam quase nenhuma copa a muito calor. A Avenida de Rodrigues de Freitas e a Rua de Gondarém já têm árvores: o Plano usa-as como protótipos de desenho, não como ruas por plantar.<sup><a href="#nota-plano" data-fonte>1</a></sup></p>
+        <p class="nota">Os nomes vêm do texto do Plano (p. 117 e capítulo 6: ruas prioritárias e as 10 ruas-protótipo); a figura 68, a rede prioritária por níveis, não tem linhas publicadas e não a desenhámos. O desenho das ruas é o do OpenStreetMap, por nome. O Plano fala em «troços» sem os delimitar no texto: aqui mede-se a rua inteira dentro do concelho, por isso um troço sem árvores pode estar escondido numa rua com mais copa. Copa de hoje: LiDAR a 10 m de largura; calor: o mesmo satélite da vista Calor.</p>
+      </div>
+    </section>
+
     <section class="parte" id="parte-5" data-id="freguesias">
       <div class="passo" data-estado="densidade">
         <p class="lead">Uma árvore a cada {{m_melhor}} m de rua em {{ach_f_melhor}}; uma a cada {{m_pior}} m em {{ach_f_pior}}: {{ach_razao}}× mais árvores por 100 m de rua em {{ach_f_melhor}} ({{d_melhor}}) do que em {{ach_f_pior}} ({{d_pior}}).</p>
@@ -155,6 +165,7 @@ __NAV__
         <li><b>Idade:</b> classe estimada pela Câmara, não ano de plantação. {{n_sem_idade}} árvores não têm classe.</li>
         <li><b>Classificadas:</b> «Identificação e caracterização das árvores classificadas no Município do Porto», {{n_classif}} árvores.</li>
         <li><b>Ruas:</b> OpenStreetMap, vias para circulação (sem vias rápidas nem acessos de serviço). Uma rua «tem árvores» se, amostrada de 10 em 10 metros, metade ou mais dos pontos têm uma árvore do inventário a 15 metros ou menos.</li>
+        <li><b>Ruas do Plano:</b> nomes do texto do Plano de Arborização (p. 117 e capítulo 6); geometria do OpenStreetMap por nome exacto. A rede prioritária (fig. 68) existe só como figura.</li>
         <li><b>Calor:</b> temperatura de superfície do Landsat 8 e 9 (nível 2, banda térmica), processada no Google Earth Engine só como raster; copa repartida em «parques e ruas» (parques do projecto, ruas do OpenStreetMap com 7 m para cada lado) e «fora de parques e ruas».</li>
         <li><b>Copa:</b> LiDAR da Direcção-Geral do Território, vegetação acima de 3 m fora das pegadas de edifícios; folhas LiDAR más foram retiradas.</li>
         <li id="nota-plano"><b>Plano de Arborização:</b> «Plano de Arborização da Cidade do Porto», Câmara Municipal do Porto, 2025. Os números do Plano referem-se a 2021 e a árvores de rua (20 154, cerca de 30 % do arvoredo); não se somam nem se comparam directamente com os do inventário de 2026.</li>

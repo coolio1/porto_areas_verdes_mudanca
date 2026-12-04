@@ -1,6 +1,6 @@
 """Teste de interacção do atlas (/arvores/) em file:// com Playwright (Edge, ou Chromium se não houver).
 Corre:  python arvores_atlas/tests/pw_atlas.py   (precisa de `playwright`; gerar antes a página: python arvores_atlas/gerar_arvores.py)
-Verifica: sem erros, sem rolagem horizontal, as 8 vistas percorrem-se pelo menu secundário, os filtros só abrem ao clicar,
+Verifica: sem erros, sem rolagem horizontal, as 9 vistas percorrem-se pelo menu secundário, os filtros só abrem ao clicar,
 espécie e idade mudam a contagem e o resumo do botão, o filtro esconde-se nos gráficos, o URL guarda a vista.
 """
 import sys
@@ -64,17 +64,17 @@ with sync_playwright() as p:
         ok(0 < pg.evaluate("window.__atlas.nVis()") < n_gen, f"{nome}: as invasoras substituem o género")
         pg.click("#f-esp-x"); pg.wait_for_timeout(200)
         ok(pg.evaluate("window.__atlas.nVis()") == total, f"{nome}: limpar devia repor {total}")
-        # percurso pelas 8 vistas pelo menu secundário e pela página de fontes
-        ok(pg.locator("#menu button").count() == 8, f"{nome}: o menu devia ter 8 vistas")
+        # percurso pelas 9 vistas pelo menu secundário e pela página de fontes
+        ok(pg.locator("#menu button").count() == 9, f"{nome}: o menu devia ter 9 vistas")
         ok(pg.locator(".vnav, .dots, .gsel, .ico, img.foto").count() == 0, f"{nome}: restos de ícones, fotos ou pontos")
         hashes = []
-        for k in range(8):
+        for k in range(9):
             pg.click(f"#menu button >> nth={k}"); pg.wait_for_timeout(150)
             hashes.append(pg.evaluate("location.hash"))
             ok(pg.evaluate(f"document.querySelectorAll('#menu button')[{k}].getAttribute('aria-selected')") == "true", f"{nome}: vista {k} não ficou activa")
             ok(pg.evaluate("document.querySelector('.parte.on .passo').innerText.length") > 40, f"{nome}: vista {k} sem texto")
             ok(not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), f"{nome}: rolagem horizontal na vista {k}")
-        ok(len(set(hashes)) == 8, f"{nome}: o URL devia mudar em cada vista ({hashes})")
+        ok(len(set(hashes)) == 9, f"{nome}: o URL devia mudar em cada vista ({hashes})")
         pg.click("#b-fontes"); pg.wait_for_timeout(150)
         ok(pg.evaluate("location.hash") == "#fontes" and pg.inner_text("#b-fontes").startswith("←"), f"{nome}: Fontes devia abrir e o botão voltar")
         pg.click("#b-fontes"); pg.wait_for_timeout(150)

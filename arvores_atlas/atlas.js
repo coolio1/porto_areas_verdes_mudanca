@@ -133,7 +133,7 @@
   function recalcular() {
     var nome = estado.nome, sel = temSel();
     corDestaque = corSel();
-    var pale = ['densidade', 'ruas', 'classif'].indexOf(nome) >= 0;
+    var pale = ['densidade', 'ruas', 'classif', 'plantar'].indexOf(nome) >= 0;
     nVis = 0;
     for (var i = 0; i < N; i++) {
       if (!visivelIdade(i)) { cls[i] = 0; continue; }
@@ -231,6 +231,26 @@
       ctx.globalAlpha = 1;
     }
 
+    if (nome === 'plantar' && D.plano) {
+      ctx.lineCap = 'round';
+      D.plano.forEach(function (r) {
+        var sel = plantarSel === r.rua;
+        ctx.lineWidth = (sel ? 6 : 4) * px; ctx.strokeStyle = '#FAFAF7'; ctx.beginPath();
+        r.linhas.forEach(function (l) { ctx.moveTo(l[0], l[1]); for (var i = 2; i < l.length; i += 2) ctx.lineTo(l[i], l[i + 1]); }); ctx.stroke();
+        ctx.lineWidth = (sel ? 4 : 2.6) * px; ctx.strokeStyle = corPlantar(r.copa_pct); ctx.stroke();
+      });
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.font = '600 ' + (W < 600 ? 10 : 11.5) + 'px "IBM Plex Sans", system-ui, sans-serif'; ctx.textAlign = 'center';
+      D.plano.forEach(function (r) {
+        var l = r.linhas.reduce(function (a, b) { return b.length > a.length ? b : a; }, r.linhas[0]), k = Math.floor(l.length / 4) * 2;
+        if (vista.s < vista0.s * 2.2 && plantarSel !== r.rua) return;
+        var p3 = paraEcra(l[k], l[k + 1]); if (p3[0] < -50 || p3[0] > W + 50 || p3[1] < -20 || p3[1] > H + 20) return;
+        var tx2 = r.rua.replace(/^(Rua|Avenida) (do|da|de) /, '');
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(250,250,247,.95)'; ctx.strokeText(tx2, p3[0], p3[1] - 7);
+        ctx.fillStyle = TINTA; ctx.fillText(tx2, p3[0], p3[1] - 7);
+      });
+    }
+
     // etiquetas das freguesias (em ecrã, com halo)
     if (nome === 'freguesias' || nome === 'densidade') {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -308,6 +328,7 @@
   function escapar(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function dica(p) {
     if (estado.nome === 'calor') { if (D.calor) dicaCalor(p); return; }
+    if (estado.nome === 'plantar') { if (D.plano) dicaPlantar(p); return; }
     var m = paraMundo(p[0], p[1]), raio = 9 / vista.s;
     var k = classifPerto(m, raio), i = k ? -1 : maisPerto(m[0], m[1], raio);
     if (!k && i < 0) { esconderDica(); return; }
@@ -367,6 +388,38 @@
     var pw = cv.getBoundingClientRect(); elDica.style.left = Math.min(p[0] + 14, pw.width - 260) + 'px'; elDica.style.top = Math.max(60, p[1] + 14) + 'px';
   }
 
+  // ---- plantar: ruas que o Plano de Arborização nomeia ----
+  var plantarSel = null;
+  function corPlantar(c) { return c < 5 ? '#8E1B1B' : c < 10 ? '#D2691E' : c < 20 ? '#D9A521' : '#2E7D4F'; }
+  function plantarPerto(m, raio) {
+    var best = null, d2m = raio * raio;
+    (D.plano || []).forEach(function (r) { r.linhas.forEach(function (l) {
+      for (var i = 0; i + 3 < l.length; i += 2) {
+        var ax = l[i], ay = l[i + 1], bx = l[i + 2], by = l[i + 3], vx = bx - ax, vy = by - ay, t = vx * vx + vy * vy ? ((m[0] - ax) * vx + (m[1] - ay) * vy) / (vx * vx + vy * vy) : 0;
+        t = Math.max(0, Math.min(1, t)); var dx = ax + t * vx - m[0], dy = ay + t * vy - m[1], q = dx * dx + dy * dy; if (q < d2m) { d2m = q; best = r; }
+      }
+    }); });
+    return best;
+  }
+  function dicaPlantar(p) {
+    var r = plantarPerto(paraMundo(p[0], p[1]), 12 / vista.s);
+    if (!r) { esconderDica(); return; }
+    var f1 = function (n) { return n.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+    elDica.innerHTML = '<i>' + escapar(r.rua) + '</i><span>copa ' + f1(r.copa_pct) + ' % · ' + f1(r.lst) + ' °C · ' + f1(r.km) + ' km · ' + escapar(r.origem) + '</span>';
+    elDica.hidden = false;
+    var pw = cv.getBoundingClientRect(); elDica.style.left = Math.min(p[0] + 14, pw.width - 300) + 'px'; elDica.style.top = Math.max(60, p[1] + 14) + 'px';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.plano-tab tbody tr'), function (tr) {
+    tr.addEventListener('mouseenter', function () { plantarSel = tr.dataset.rua; desenhar(); });
+    tr.addEventListener('mouseleave', function () { plantarSel = null; desenhar(); });
+    tr.addEventListener('click', function () {
+      var r = D.plano.filter(function (q) { return q.rua === tr.dataset.rua; })[0]; if (!r) return;
+      var xs = [], ys = []; r.linhas.forEach(function (l) { for (var i = 0; i < l.length; i += 2) { xs.push(l[i]); ys.push(l[i + 1]); } });
+      var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs), miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+      vista.cx = (minx + maxx) / 2; vista.cy = (miny + maxy) / 2; vista.s = Math.min(vista0.s * 8, 0.8 * Math.min(W / Math.max(maxx - minx, 200), H / Math.max(maxy - miny, 200))); limitar(); desenhar();
+    });
+  });
+
   // ---- legenda (por estado) ----
   var elLeg = $('legenda');
   function nomeSel() {
@@ -379,6 +432,8 @@
         '<li><span class="sw sw--q" style="background:#B7ADA0"></span><span>Sem árvores perto</span><span class="v">' + fmt1(D.rua_km_total - D.rua_km_com_arvore) + ' km</span></li></ul>';
     } else if (n === 'calor' && D.calor) {
       h = '<h4>Temperatura de superfície, no verão</h4><div style="height:9px;background:linear-gradient(90deg,#3B6FA0,#E8E3C8 40%,#F0A050 70%,#B42F2F)"></div><p>De 30 °C (azul) a 40 °C (vermelho). Células de 90 m. Passe o rato (ou toque) para ver a copa de cada uma.</p>';
+    } else if (n === 'plantar' && D.plano) {
+      h = '<h4>Ruas do Plano, por copa de hoje</h4><ul>' + [['#8E1B1B', 'menos de 5 %'], ['#D2691E', '5 a 10 %'], ['#D9A521', '10 a 20 %'], ['#2E7D4F', '20 % ou mais (já arborizada)']].map(function (c) { return '<li><span class="sw sw--q" style="background:' + c[0] + '"></span><span>' + c[1] + '</span></li>'; }).join('') + '</ul><p>Toque numa rua, ou passe o rato numa linha da tabela. Aproxime para ler os nomes.</p>';
     } else if (n === 'classif') {
       h = '<h4>Árvores classificadas</h4><ul><li><span class="sw" style="background:' + VERDE + ';box-shadow:0 0 0 2px #FAFAF7,0 0 0 3px ' + VERDE + '"></span><span>Árvore classificada</span><span class="v">' + D.classificadas.length + '</span></li></ul><p>Toque num anel para ver o diploma.</p>';
     } else if (temSel() && n !== 'densidade') {
@@ -556,7 +611,7 @@
   var HTML_GRAF = {};
   function mostrarGraf() {
     var g = FAB_GRAF[estado.nome];
-    elPalco.classList.toggle('graf', !!g); elPalco.classList.toggle('calor', estado.nome === 'calor');
+    elPalco.classList.toggle('graf', !!g); elPalco.classList.toggle('calor', estado.nome === 'calor' || estado.nome === 'plantar');
     if (g) { if (!HTML_GRAF[estado.nome]) HTML_GRAF[estado.nome] = g(); elGraf.innerHTML = HTML_GRAF[estado.nome]; elGraf.scrollTop = 0; }
   }
 

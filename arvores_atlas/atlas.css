@@ -252,3 +252,4 @@ body.atlas-pagina { background: var(--pv-mesa, #E6EDEB); color: var(--a-tinta); 
 .calor-tab td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid #D5DDD9; }
 .calor-tab th:first-child, .calor-tab td:first-child { text-align: left; padding-left: 0; }
 .palco.calor .contador { visibility: hidden; }
+.calor-tab td, .calor-tab th { white-space: nowrap; }
