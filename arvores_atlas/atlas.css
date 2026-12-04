@@ -60,7 +60,7 @@ body.atlas-pagina { background: var(--pv-mesa, #E6EDEB); color: var(--a-tinta); 
 .idades__barras { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; align-items: end; touch-action: none; user-select: none; -webkit-user-select: none; }
 .idades__dica { margin-top: .45rem; font: 11.5px var(--a-mono); color: var(--a-suave); }
 .idades button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 11.5px var(--a-mono); color: var(--a-suave); }
-.idades .col { width: 100%; background: var(--a-verde); min-height: 3px; transition: height .25s, background .2s; }
+.idades .col { width: 100%; background: var(--ic, var(--a-verde)); min-height: 3px; transition: height .25s, background .2s; }
 .idades button[aria-pressed="false"] .col { background: #C9D2CB; }
 .idades button[aria-pressed="false"] { color: #98A39C; }
 .idades button:hover .col { filter: brightness(1.15); }

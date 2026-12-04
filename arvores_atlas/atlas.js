@@ -34,6 +34,7 @@
   var estado = { nome: 'cidade', arg: null };
   var selEsp = -1, selGen = -1, selInv = false;      // um só filtro de conjunto: espécie, género ou invasoras
   var idadesOn = D.idades.map(function () { return true; });
+  var IDADE_COR = ['#B3D633', '#7BC043', '#3DAA4B', '#118A5A', '#0E7B86', '#2468B0', '#3A4FA8', '#5B3E9B', '#7A2A7E', '#4A1250'];   // novas (verde-claro) → antigas (violeta-escuro)
   var cls = new Uint8Array(N);                       // 0 oculta, 1 verde, 2 destaque, 3 pálida
   var corDestaque = VERDE;
   var nVis = N;
@@ -139,7 +140,7 @@
       if (!visivelIdade(i)) { cls[i] = 0; continue; }
       var c = 1;
       if (sel) { if (casa(i)) { c = 2; nVis++; } else if (pale) { cls[i] = 0; continue; } else c = 3; }
-      else { if (pale) c = 3; else if (nome === 'especies') { var gc = corGenIdx[espGen[te[i]]]; if (gc >= 0) c = 4 + gc; } nVis++; }
+      else { if (pale) c = 3; else if (nome === 'idades') { if (ti[i] === 255) c = 3; else c = 20 + ti[i]; } else if (nome === 'especies') { var gc = corGenIdx[espGen[te[i]]]; if (gc >= 0) c = 4 + gc; } nVis++; }
       cls[i] = c;
     }
     $('c-n').textContent = fmt(nVis);
@@ -198,8 +199,10 @@
     var estilos = [null, [PALIDO, 0.55], [corDestaque, 0.95], [PALIDO, nome === 'classif' ? 0.55 : 0.5]];
     if (nome !== 'especies' || temSel()) estilos[1] = [VERDE, 0.62];
     else corGenLista.forEach(function (g, k) { estilos[4 + k] = [COR_GEN[g], 0.85]; });
+    if (nome === 'idades' && !temSel()) IDADE_COR.forEach(function (c2, k) { estilos[20 + k] = [c2, 0.92]; });
     var xmin = paraMundo(-10, 0)[0], xmax = paraMundo(W + 10, 0)[0], ymin = paraMundo(0, H + 10)[1], ymax = paraMundo(0, -10)[1];
     for (var c = nome === 'calor' ? 0 : estilos.length - 1; c >= 1; c--) {
+      if (!estilos[c]) continue;
       ctx.fillStyle = estilos[c][0]; ctx.globalAlpha = estilos[c][1];
       ctx.beginPath();
       var d = raio * 2;
@@ -538,14 +541,16 @@
     var max = Math.max.apply(null, cont), box = $('i-barras'), bts = [];
     function pintarBarras() { bts.forEach(function (b, k) { b.setAttribute('aria-pressed', String(idadesOn[k])); }); }
     function aplicar() { pintarBarras(); recalcular(); desenhar(); }
+    // toque = ficar só com essa classe; novo toque na única escolhida = voltar a mostrar todas
+    function soEsta(k) { var so = idadesOn[k] && idadesOn.filter(Boolean).length === 1; idadesOn = idadesOn.map(function (_, q) { return so || q === k; }); }
     D.idades.forEach(function (nome, k) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
       var rot = nome.replace('sup', 'mais de') + ' anos: ' + fmt(cont[k]) + ' árvores';
       b.setAttribute('aria-label', rot); b.title = rot;
-      b.innerHTML = '<span class="col" style="height:' + (6 + 38 * cont[k] / max) + 'px"></span><span>' + nome.replace('sup ', '>') + '</span>';
+      b.style.setProperty('--ic', IDADE_COR[k]); b.innerHTML = '<span class="col" style="height:' + (6 + 38 * cont[k] / max) + 'px"></span><span>' + nome.replace('sup ', '>') + '</span>';
       b.addEventListener('click', function (e) {          // teclado (detail 0); o rato e o toque tratam-se abaixo
         if (e.detail !== 0) return;
-        idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn[k] = true; aplicar();
+        soEsta(k); aplicar();
       });
       box.appendChild(b); bts.push(b);
     });
@@ -559,7 +564,7 @@
       idadesOn = idadesOn.map(function (_, q) { return q >= a && q <= z; }); aplicar();
     });
     function largar() {
-      if (ini >= 0 && !moveu) { var k = ini; idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn[k] = true; aplicar(); }
+      if (ini >= 0 && !moveu) { soEsta(ini); aplicar(); }
       ini = -1;
     }
     box.addEventListener('pointerup', largar); box.addEventListener('pointercancel', function () { ini = -1; });
