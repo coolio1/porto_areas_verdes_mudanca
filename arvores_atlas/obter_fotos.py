@@ -1,6 +1,6 @@
 """Atlas das árvores · uma foto de rua (Mapillary, CC BY-SA 4.0) por árvore classificada, quando há uma a apontar para ela.
 
-Escolha (uma só por árvore): imagem não panorâmica, a 8-25 m da árvore, com o rumo da câmara a ≤ 15° da direcção da árvore;
+Escolha (uma só por árvore; 1.ª camada estrita, 2.ª mais larga e marcada `aprox`): imagem não panorâmica, a 8-25 m da árvore, com o rumo da câmara a ≤ 15° da direcção da árvore;
 pontua por distância perto de 14 m, pouco desvio e data recente. Guarda a miniatura (640 px) em `arvores/fotos/<id>.jpg` e a lista
 `saida/fotos.json` (índice da árvore em `dados.json["classificadas"]` → id, autor, data). MAPILLARY_TOKEN no .env global.
 Correr com o Python do sistema (precisa de Pillow e pyproj):  python -X utf8 arvores_atlas/obter_fotos.py
@@ -50,7 +50,7 @@ def dist(la1, lo1, la2, lo2):
     return math.hypot((la2 - la1) * 111320, (lo2 - lo1) * 111320 * math.cos(math.radians(la1)))
 
 
-def melhor(lon, lat):
+def melhor(lon, lat, dmin=8, dmax=25, dmaxang=15):
     best, pts = None, -1e9
     for m in candidatas(lon, lat):
         if m.get("is_pano") or not m.get("computed_geometry") or m.get("computed_compass_angle") is None or not m.get("thumb_1024_url"):
@@ -58,7 +58,7 @@ def melhor(lon, lat):
         lo, la = m["computed_geometry"]["coordinates"]
         dd = dist(lat, lon, la, lo)
         dif = abs((rumo(la, lo, lat, lon) - m["computed_compass_angle"] + 180) % 360 - 180)
-        if dd < 8 or dd > 25 or dif > 15:
+        if dd < dmin or dd > dmax or dif > dmaxang:
             continue
         p = -abs(dd - 14) - dif / 2 + m.get("captured_at", 0) / 1e11     # recente ganha um pouco
         if p > pts:
@@ -72,7 +72,9 @@ def main():
     saida, n_novas = {}, 0
     for i, k in enumerate(d["classificadas"]):
         lon, lat = tr.transform(k["x"] + x0, k["y"] + y0)
-        m = melhor(lon, lat)
+        m, aprox = melhor(lon, lat), False
+        if not m:
+            m, aprox = melhor(lon, lat, 4, 30, 30), True      # 2.ª camada: mais perto/larga, marcada como aproximada
         if not m:
             continue
         f = DESTINO / f'{m["id"]}.jpg'
@@ -82,7 +84,7 @@ def main():
             im.save(f, "JPEG", quality=76, optimize=True)
             n_novas += 1
         saida[str(i)] = {"id": m["id"], "autor": m.get("creator", {}).get("username", ""),
-                         "data": time.strftime("%Y-%m-%d", time.gmtime(m["captured_at"] / 1000))}
+                         "data": time.strftime("%Y-%m-%d", time.gmtime(m["captured_at"] / 1000)), "aprox": aprox}
         time.sleep(0.1)
     (AQUI / "saida" / "fotos.json").write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tot = sum(p.stat().st_size for p in DESTINO.glob("*.jpg"))

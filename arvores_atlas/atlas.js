@@ -354,7 +354,7 @@
   }
   function abrirFicha(k) {
     var d = k.data ? k.data.split('-').reverse().join('/') : '';
-    var fo = k.foto ? '<figure class="ficha__foto"><img src="fotos/' + k.foto.id + '.jpg" alt="Foto de rua perto desta árvore" loading="lazy" width="320"><figcaption>Foto de rua ' + (k.foto.data ? k.foto.data.slice(0, 4) : '') + ' · <a href="https://www.mapillary.com/app/?pKey=' + k.foto.id + '" target="_blank" rel="noopener">' + escapar(k.foto.autor) + ', Mapillary</a> (CC BY-SA 4.0). A árvore pode estar fora do enquadramento.</figcaption></figure>' : '';
+    var fo = k.foto ? '<figure class="ficha__foto"><img src="fotos/' + k.foto.id + '.jpg" alt="Foto de rua perto desta árvore" loading="lazy" width="320"><figcaption>Foto de rua ' + (k.foto.data ? k.foto.data.slice(0, 4) : '') + ' · <a href="https://www.mapillary.com/app/?pKey=' + k.foto.id + '" target="_blank" rel="noopener">' + escapar(k.foto.autor) + ', Mapillary</a> (CC BY-SA 4.0). ' + (k.foto.aprox ? 'Foto da rua ao pé: a árvore pode não aparecer.' : 'A árvore pode estar fora do enquadramento.') + '</figcaption></figure>' : '';
     elFicha.innerHTML = '<button type="button" aria-label="Fechar">×</button><h4>' + escapar(k.comum) + '</h4><p class="cient">' + escapar(k.especie) + '</p><dl>' +
       (k.idade ? '<dt>Idade</dt><dd>' + escapar(k.idade) + ' anos</dd>' : '') + '<dt>Tipo</dt><dd>' + escapar(k.tipologia) + '</dd>' +
       '<dt>Diploma</dt><dd>' + escapar(k.diploma) + '</dd>' + (d ? '<dt>Data</dt><dd>' + d + '</dd>' : '') + '<dt>Tutela</dt><dd>ICNF</dd></dl>' + fo;
