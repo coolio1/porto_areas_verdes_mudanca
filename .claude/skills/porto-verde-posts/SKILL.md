@@ -70,4 +70,11 @@ O texto é para um visitante leigo; quem o escreve não vê o jargão do process
 - O post (≈ 3 mil palavras, mais o texto do bloco `_includes/conclusoes-habitacao.html`, que vem de `conclusoes.py` e se regenera com `gen_include.py`) é 1 revisor; a nota é 3 (`dividir --max 55000`). O PDF reconstrói-se depois de juntar e passa os verificadores (hífens, `%`, páginas).
 - Depois de o utilizador publicar, **confirmar no site real** (texto e PDF) antes de dizer que está corrigido; se ele citar texto antigo, comparar local com site e dizer que ainda não foi publicado.
 - Texto para leitores não leva linguagem do processo: «essenciais», «lidas só em resumo», «ronda», «corrida», «descoberta», «achados», «gate». Dizer «só vimos o resumo do estudo», «ficou por pesquisar».
+- **Análise com dados próprios (2026-12-05; adaptado do `peer-review` do catálogo aitmpl, etapas 3 e 4):** o `revisao-leitor` só vê a linguagem e o `/research` só os factos; o método dos números calculados aqui não o revê ninguém (o artigo da vegetação foi corrigido em Novembro de 2026 por não haver tendência detectável). Antes de publicar um artigo com análise própria, responder por escrito, no commit ou na nota ao utilizador:
+  1. **Comparabilidade:** as imagens ou camadas comparadas têm a mesma resolução, época do ano, sensor e cobertura de nuvens? Se não, dizer qual a correcção.
+  2. **Incerteza:** cada número tem erro, intervalo ou limite (não só «sobe» ou «desce»)? A tendência resiste a mudar o período inicial e final?
+  3. **Pressupostos do método** (ex.: 2SFCA: raio, população por célula; tendências: autocorrelação) cumprem-se, ou ficam declarados como limitação?
+  4. **Exploratório ou confirmatório:** quantas variantes se tentaram antes de escolher esta? Contá-las no texto se mais de uma.
+  5. **Reprodução:** dados, versões e script estão numa pasta que o repo publica ou referencia?
+  Resposta «não sei» a qualquer ponto = limitação escrita no artigo, nunca omitida.
 - O aviso de IA e a voz do artigo têm de concordar (primeira pessoa do plural vs «não reflecte a opinião do autor»), e o bloco do topo não pode afirmar o que o corpo nega (ex.: «tectos de renda: não funciona» vs «efeito não claro»): comparar o bloco com o corpo ao rever.
