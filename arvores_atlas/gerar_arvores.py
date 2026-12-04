@@ -102,6 +102,7 @@ def numeros(d):
     m["pct_classif"] = pct(len(cl) / n)
     m["n_Metrosideros"] = str(sum(1 for c in cl if c["especie"] == "Metrosideros excelsa"))
     m["n_Phoenix"] = str(sum(1 for c in cl if c["especie"] == "Phoenix canariensis"))
+    m["n_fotos"] = str(sum(1 for c in cl if c.get("foto")))
     m.update(numeros_extras(d.get("extras") or {}))
     m.update(numeros_calor(d.get("calor")))
     m.update(numeros_plano(d.get("plano")))
@@ -219,6 +220,10 @@ def juntar_extras(d):
     c = AQUI / "saida" / "calor.json"
     if c.exists():
         d["calor"] = json.loads(c.read_text(encoding="utf-8"))
+    fo = AQUI / "saida" / "fotos.json"
+    if fo.exists():                                    # foto de rua (Mapillary) por árvore classificada: índice em d["classificadas"]
+        for i, f in json.loads(fo.read_text(encoding="utf-8")).items():
+            d["classificadas"][int(i)]["foto"] = f
     pl = AQUI / "saida" / "plano.json"
     if pl.exists():
         d["plano"] = json.loads(pl.read_text(encoding="utf-8"))

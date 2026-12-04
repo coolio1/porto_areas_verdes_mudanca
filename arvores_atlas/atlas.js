@@ -354,9 +354,10 @@
   }
   function abrirFicha(k) {
     var d = k.data ? k.data.split('-').reverse().join('/') : '';
+    var fo = k.foto ? '<figure class="ficha__foto"><img src="fotos/' + k.foto.id + '.jpg" alt="Foto de rua perto desta árvore" loading="lazy" width="320"><figcaption>Foto de rua ' + (k.foto.data ? k.foto.data.slice(0, 4) : '') + ' · <a href="https://www.mapillary.com/app/?pKey=' + k.foto.id + '" target="_blank" rel="noopener">' + escapar(k.foto.autor) + ', Mapillary</a> (CC BY-SA 4.0). A árvore pode estar fora do enquadramento.</figcaption></figure>' : '';
     elFicha.innerHTML = '<button type="button" aria-label="Fechar">×</button><h4>' + escapar(k.comum) + '</h4><p class="cient">' + escapar(k.especie) + '</p><dl>' +
       (k.idade ? '<dt>Idade</dt><dd>' + escapar(k.idade) + ' anos</dd>' : '') + '<dt>Tipo</dt><dd>' + escapar(k.tipologia) + '</dd>' +
-      '<dt>Diploma</dt><dd>' + escapar(k.diploma) + '</dd>' + (d ? '<dt>Data</dt><dd>' + d + '</dd>' : '') + '<dt>Tutela</dt><dd>ICNF</dd></dl>';
+      '<dt>Diploma</dt><dd>' + escapar(k.diploma) + '</dd>' + (d ? '<dt>Data</dt><dd>' + d + '</dd>' : '') + '<dt>Tutela</dt><dd>ICNF</dd></dl>' + fo;
     elFicha.hidden = false; elFicha.querySelector('button').onclick = function () { fecharFicha(); desenhar(); };
     esconderDica();
   }
@@ -664,5 +665,5 @@
   medirBarra(); tabelas(); recalcular(); legenda(); ajustar();
   (function () { var m = location.hash.slice(1), k = ids.indexOf(m); ir(k >= 0 ? k : 0, 0, k < 0); })();
   if (!REDUZIDO) revelar(performance.now());
-  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; }, ir: ir, esp: definirEsp, sel: definirSel };   // para os testes
+  window.__atlas = { estado: function () { return estado; }, nVis: function () { return nVis; }, ir: ir, esp: definirEsp, sel: definirSel, ficha: function (i) { abrirFicha(D.classificadas[i]); } };   // para os testes
 })();

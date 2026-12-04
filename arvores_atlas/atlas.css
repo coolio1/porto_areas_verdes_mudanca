@@ -257,3 +257,7 @@ body.atlas-pagina { background: var(--pv-mesa, #E6EDEB); color: var(--a-tinta); 
   #menu > button { flex-direction: row; justify-content: center; gap: 5px; padding: 8px 2px 7px; font-size: 13px; }
   #menu > button svg { width: 16px; height: 16px; flex: none; }
 }
+.ficha__foto { margin: .6rem 0 0; }
+.ficha__foto img { display: block; width: 100%; height: auto; max-height: 11rem; object-fit: cover; border: 1px solid var(--a-tinta); background: #E4E9E6; }
+.ficha__foto figcaption { font: 11.5px/1.4 var(--a-sans); color: var(--a-suave); margin-top: .3rem; }
+.ficha__foto a { color: inherit; }
