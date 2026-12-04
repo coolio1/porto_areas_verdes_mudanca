@@ -541,8 +541,11 @@
     var max = Math.max.apply(null, cont), box = $('i-barras'), bts = [];
     function pintarBarras() { bts.forEach(function (b, k) { b.setAttribute('aria-pressed', String(idadesOn[k])); }); }
     function aplicar() { pintarBarras(); recalcular(); desenhar(); }
-    // toque = ficar só com essa classe; novo toque na única escolhida = voltar a mostrar todas
-    function soEsta(k) { var so = idadesOn[k] && idadesOn.filter(Boolean).length === 1; idadesOn = idadesOn.map(function (_, q) { return so || q === k; }); }
+    // 1.º toque = ficar só com essa classe; toques seguintes juntam ou tiram classes (também não seguidas); sem nenhuma = todas
+    function soEsta(k) {
+      if (idadesOn.every(Boolean)) idadesOn = idadesOn.map(function (_, q) { return q === k; });                 // de «todas» para só esta
+      else { idadesOn[k] = !idadesOn[k]; if (!idadesOn.some(Boolean)) idadesOn = idadesOn.map(function () { return true; }); }   // depois, cada toque junta ou tira uma classe
+    }
     D.idades.forEach(function (nome, k) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
       var rot = nome.replace('sup', 'mais de') + ' anos: ' + fmt(cont[k]) + ' árvores';
