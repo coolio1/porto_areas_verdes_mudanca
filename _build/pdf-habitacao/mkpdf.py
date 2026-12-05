@@ -399,7 +399,7 @@ def render(pages):
     )
     nohyphen(OUT / "nota.html")
     with sync_playwright() as p:
-        # PW_CHROME: caminho do Chromium instalado, se a versão do playwright não casar com a cache
+        # Motor por defeito: Edge (2026-12-05, 113 páginas iguais ao headless shell); PW_CHROME sobrepõe
         b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
         pg = b.new_page()
         pg.goto((OUT / "nota.html").as_uri())

@@ -3,7 +3,7 @@ camada «Ler primeiro», abas laterais e rodapé.
 
 Uso:  python build.py [--md exemplo.md] [--cfg nota.json]
 Env:  PDF_OUT  pasta de saída (por omissão, esta; escrever no OneDrive com Python pode falhar: usar a scratchpad e cp)
-      PW_CHROME  executável do Chromium, se o do playwright não casar com a cache
+      PW_CHROME  executável do navegador (por omissão o Edge instalado)
 Requer: pandoc, playwright, pymupdf, beautifulsoup4, fonttools.
 Fontes IBM Plex: ../../assets/fonts (o nota.css aponta lá com caminho absoluto; ajustar se o template sair do repo).
 """
