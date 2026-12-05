@@ -52,6 +52,7 @@ description: Protocolo de Porto Verde para criar artigos (_posts/). Usar ao adic
 - **Título, descrição (front matter) e capa do PDF** dizem o mesmo; mudar o título não muda o nome do ficheiro do post (o endereço mantém-se).
 
 ### Construção do PDF (pandoc + Chromium, `mkpdf.py`)
+- **Motor = Edge (2026-12-05):** `mkpdf.py` e `template-nota/build.py` usam o Edge instalado por defeito (`PW_CHROME` sobrepõe); ensaio com a nota da habitação: 113 páginas, texto e pixéis iguais ao headless shell, que foi reciclado (278 MB).
 - Versão nova = nome novo (`nota_vNN.pdf`); copiar para `assets/pdfs/<slug>-nota-completa-<ano>.pdf`. **Nunca correr o script de publicação (`publicar`)**: dar ao utilizador o comando `! python ~/.claude/scripts/publicar.py porto-verde --permitir <pdf>` e confirmar depois o hash no site.
 - Ao acrescentar secções, actualizar o número de páginas da capa (`NPAG`, escrito à mão).
 - **Não substituir os ids automáticos dos títulos** (`{#id}`): o CSS usa-os (`#referências`, `#recomendações`) e o PDF encolheu de 57 para 32 páginas. Para âncoras do índice usar `<span id="secN"></span>` dentro do título.

@@ -400,7 +400,7 @@ def render(pages):
     nohyphen(OUT / "nota.html")
     with sync_playwright() as p:
         # PW_CHROME: caminho do Chromium instalado, se a versão do playwright não casar com a cache
-        b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or None)
+        b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
         pg = b.new_page()
         pg.goto((OUT / "nota.html").as_uri())
         pg.pdf(

@@ -189,7 +189,7 @@ def render(pages):
                     "-o", str(OUT / "nota.html")], check=True)
     nohyphen(OUT / "nota.html")
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or None)
+        b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
         pg = b.new_page()
         pg.goto((OUT / "nota.html").as_uri())
         pg.pdf(path=str(OUT / "nota_raw.pdf"), prefer_css_page_size=True, print_background=True)
