@@ -1,7 +1,7 @@
 # GEE Porto — Espaços Verdes e Uso do Solo
 
 ## Credenciais
-- Chaves só no `.env` global (`C:\Users\quent\OneDrive\Claude\.env`; inclui `GEE_PROJECT`, `CARTO_BASEMAPS_KEY`, `DGT_USER`, `DGT_PASS`), carregado no topo de `GEE/server.py` e de cada gerador (`load_dotenv(.../'..'/'.env')`). Sem `.env` no projecto; se existir, sobrepõe.
+- Chaves só no `.env` global (`C:\Users\<nome>\OneDrive\Claude\.env`; inclui `GEE_PROJECT`, `CARTO_BASEMAPS_KEY`, `DGT_USER`, `DGT_PASS`), carregado no topo de `GEE/server.py` e de cada gerador (`load_dotenv(.../'..'/'.env')`). Sem `.env` no projecto; se existir, sobrepõe.
 - `GEE_PROJECT` nunca hardcoded; asset paths em f-strings: `f'projects/{GEE_PROJECT}/assets/...'`.
 - `CARTO_BASEMAPS_KEY`: sem chave, os mosaicos CARTO saem com marca de água «API KEY REQUIRED». `carto.py` (`aplicar_chave`/`com_chave`) junta `?key=` aos URLs `basemaps.cartocdn.com`; **todo o gerador de mapa (também os novos) chama `aplicar_chave(html)` antes de gravar**.
 
