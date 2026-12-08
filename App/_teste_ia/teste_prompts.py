@@ -11,14 +11,7 @@ AQUI = Path(__file__).parent
 SAIDA = AQUI / "resultados" / "prompts5"; SAIDA.mkdir(parents=True, exist_ok=True)
 NB2, TEXTO = "google/gemini-3.1-flash-image", "google/gemini-3.1-flash-lite"
 MAI = "microsoft/mai-image-2.6-20260904"  # Flash não confirmado no OpenRouter; se 404, confirmar o slug
-V3 = {
-    "arvores": "Plant a row of large mature street trees (12-15 m, trunks 40 cm, full green crowns reaching above the second-floor windows), one every 8-10 m along the nearest kerb, in flush tree pits with grilles, replacing the parked cars on that side. Show them in full leaf even if the photo is in autumn or winter. The trees are the dominant new element. No hedges, shrubs or ground planting strips.",
-    "ciclovia": "Convert the nearest parking or traffic lane into a 2.5 m two-way cycle track raised to footway level, separated by a planted kerb with young trees, with white bicycle symbols; add one or two cyclists.",
-    "corredor-bus": "Paint the nearest lane red-brown with one large BUS marking (exactly B-U-S, once) and a bus-lane sign, plus a boarding island stop with glass shelter and bench and one generic white city bus, no logos.",
-    "passeio-largo": "Rebuild a 4-5 m granite footway in place of parking, with a single strip for lamps and signs, trees and benches; wide enough for two prams; do not add people.",
-    "bancos": "Replace 2-3 parking spaces (or use the widest footway part) with a small pocket plaza: timber deck, benches facing each other, one tree under open sky, planters; keep a 2 m clear path.",
-    "passadeira": "Raised table in granite setts across the whole junction or crossing point, build-outs with trees and low planting, sightlines open, painted zebra on top.",
-}
+V3 = P.TIPOS
 TIPOS = list(V3)
 EXCLUIR = {"antas"}  # já tem plátanos: má foto para árvores
 PASSO_A = ("You see a real, blurred street photo in Porto. Task type: {t}. Level: ambitious. Describe the scene (street width, lanes, parking side, existing trees, roofs/canopies) "
@@ -57,7 +50,7 @@ for f in fotos:
             if v in ("V3", "MAI"):
                 texto = P.BASE + V3[t] + P.COMUM
             elif v == "V2":
-                texto = P.BASE + P.TIPOS[t] + P.COMUM
+                texto = P.BASE + P.TIPOS_V2[t] + P.COMUM
             else:
                 if not pa.exists():
                     d = chamar({"model": TEXTO, "messages": img_msg(PASSO_A.format(t=t), b64)})

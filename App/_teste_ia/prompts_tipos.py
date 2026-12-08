@@ -11,13 +11,22 @@ COMUM = (" Photorealistic, same weather as the original, no new buildings, nothi
          "Parked cars may be removed only where the change requires it. "
          "No logos, no brand liveries; the only allowed text is the road word BUS. "
          "Make the change clearly visible and bold, as a finished, well-designed street, not a timid tweak.")  # v3: revisão Opus 2026-12-08, por testar
-TIPOS = {
+TIPOS_V2 = {
     "arvores": "Replace the parking lane with a continuous planted strip of mature London plane and lime trees, 12-15 m tall, crowns meeting overhead; dappled shade on facades and paving, permeable granite setts and low understorey planting at the trunks, tree pits flush with the footway.",
     "ciclovia": "Add a 2.2 m two-way cycle track at footway level, separated from traffic by a 60 cm planted kerb; smooth muted-green asphalt, Portuguese cycle markings, one parent with a child seat and one older rider, with a clear zone at the door side of parked cars.",
     "corredor-bus": "Turn the kerbside lane into a bus-only lane in muted red-brown asphalt with BUS marking, a level-boarding stop with a slim glass shelter, bench and real-time sign, and one STCP-style city bus approaching; private cars only in the remaining lane.",
     "passeio-largo": "Widen the footway to about 3 m by removing the parking lane, repaved in Porto-style granite slabs and calcada, flush kerbs at the crossing, tactile paving, lamp posts and signs realigned to a single furniture strip so a wheelchair and a pram pass side by side.",
     "bancos": "Create a small sitting place in the widest part of the footway: two timber benches with backrests and armrests facing each other under a new tree, a drinking fountain and a bin, leaving a 2 m clear walking path.",
     "passadeira": "Add a raised zebra crossing at footway level across the full carriageway, with kerb build-outs that shorten the crossing, tactile paving, low planting at the corners keeping sightlines open and warm-white lighting on the crossing; approaching vehicles visibly slowed.",
+}
+# V3 = vencedora do teste cego de 2026-12-08 (5 fotos; V3 2 votos, V2 1, V3+passo A 0, 1 «original»); amostra pequena
+TIPOS = {
+    "arvores": "Plant a row of large mature street trees (12-15 m, trunks 40 cm, full green crowns reaching above the second-floor windows), one every 8-10 m along the nearest kerb, in flush tree pits with grilles, replacing the parked cars on that side. Show them in full leaf even if the photo is in autumn or winter. The trees are the dominant new element. No hedges, shrubs or ground planting strips.",
+    "ciclovia": "Convert the nearest parking or traffic lane into a 2.5 m two-way cycle track raised to footway level, separated by a planted kerb with young trees, with white bicycle symbols; add one or two cyclists.",
+    "corredor-bus": "Paint the nearest lane red-brown with one large BUS marking (exactly B-U-S, once) and a bus-lane sign, plus a boarding island stop with glass shelter and bench and one generic white city bus, no logos.",
+    "passeio-largo": "Rebuild a 4-5 m granite footway in place of parking, with a single strip for lamps and signs, trees and benches; wide enough for two prams; do not add people.",
+    "bancos": "Replace 2-3 parking spaces (or use the widest footway part) with a small pocket plaza: timber deck, benches facing each other, one tree under open sky, planters; keep a 2 m clear path.",
+    "passadeira": "Raised table in granite setts across the whole junction or crossing point, build-outs with trees and low planting, sightlines open, painted zebra on top.",
 }
 FOTO = {"arvores": "antas", "ciclovia": "boavista", "corredor-bus": "constituicao", "passeio-largo": "marques", "bancos": "campo24", "passadeira": "cedofeita"}
 if __name__ == "__main__":
