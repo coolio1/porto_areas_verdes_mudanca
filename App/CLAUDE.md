@@ -12,3 +12,4 @@ Estado (2026-12-07): entrevista de arranque fechada, nada construído. Decisões
 - Fases: beta fechado 4 semanas → abertura 8 semanas → revisão aos 6 meses; sem uso → congelar o mapa como arquivo estático.
 - Protótipo HTML (375 e 1440 px) antes de gravar; testes Playwright em localhost com API simulada (câmara, GPS e service worker não funcionam em `file://`). A regra «dados inline» vale só para os mapas estáticos.
 - Estilo = «Estilo único do site» do `CLAUDE.md` da raiz.
+- Paleta dos 5 grupos do mapa (decisão 2026-12-08, daltonismo): Estar ocre #A8742A, Outro #74858F; excepção deliberada a «sem tintas quentes», só como cor de categoria.
