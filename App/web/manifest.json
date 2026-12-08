@@ -1,0 +1,12 @@
+{
+  "name": "Porto Verde · Sugerir",
+  "short_name": "Sugerir",
+  "description": "Sugira melhorias para as ruas do Porto, com uma fotografia.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6EDEB",
+  "theme_color": "#FAFAF7",
+  "icons": [{ "src": "/favicon.png", "sizes": "any", "type": "image/png" }]
+}

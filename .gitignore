@@ -83,3 +83,5 @@ arvores_atlas/arquivo/
 # App: fotos de teste (Mapillary CC BY-SA) e resultados de IA
 App/_teste_ia/fotos_teste/
 App/_teste_ia/resultados/
+App/dados/
+App/**/__pycache__/
