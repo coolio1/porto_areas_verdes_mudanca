@@ -13,17 +13,21 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+from api import ia, prompts_ia
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 DADOS = Path(__import__("os").environ.get("APP_DADOS", RAIZ / "dados"))
 (DADOS / "orig").mkdir(parents=True, exist_ok=True)
 (DADOS / "pub").mkdir(parents=True, exist_ok=True)
+(DADOS / "ia").mkdir(parents=True, exist_ok=True)
 
 ORIG_DIAS = 3
 MAX_BYTES = 8 * 1024 * 1024
 LIM_HORA, LIM_DIA = 5, 12
+IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "obstaculo", "buraco", "semaforo", "faltapass", "outrop"},
          "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira"}}
@@ -68,6 +72,7 @@ def ligar() -> sqlite3.Connection:
       estado TEXT NOT NULL DEFAULT 'publicado' CHECK(estado IN('publicado','oculto','retirado')),
       apoios INTEGER NOT NULL DEFAULT 0, token_hash TEXT NOT NULL, disp TEXT NOT NULL, orig TEXT);
     CREATE TABLE IF NOT EXISTS acoes(disp TEXT NOT NULL, tipo TEXT NOT NULL, alvo INTEGER, quando INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS ia_gasto(quando INTEGER NOT NULL, usd REAL NOT NULL, forn TEXT NOT NULL, contributo INTEGER);
     CREATE TABLE IF NOT EXISTS denuncias(id INTEGER PRIMARY KEY, contributo INTEGER NOT NULL, motivo TEXT NOT NULL, quando INTEGER NOT NULL);
     """)
     return c
@@ -228,6 +233,74 @@ def foto_publica(i: int):
     if not f.exists():
         raise HTTPException(404, "Não encontrada")
     return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=3600"})
+
+
+def gasto_mes(c) -> float:
+    ini = int(datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0).timestamp())
+    return c.execute("SELECT COALESCE(SUM(usd),0) FROM ia_gasto WHERE quando>=?", (ini,)).fetchone()[0]
+
+
+def rotular_ia(im: Image.Image) -> Image.Image:
+    """Grava «Gerado por IA» nos píxeis (rótulo que não se perde ao partilhar a imagem)."""
+    im = im.convert("RGB")
+    im.thumbnail((1024, 1024))
+    d = ImageDraw.Draw(im, "RGBA")
+    h = max(22, im.height // 28)
+    d.rectangle([0, im.height - h, im.width, im.height], fill=(16, 33, 44, 215))
+    try:
+        fonte = ImageFont.truetype("arial.ttf", int(h * .6))
+    except Exception:
+        fonte = ImageFont.load_default()
+    d.text((10, im.height - h + h * .18), "GERADO POR IA · Porto Verde · ilustração, não projecto", fill=(250, 250, 247), font=fonte)
+    return im
+
+
+@app.get("/api/config")
+def config():
+    return {"redesenho": ia.configurado()}
+
+
+@app.post("/api/contributos/{i}/redesenho")
+def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(...), nivel: str = Form("lig"), livre: str = Form("")):
+    lista = [x for x in focos.split(",") if x]
+    if not 1 <= len(lista) <= 2 or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
+        raise HTTPException(422, "Escolha 1 ou 2 melhorias")
+    livre = "".join(ch for ch in " ".join(livre.split()) if ch.isprintable() and ch not in '"{}<>')[:80]
+    c = ligar()
+    try:
+        r = c.execute("SELECT token_hash, orig, estado FROM contributos WHERE id=?", (i,)).fetchone()
+        if not r or not hmac.compare_digest(r["token_hash"], hashlib.sha256(token.encode()).hexdigest()):
+            raise HTTPException(403, "Só quem enviou pode pedir o redesenho")
+        if r["estado"] != "publicado" or not r["orig"] or not (DADOS / "orig" / r["orig"]).exists():
+            raise HTTPException(410, "A foto original já foi apagada; o redesenho tem de ser pedido nos primeiros dias")
+        if not ia.configurado():
+            raise HTTPException(503, "Redesenho indisponível")
+        disp = dispositivo(req)
+        limite(c, disp, "redesenho", 1, 1)  # 1 por dispositivo e dia
+        if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
+            raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
+        try:
+            png, forn, custo = ia.gerar((DADOS / "orig" / r["orig"]).read_bytes(), prompts_ia.montar(lista, nivel, livre))
+        except ia.IAIndisponivel:
+            raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")
+        c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))
+        c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "redesenho", i, int(time.time())))
+        c.commit()
+        im = Image.open(io.BytesIO(png)); im.load()
+        # A imagem gerada parte do original (pode ter caras/matrículas): só o autor a vê, por URL não adivinhável; nunca entra no mapa público.
+        nome = f"{i}_{secrets.token_hex(8)}.jpg"
+        rotular_ia(im).save(DADOS / "ia" / nome, "JPEG", quality=88)
+        return {"url": f"/ia/{nome}", "fornecedor": forn}
+    finally:
+        c.close()
+
+
+@app.get("/ia/{nome}")
+def imagem_ia(nome: str):
+    f = (DADOS / "ia" / nome).resolve()
+    if f.parent != (DADOS / "ia").resolve() or not f.exists():
+        raise HTTPException(404, "Não encontrada")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=600"})
 
 
 @app.get("/api/saude")

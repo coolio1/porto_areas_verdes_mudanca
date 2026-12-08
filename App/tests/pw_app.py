@@ -13,7 +13,7 @@ tmp = tempfile.mkdtemp(prefix="pv_app_")
 foto = Path(tmp) / "rua.jpg"
 Image.new("RGB", (1600, 1200), (110, 150, 120)).save(foto, "JPEG")
 srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "api.app:app", "--port", str(PORTA), "--log-level", "warning"],
-                       cwd=RAIZ, env={**os.environ, "APP_DADOS": tmp})
+                       cwd=RAIZ, env={**os.environ, "APP_DADOS": tmp, "PV_IA_FALSO": "1"})
 try:
     for _ in range(40):
         try:
@@ -24,7 +24,7 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch(channel="msedge")
         for nome, w, h in (("m", 375, 812), ("d", 1440, 900)):
-            ctx = b.new_context(viewport={"width": w, "height": h}, geolocation={"latitude": 41.1579, "longitude": -8.6291}, permissions=["geolocation"])
+            ctx = b.new_context(user_agent=f"pw-teste-{nome}", viewport={"width": w, "height": h}, geolocation={"latitude": 41.1579, "longitude": -8.6291}, permissions=["geolocation"])
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: erros.append(str(e)))
             pg.goto(URL); pg.wait_for_timeout(800)
@@ -35,11 +35,18 @@ try:
             pg.get_by_text("Confirmar local").click()
             pg.fill("textarea", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
             pg.get_by_text("Continuar").click()
+            pg.get_by_role("button", name="Ideia", exact=True).click(); pg.get_by_role("button", name="Árvores", exact=True).click()
             pg.get_by_text("Enviar para o mapa").click()
             pg.wait_for_selector("text=Contributo enviado", timeout=15000)
             assert "Guarde este código" in pg.inner_text("body")
+            # redesenho (fornecedor simulado): oferta → escolher → gerar → antes/depois com rótulo de IA
+            pg.get_by_text("Escolher e ver").click()
+            pg.get_by_text("Gerar a imagem").click()
+            pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
+            assert pg.evaluate("[...document.images].some(i=>i.alt.startsWith('Redesenho')&&i.naturalWidth>0)"), "imagem do redesenho não carregou"
+            pg.screenshot(path=str(Path(tmp) / f"{nome}_redesenho.png"))
             pg.get_by_text("Ver no mapa").click(); pg.wait_for_timeout(1200)
-            assert "Passeio estreito" in pg.inner_text("body") or "PROBLEMA" in pg.inner_text("body")
+            assert "IDEIA" in pg.inner_text("body") or "Árvores" in pg.inner_text("body")
             n = pg.evaluate("CONTR.length"); assert n >= 1
             img_ok = pg.evaluate("[...document.images].some(i=>i.src.includes('/fotos/')&&i.naturalWidth>0)")
             assert img_ok, "foto desfocada não carregou"

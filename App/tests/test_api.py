@@ -106,3 +106,53 @@ def test_retencao_apaga_originais_antigos(cli):
     c.execute("UPDATE contributos SET criado=? WHERE id=?", (int(time.time()) - 5 * 86400, i)); c.commit(); c.close()
     assert cli.A.limpar_originais() == 1 and not f.exists()
     assert cli.get("/api/contributos").json()[0]["id"] == i  # publicação mantém-se
+
+
+# ---- redesenho com IA (fornecedores simulados) ----
+def _ia_ok(monkeypatch, cli, custo=0.02):
+    chamadas = []
+
+    def falso(foto, prompt):
+        chamadas.append(prompt)
+        b = io.BytesIO(); Image.new("RGB", (900, 600), (30, 140, 60)).save(b, "PNG")
+        return b.getvalue(), "mai", custo
+    monkeypatch.setattr(cli.A.ia, "gerar", falso)
+    monkeypatch.setattr(cli.A.ia, "configurado", lambda: True)
+    return chamadas
+
+
+def test_redesenho_so_pelo_autor_e_com_rotulo(cli, monkeypatch):
+    chamadas = _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    base = f"/api/contributos/{r['id']}/redesenho"
+    assert cli.post(base, data={"token": "errado", "focos": "arvores"}).status_code == 403
+    assert cli.post(base, data={"token": r["token"], "focos": "inexistente"}).status_code == 422
+    assert cli.post(base, data={"token": r["token"], "focos": "arvores,ciclovia,bus"}).status_code == 422
+    ok = cli.post(base, data={"token": r["token"], "focos": "arvores,bancos", "nivel": "amb", "livre": 'mais sombra "{x}"'})
+    assert ok.status_code == 200 and ok.json()["fornecedor"] == "mai"
+    assert "mature street trees" in chamadas[0] and "pocket plaza" in chamadas[0] and "{" not in chamadas[0] and "ambitious" in chamadas[0]
+    im = Image.open(io.BytesIO(cli.get(ok.json()["url"]).content))
+    assert im.height <= 1024 and im.getpixel((im.width // 2, im.height - 3))[0] < 80  # barra escura do rótulo no fundo
+    assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 429  # 1 por dia
+
+
+def test_redesenho_tecto_mensal(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    monkeypatch.setattr(cli.A, "IA_TECTO_USD", 0.05)  # menos que o pior custo (0,068)
+    r = enviar(cli).json()
+    x = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"})
+    assert x.status_code == 503 and "limite" in x.json()["detail"]
+
+
+def test_redesenho_sem_original_410(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    (cli.A.DADOS / "orig" / f"{r['id']}.jpg").unlink()
+    assert cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).status_code == 410
+
+
+def test_config_e_imagem_ia_inexistente(cli, monkeypatch):
+    monkeypatch.setattr(cli.A.ia, "configurado", lambda: False)
+    assert cli.get("/api/config").json() == {"redesenho": False}
+    assert cli.get("/ia/..%2Fapp.db").status_code in (404, 422)
+    assert cli.get("/ia/nao_existe.jpg").status_code == 404

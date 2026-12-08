@@ -5,3 +5,4 @@ pillow
 playwright
 pytest
 httpx
+python-dotenv
