@@ -2,8 +2,9 @@
 
 Uso (a partir de App/): <venv_app>\\Scripts\\python.exe -m uvicorn api.app:app --port 8800
 Dados em App/dados/ (gitignored): app.db, orig/ (originais, apagados ao fim de ORIG_DIAS), pub/ (imagem pública), segredo.txt.
-Imagem pública = sem EXIF e com DESFOQUE TOTAL por defeito; PV_FILTRO_CARAS=1 liga o filtro de caras/matrículas
-(api/privacidade.py, YuNet; recall parcial, por isso não é o defeito).
+Imagem pública = sem EXIF e com filtro de caras/matrículas ligado por defeito (PV_FILTRO_CARAS=0 = desfoque total)
+(api/privacidade.py, YuNet; recall parcial, por isso as fotos novas
+ficam numa fila de revisão (PV_REVISAO, ADMIN_TOKEN) até serem aprovadas).
 """
 from contextlib import asynccontextmanager
 import hashlib, hmac, io, json, secrets, sqlite3, time
@@ -27,6 +28,8 @@ DADOS = Path(__import__("os").environ.get("APP_DADOS", RAIZ / "dados"))
 ORIG_DIAS = 3
 MAX_BYTES = 8 * 1024 * 1024
 LIM_HORA, LIM_DIA = 5, 12
+REVISAO = __import__("os").environ.get("PV_REVISAO", "1") != "0"  # novas fotos só aparecem depois de revistas
+ADMIN_TOKEN = __import__("os").environ.get("ADMIN_TOKEN", "")  # sem ele, os pontos de revisão ficam desligados
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "obstaculo", "buraco", "semaforo", "faltapass", "outrop"},
@@ -75,6 +78,9 @@ def ligar() -> sqlite3.Connection:
     CREATE TABLE IF NOT EXISTS ia_gasto(quando INTEGER NOT NULL, usd REAL NOT NULL, forn TEXT NOT NULL, contributo INTEGER);
     CREATE TABLE IF NOT EXISTS denuncias(id INTEGER PRIMARY KEY, contributo INTEGER NOT NULL, motivo TEXT NOT NULL, quando INTEGER NOT NULL);
     """)
+    if "revisto" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
+        c.execute("ALTER TABLE contributos ADD COLUMN revisto INTEGER NOT NULL DEFAULT 1")  # 0 = na fila de revisão
+        c.commit()
     return c
 
 
@@ -102,9 +108,9 @@ def tratar_imagem(dados: bytes) -> tuple[Image.Image, bytes]:
         raise HTTPException(413, "Imagem demasiado grande")
     im = ImageOps.exif_transpose(im).convert("RGB")
     orig = io.BytesIO(); im.save(orig, "JPEG", quality=90)  # reencode: sem EXIF
-    if __import__("os").environ.get("PV_FILTRO_CARAS") == "1":
+    if __import__("os").environ.get("PV_FILTRO_CARAS", "1") != "0":
         pub, _info = privacidade.esbater(im)  # YuNet + OCR estrito; falha do filtro → desfoque total
-    else:  # por defeito (recall do YuNet parcial, ver CLAUDE.md): desfoque total
+    else:  # interruptor de segurança: desfoque total
         im.thumbnail((800, 800))
         pub = im.filter(ImageFilter.GaussianBlur(max(6, im.width // 60)))
     return pub, orig.getvalue()
@@ -136,7 +142,7 @@ app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None,
 def listar():
     c = ligar()
     try:
-        return [publico(r) for r in c.execute("SELECT * FROM contributos WHERE estado='publicado' ORDER BY criado DESC LIMIT 2000")]
+        return [publico(r) for r in c.execute("SELECT * FROM contributos WHERE estado='publicado' AND revisto=1 ORDER BY criado DESC LIMIT 2000")]
     finally:
         c.close()
 
@@ -160,8 +166,9 @@ async def criar(req: Request, foto: UploadFile = File(...), lat: float = Form(..
         limite(c, disp, "criar", LIM_HORA, LIM_DIA)
         pub, orig = tratar_imagem(dados)
         token = secrets.token_urlsafe(16)
-        cur = c.execute("INSERT INTO contributos(criado,lat,lng,pol,tipo,texto,token_hash,disp) VALUES(?,?,?,?,?,?,?,?)",
-                        (int(time.time()), round(lat, 5), round(lng, 5), pol, tipo, texto, hashlib.sha256(token.encode()).hexdigest(), disp))
+        cur = c.execute("INSERT INTO contributos(criado,lat,lng,pol,tipo,texto,token_hash,disp,revisto) VALUES(?,?,?,?,?,?,?,?,?)",
+                        (int(time.time()), round(lat, 5), round(lng, 5), pol, tipo, texto, hashlib.sha256(token.encode()).hexdigest(), disp,
+                         0 if REVISAO else 1))
         i = cur.lastrowid
         pub.save(DADOS / "pub" / f"{i}.jpg", "JPEG", quality=80)
         (DADOS / "orig" / f"{i}.jpg").write_bytes(orig)
@@ -178,7 +185,7 @@ def apoiar(i: int, req: Request):
     c = ligar()
     try:
         disp = dispositivo(req)
-        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado'", (i,)).fetchone():
+        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
             raise HTTPException(404, "Não encontrado")
         if c.execute("SELECT 1 FROM acoes WHERE disp=? AND tipo='apoio' AND alvo=?", (disp, i)).fetchone():
             raise HTTPException(409, "Já apoiou")
@@ -224,11 +231,56 @@ def retirar(i: int, token: str = Form(...)):
         c.close()
 
 
+def _admin(req: Request):
+    t = req.headers.get("x-admin", "")
+    if not ADMIN_TOKEN or not hmac.compare_digest(t.encode(), ADMIN_TOKEN.encode()):
+        raise HTTPException(403, "Sem acesso")
+
+
+@app.get("/api/admin/fila")
+def fila(req: Request):
+    _admin(req)
+    c = ligar()
+    try:
+        return [{"id": r["id"], "texto": r["texto"], "foto": f"/api/admin/foto/{r['id']}.jpg"}
+                for r in c.execute("SELECT id, texto FROM contributos WHERE revisto=0 AND estado='publicado' ORDER BY criado")]
+    finally:
+        c.close()
+
+
+@app.get("/api/admin/foto/{i}.jpg")
+def admin_foto(i: int, req: Request):
+    _admin(req)
+    f = DADOS / "pub" / f"{i}.jpg"
+    if not f.exists():
+        raise HTTPException(404, "Não encontrada")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/admin/{i}/{acao}")
+def decidir(i: int, acao: str, req: Request):
+    _admin(req)
+    if acao not in ("aprovar", "rejeitar"):
+        raise HTTPException(404, "Ação desconhecida")
+    c = ligar()
+    try:
+        if acao == "aprovar":
+            c.execute("UPDATE contributos SET revisto=1 WHERE id=? AND estado='publicado'", (i,))
+        else:
+            c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
+            (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
+            (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
+        c.commit()
+        return {"ok": True}
+    finally:
+        c.close()
+
+
 @app.get("/fotos/{i}.jpg")
 def foto_publica(i: int):
     c = ligar()
     try:
-        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado'", (i,)).fetchone():
+        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
             raise HTTPException(404, "Não encontrada")
     finally:
         c.close()

@@ -13,7 +13,7 @@ tmp = tempfile.mkdtemp(prefix="pv_app_")
 foto = Path(tmp) / "rua.jpg"
 Image.new("RGB", (1600, 1200), (110, 150, 120)).save(foto, "JPEG")
 srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "api.app:app", "--port", str(PORTA), "--log-level", "warning"],
-                       cwd=RAIZ, env={**os.environ, "APP_DADOS": tmp, "PV_IA_FALSO": "1"})
+                       cwd=RAIZ, env={**os.environ, "APP_DADOS": tmp, "PV_IA_FALSO": "1", "PV_REVISAO": "0", "PV_FILTRO_CARAS": "0"})
 try:
     for _ in range(40):
         try:

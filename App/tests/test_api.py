@@ -14,6 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 @pytest.fixture()
 def cli(tmp_path, monkeypatch):
     monkeypatch.setenv("APP_DADOS", str(tmp_path))
+    monkeypatch.setenv("PV_REVISAO", "0")
+    monkeypatch.setenv("PV_FILTRO_CARAS", "0")
+    monkeypatch.setenv("ADMIN_TOKEN", "segredo-teste")
     for m in [m for m in sys.modules if m == "api.app" or m == "api"]:
         del sys.modules[m]
     from api import app as A
@@ -168,3 +171,16 @@ def test_privacidade_falha_do_detector_da_desfoque_total(monkeypatch):
             im.putpixel((x, y), (0, 0, 0))
     out, info = privacidade.esbater(im)
     assert info["falhou"] and max(out.size) == 640
+
+
+def test_fila_de_revisao(cli):
+    cli.A.REVISAO = True
+    i = enviar(cli).json()["id"]
+    assert cli.get("/api/contributos").json() == []
+    assert cli.get(f"/fotos/{i}.jpg").status_code == 404
+    assert cli.get("/api/admin/fila").status_code == 403
+    h = {"x-admin": "segredo-teste"}
+    assert [r["id"] for r in cli.get("/api/admin/fila", headers=h).json()] == [i]
+    assert cli.get(f"/api/admin/foto/{i}.jpg", headers=h).status_code == 200
+    assert cli.post(f"/api/admin/{i}/aprovar", headers=h).status_code == 200
+    assert [r["id"] for r in cli.get("/api/contributos").json()] == [i]
