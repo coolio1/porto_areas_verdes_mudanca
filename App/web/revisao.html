@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Revisão · Porto Verde</title>
+<style>
+:root{--ink:#10212C;--papel:#FAFAF7;--mesa:#E6EDEB;--verde:#1F6F4A;--fil:#C9D6D2;--c2:#3E5260;--prob:#C2571A}
+body{margin:0;background:var(--mesa);font:15px 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);hyphens:none;padding:12px}
+main{max-width:720px;margin:0 auto;background:var(--papel);border:1px solid var(--fil);padding:16px}
+h1{margin:0 0 4px;font-size:22px}p{margin:6px 0;color:var(--c2)}
+input,button{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--papel);color:var(--ink)}
+button{cursor:pointer;font-weight:700}.ok{background:var(--verde);color:var(--papel);border-color:var(--verde)}.no{border-color:var(--prob);color:var(--prob)}
+.item{border-top:1px solid var(--fil);margin-top:14px;padding-top:12px}.item img{width:100%;display:block;border:1px solid var(--fil)}
+.acoes{display:flex;gap:8px;margin-top:8px}.acoes button{flex:1}#aviso{color:var(--prob)}
+</style></head><body><main>
+<h1>Fila de revisão</h1>
+<p>Confirme que nenhuma cara nem matrícula se reconhece na imagem. Aprovar publica no mapa; rejeitar apaga a foto.</p>
+<form id="f" style="display:flex;gap:8px;margin:10px 0"><input id="t" type="password" placeholder="Código de revisor" autocomplete="off" style="flex:1"><button class="ok">Entrar</button></form>
+<p id="aviso"></p><div id="lista"></div>
+<script>
+let T=sessionStorage.getItem('rev')||'';const H=()=>({'x-admin':T});
+const $=i=>document.getElementById(i);
+async function carregar(){
+  $('aviso').textContent='';
+  const r=await fetch('/api/admin/fila',{headers:H()});
+  if(!r.ok){$('aviso').textContent='Código inválido ou revisão desligada.';return}
+  sessionStorage.setItem('rev',T);
+  const fila=await r.json();$('lista').textContent='';
+  if(!fila.length){$('lista').textContent='Nada por rever.';return}
+  for(const it of fila){
+    const d=document.createElement('div');d.className='item';
+    const im=document.createElement('img');
+    fetch(it.foto,{headers:H()}).then(x=>x.blob()).then(b=>im.src=URL.createObjectURL(b));
+    const tx=document.createElement('p');tx.textContent='#'+it.id+' · '+it.texto;
+    const a=document.createElement('div');a.className='acoes';
+    for(const [n,c,k] of [['Aprovar','ok','aprovar'],['Rejeitar','no','rejeitar']]){
+      const b=document.createElement('button');b.className=c;b.textContent=n;
+      b.onclick=async()=>{b.disabled=true;await fetch('/api/admin/'+it.id+'/'+k,{method:'POST',headers:H()});d.remove()};
+      a.append(b)}
+    d.append(im,tx,a);$('lista').append(d)}
+}
+$('f').onsubmit=e=>{e.preventDefault();T=$('t').value;carregar()};
+if(T)carregar();
+</script></main></body></html>

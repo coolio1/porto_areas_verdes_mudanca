@@ -7,7 +7,7 @@ Imagem pública = sem EXIF e com filtro de caras/matrículas ligado por defeito 
 ficam numa fila de revisão (PV_REVISAO, ADMIN_TOKEN) até serem aprovadas).
 """
 from contextlib import asynccontextmanager
-import hashlib, hmac, io, json, secrets, sqlite3, time
+import asyncio, hashlib, hmac, io, json, secrets, sqlite3, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -131,8 +131,14 @@ def publico(r: sqlite3.Row) -> dict:
 
 @asynccontextmanager
 async def vida(_):
+    async def ciclo():  # retenção dos originais cumprida mesmo sem reinícios
+        while True:
+            await asyncio.sleep(6 * 3600)
+            limpar_originais()
     limpar_originais()
+    tarefa = asyncio.create_task(ciclo())
     yield
+    tarefa.cancel()
 
 
 app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None, lifespan=vida)
