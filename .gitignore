@@ -79,3 +79,7 @@ docs/horrores/rascunhos/
 arvores_atlas/dados/
 arvores_atlas/saida/
 arvores_atlas/arquivo/
+
+# App: fotos de teste (Mapillary CC BY-SA) e resultados de IA
+App/_teste_ia/fotos_teste/
+App/_teste_ia/resultados/
