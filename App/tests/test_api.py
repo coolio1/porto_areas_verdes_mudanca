@@ -3,6 +3,8 @@ import io, os, sqlite3, sys, time
 from pathlib import Path
 
 import pytest
+
+pytest.importorskip("fastapi", reason="correr no venv_app (ver App/CLAUDE.md)")
 from fastapi.testclient import TestClient
 from PIL import Image
 
