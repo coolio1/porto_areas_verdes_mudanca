@@ -156,3 +156,15 @@ def test_config_e_imagem_ia_inexistente(cli, monkeypatch):
     assert cli.get("/api/config").json() == {"redesenho": False}
     assert cli.get("/ia/..%2Fapp.db").status_code in (404, 422)
     assert cli.get("/ia/nao_existe.jpg").status_code == 404
+
+
+def test_privacidade_falha_do_detector_da_desfoque_total(monkeypatch):
+    pytest.importorskip("numpy")
+    from api import privacidade
+    monkeypatch.setattr(privacidade, "_caras", lambda im: (_ for _ in ()).throw(RuntimeError("x")))
+    im = Image.new("RGB", (900, 600), (200, 50, 50))
+    for x in range(0, 900, 30):
+        for y in range(0, 600, 30):
+            im.putpixel((x, y), (0, 0, 0))
+    out, info = privacidade.esbater(im)
+    assert info["falhou"] and max(out.size) == 640

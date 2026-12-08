@@ -6,3 +6,5 @@ playwright
 pytest
 httpx
 python-dotenv
+opencv-python-headless
+rapidocr-onnxruntime

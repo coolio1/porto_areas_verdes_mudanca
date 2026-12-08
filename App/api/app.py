@@ -2,8 +2,8 @@
 
 Uso (a partir de App/): <venv_app>\\Scripts\\python.exe -m uvicorn api.app:app --port 8800
 Dados em App/dados/ (gitignored): app.db, orig/ (originais, apagados ao fim de ORIG_DIAS), pub/ (imagem pública), segredo.txt.
-Imagem pública = redimensionada a 800 px, sem EXIF e com DESFOQUE TOTAL provisório; o desfoque só de caras e matrículas
-fica por fazer (spike no VPS). Sem esse filtro, nunca mostrar a foto desfocada à parte.
+Imagem pública = sem EXIF e com DESFOQUE TOTAL por defeito; PV_FILTRO_CARAS=1 liga o filtro de caras/matrículas
+(api/privacidade.py, YuNet; recall parcial, por isso não é o defeito).
 """
 from contextlib import asynccontextmanager
 import hashlib, hmac, io, json, secrets, sqlite3, time
@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from api import ia, prompts_ia
+from api import ia, privacidade, prompts_ia
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -102,8 +102,11 @@ def tratar_imagem(dados: bytes) -> tuple[Image.Image, bytes]:
         raise HTTPException(413, "Imagem demasiado grande")
     im = ImageOps.exif_transpose(im).convert("RGB")
     orig = io.BytesIO(); im.save(orig, "JPEG", quality=90)  # reencode: sem EXIF
-    im.thumbnail((800, 800))
-    pub = im.filter(ImageFilter.GaussianBlur(max(6, im.width // 60)))  # provisório: desfoque total
+    if __import__("os").environ.get("PV_FILTRO_CARAS") == "1":
+        pub, _info = privacidade.esbater(im)  # YuNet + OCR estrito; falha do filtro → desfoque total
+    else:  # por defeito (recall do YuNet parcial, ver CLAUDE.md): desfoque total
+        im.thumbnail((800, 800))
+        pub = im.filter(ImageFilter.GaussianBlur(max(6, im.width // 60)))
     return pub, orig.getvalue()
 
 
