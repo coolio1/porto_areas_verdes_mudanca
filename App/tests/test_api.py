@@ -17,6 +17,7 @@ def cli(tmp_path, monkeypatch):
     monkeypatch.setenv("PV_REVISAO", "0")
     monkeypatch.setenv("PV_FILTRO_CARAS", "0")
     monkeypatch.setenv("ADMIN_TOKEN", "segredo-teste")
+    monkeypatch.setenv("PV_GEOCOD", "0")
     for m in [m for m in sys.modules if m == "api.app" or m == "api"]:
         del sys.modules[m]
     from api import app as A
@@ -184,3 +185,21 @@ def test_fila_de_revisao(cli):
     assert cli.get(f"/api/admin/foto/{i}.jpg", headers=h).status_code == 200
     assert cli.post(f"/api/admin/{i}/aprovar", headers=h).status_code == 200
     assert [r["id"] for r in cli.get("/api/contributos").json()] == [i]
+
+
+def test_rua_geocodificada_e_copia_de_seguranca(cli, monkeypatch):
+    monkeypatch.setattr(cli.A.geocod, "rua", lambda la, lo: "Rua de Teste")
+    r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.jpg", jpg(), "image/jpeg")})
+    assert r.status_code == 201
+    assert cli.get("/api/contributos").json()[0]["rua"] == "Rua de Teste"
+    f = cli.A.DADOS / "copias"
+    assert len(list(f.glob("app-*.db"))) == 1  # feita ao arrancar
+    assert cli.A.copiar_seguranca() is None  # só uma por dia
+    for n in range(10):
+        (f / f"app-2020010{n}.db").write_bytes(b"x")
+    (f / "app-20991231.db").unlink(missing_ok=True)
+    (f / "app-20200101.db").unlink()
+    from datetime import datetime, timezone
+    (f / f"app-{datetime.now(timezone.utc):%Y%m%d}.db").unlink()
+    cli.A.copiar_seguranca()
+    assert len(list(f.glob("app-*.db"))) == 7

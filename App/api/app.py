@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from api import ia, privacidade, prompts_ia
+from api import geocod, ia, privacidade, prompts_ia
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -81,6 +81,9 @@ def ligar() -> sqlite3.Connection:
     if "revisto" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
         c.execute("ALTER TABLE contributos ADD COLUMN revisto INTEGER NOT NULL DEFAULT 1")  # 0 = na fila de revisão
         c.commit()
+    if "rua" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
+        c.execute("ALTER TABLE contributos ADD COLUMN rua TEXT")
+        c.commit()
     return c
 
 
@@ -96,6 +99,25 @@ def limpar_originais(c: sqlite3.Connection | None = None) -> int:
     if fechar:
         c.close()
     return n
+
+
+def copiar_seguranca(c: sqlite3.Connection | None = None, manter: int = 7) -> Path | None:
+    """Uma cópia consistente da base de dados por dia em dados/copias/ (API de backup do SQLite); guarda as últimas `manter`.
+    Fora do servidor, copiar dados/copias/ (e pub/) é tarefa do alojamento."""
+    destino = DADOS / "copias"; destino.mkdir(exist_ok=True)
+    f = destino / f"app-{datetime.now(timezone.utc):%Y%m%d}.db"
+    if f.exists():
+        return None
+    fechar = c is None
+    c = c or ligar()
+    try:
+        d = sqlite3.connect(f); c.backup(d); d.close()
+    finally:
+        if fechar:
+            c.close()
+    for velha in sorted(destino.glob("app-*.db"))[:-manter]:
+        velha.unlink()
+    return f
 
 
 def tratar_imagem(dados: bytes) -> tuple[Image.Image, bytes]:
@@ -126,7 +148,7 @@ def limite(c, disp: str, tipo: str, hora: int, dia: int):
 
 def publico(r: sqlite3.Row) -> dict:
     return {"id": r["id"], "criado": r["criado"], "lat": r["lat"], "lng": r["lng"], "pol": r["pol"], "tipo": r["tipo"],
-            "texto": r["texto"], "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg"}
+            "texto": r["texto"], "rua": r["rua"], "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg"}
 
 
 @asynccontextmanager
@@ -135,7 +157,9 @@ async def vida(_):
         while True:
             await asyncio.sleep(6 * 3600)
             limpar_originais()
+            copiar_seguranca()
     limpar_originais()
+    copiar_seguranca()
     tarefa = asyncio.create_task(ciclo())
     yield
     tarefa.cancel()
@@ -172,9 +196,10 @@ async def criar(req: Request, foto: UploadFile = File(...), lat: float = Form(..
         limite(c, disp, "criar", LIM_HORA, LIM_DIA)
         pub, orig = tratar_imagem(dados)
         token = secrets.token_urlsafe(16)
-        cur = c.execute("INSERT INTO contributos(criado,lat,lng,pol,tipo,texto,token_hash,disp,revisto) VALUES(?,?,?,?,?,?,?,?,?)",
+        rua = await asyncio.to_thread(geocod.rua, lat, lng)
+        cur = c.execute("INSERT INTO contributos(criado,lat,lng,pol,tipo,texto,token_hash,disp,revisto,rua) VALUES(?,?,?,?,?,?,?,?,?,?)",
                         (int(time.time()), round(lat, 5), round(lng, 5), pol, tipo, texto, hashlib.sha256(token.encode()).hexdigest(), disp,
-                         0 if REVISAO else 1))
+                         0 if REVISAO else 1, rua))
         i = cur.lastrowid
         pub.save(DADOS / "pub" / f"{i}.jpg", "JPEG", quality=80)
         (DADOS / "orig" / f"{i}.jpg").write_bytes(orig)
