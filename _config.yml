@@ -72,7 +72,7 @@ exclude:
   - Mobilidade/velocidade
   - "Mobilidade/analise/*"
   - Mobilidade/tests
-  - CLAUDE.md
+  - "*CLAUDE.md"
   - "atropelamentos/Porto_2019_24h.pdf"
   - googlec78d03be03954350.html
   - Gemfile
