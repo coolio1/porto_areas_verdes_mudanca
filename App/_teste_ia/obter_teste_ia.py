@@ -8,7 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 TOK = os.environ["MAPILLARY_TOKEN"]
 SAIDA = Path(sys.argv[1])
 SAIDA.mkdir(parents=True, exist_ok=True)

@@ -30,7 +30,7 @@ TIPOS = {
 }
 FOTO = {"arvores": "antas", "ciclovia": "boavista", "corredor-bus": "constituicao", "passeio-largo": "marques", "bancos": "campo24", "passadeira": "cedofeita"}
 if __name__ == "__main__":
-    load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+    load_dotenv(Path(__file__).resolve().parents[3] / ".env")
     aqui = Path(__file__).parent
     saida = aqui / "resultados" / "tipos2"; saida.mkdir(parents=True, exist_ok=True)
     custo = 0

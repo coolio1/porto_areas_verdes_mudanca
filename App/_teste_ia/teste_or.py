@@ -8,7 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 modelo, foto, saida, instrucao = sys.argv[1:5]
 b64 = base64.b64encode(Path(foto).read_bytes()).decode()
 corpo = {

@@ -7,7 +7,7 @@ import requests
 from dotenv import load_dotenv
 import prompts_tipos as P
 
-load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 EP, KEY, DEP = os.environ["AZURE_MAI_ENDPOINT"].rstrip("/"), os.environ["AZURE_MAI_KEY"], os.environ["AZURE_MAI_DEPLOYMENT"]
 AQUI = Path(__file__).parent
 SAIDA = AQUI / "resultados" / "prompts5"

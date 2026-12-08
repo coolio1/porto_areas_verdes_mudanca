@@ -5,7 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 import prompts_tipos as P
 
-load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 KEY = os.environ["OPENROUTER_API_KEY"]
 AQUI = Path(__file__).parent
 SAIDA = AQUI / "resultados" / "prompts5"; SAIDA.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ import base64, json, os, random, urllib.parse, urllib.request
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(Path(r"C:\Users\quent\OneDrive\Claude\.env"))
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 TOK, KEY = os.environ["MAPILLARY_TOKEN"], os.environ["OPENROUTER_API_KEY"]
 AQUI = Path(__file__).parent
 FOTOS, SAIDA = AQUI / "fotos_teste", AQUI / "resultados" / "cego"
