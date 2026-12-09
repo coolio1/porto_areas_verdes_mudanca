@@ -1,6 +1,6 @@
 # API da App no VPS (Ubuntu/Debian)
 
-Pré-requisitos: registo DNS `api.portoverde.pt` → IP do VPS (tipo A) já propagado; Python 3.10+; acesso SSH por chave. O VPS tem 1 GB e partilha-o com a recolha dos autocarros: vigiar a memória no primeiro filtro de caras (`journalctl -u pv-api`, `free -m`); se faltar, acrescentar swap de 1 GB.
+Pré-requisitos: registo DNS `api.portoverde.pt` → IP do VPS (tipo A) já propagado; Python 3.10+; acesso SSH por chave. O VPS tem 1 GB e partilha-o com a recolha dos autocarros: vigiar a memória no primeiro filtro de caras (`journalctl -u pv-api`, `free -m`); swap de 1 GB (`/swapfile`, em `/etc/fstab`) já criado no VPS em 2026-12-09.
 
 1. Como root no VPS:
    ```
