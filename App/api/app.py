@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -166,6 +167,9 @@ async def vida(_):
 
 
 app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None, lifespan=vida)
+# A PWA (portoverde.pt/sugerir/) fala com a API noutro subdomínio: CORS só para as origens do site.
+app.add_middleware(CORSMiddleware, allow_origins=__import__("os").environ.get("PV_ORIGENS", "https://portoverde.pt,https://www.portoverde.pt").split(","),
+                   allow_methods=["GET", "POST"], allow_headers=["x-admin", "x-token", "content-type"])
 
 
 @app.get("/api/contributos")

@@ -203,3 +203,10 @@ def test_rua_geocodificada_e_copia_de_seguranca(cli, monkeypatch):
     (f / f"app-{datetime.now(timezone.utc):%Y%m%d}.db").unlink()
     cli.A.copiar_seguranca()
     assert len(list(f.glob("app-*.db"))) == 7
+
+
+def test_cors_so_para_o_site(cli):
+    ok = cli.options("/api/contributos", headers={"Origin": "https://portoverde.pt", "Access-Control-Request-Method": "POST"})
+    assert ok.headers.get("access-control-allow-origin") == "https://portoverde.pt"
+    mau = cli.options("/api/contributos", headers={"Origin": "https://outro.exemplo", "Access-Control-Request-Method": "POST"})
+    assert "access-control-allow-origin" not in mau.headers

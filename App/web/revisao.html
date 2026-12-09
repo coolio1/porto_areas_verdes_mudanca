@@ -16,11 +16,12 @@ button{cursor:pointer;font-weight:700}.ok{background:var(--verde);color:var(--pa
 <form id="f" style="display:flex;gap:8px;margin:10px 0"><input id="t" type="password" placeholder="Código de revisor" autocomplete="off" style="flex:1"><button class="ok">Entrar</button></form>
 <p id="aviso"></p><div id="lista"></div>
 <script>
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'/':'https://api.portoverde.pt/';
 let T=sessionStorage.getItem('rev')||'';const H=()=>({'x-admin':T});
 const $=i=>document.getElementById(i);
 async function carregar(){
   $('aviso').textContent='';
-  const r=await fetch('/api/admin/fila',{headers:H()});
+  const r=await fetch(API+'api/admin/fila',{headers:H()});
   if(!r.ok){$('aviso').textContent='Código inválido ou revisão desligada.';return}
   sessionStorage.setItem('rev',T);
   const fila=await r.json();$('lista').textContent='';
@@ -28,12 +29,12 @@ async function carregar(){
   for(const it of fila){
     const d=document.createElement('div');d.className='item';
     const im=document.createElement('img');
-    fetch(it.foto,{headers:H()}).then(x=>x.blob()).then(b=>im.src=URL.createObjectURL(b));
+    fetch(API+it.foto.replace(/^\//,''),{headers:H()}).then(x=>x.blob()).then(b=>im.src=URL.createObjectURL(b));
     const tx=document.createElement('p');tx.textContent='#'+it.id+' · '+it.texto;
     const a=document.createElement('div');a.className='acoes';
     for(const [n,c,k] of [['Aprovar','ok','aprovar'],['Rejeitar','no','rejeitar']]){
       const b=document.createElement('button');b.className=c;b.textContent=n;
-      b.onclick=async()=>{b.disabled=true;await fetch('/api/admin/'+it.id+'/'+k,{method:'POST',headers:H()});d.remove()};
+      b.onclick=async()=>{b.disabled=true;await fetch(API+'api/admin/'+it.id+'/'+k,{method:'POST',headers:H()});d.remove()};
       a.append(b)}
     d.append(im,tx,a);$('lista').append(d)}
 }

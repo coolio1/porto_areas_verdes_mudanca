@@ -3,7 +3,7 @@
 <head><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sugerir · Porto Verde</title><link rel="manifest" href="manifest.json"><meta name="pv-api" content=""><meta name="theme-color" content="#FAFAF7"><link rel="icon" href="/favicon.png">
+<title>Sugerir · Porto Verde</title><link rel="manifest" href="manifest.json"><meta name="pv-api" content="https://api.portoverde.pt/"><meta name="theme-color" content="#FAFAF7"><link rel="icon" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#10212C;--papel:#FAFAF7;--mesa:#E6EDEB;--verde:#1F6F4A;--fil:#C9D6D2;--c2:#3E5260;--c3:#56697A}
@@ -123,7 +123,7 @@ function fit(){document.querySelectorAll('svg.base').forEach(sv=>{const r=sv.get
  else if(sv.dataset.p==='1'){if(S.sel!==null&&S.tela==='mapa'){cx=CONTR[S.sel].x;cy=CONTR[S.sel].y;w=Math.max(420,300/asp*0+420)}else{const v=CONTR.filter(vis);if(v.length){const xs=v.map(c=>c.x),ys=v.map(c=>c.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);cx=(x0+x1)/2;cy=(y0+y1)/2;w=Math.max(x1-x0+160,(y1-y0+160)/asp,420)}}}
  const h=w*asp,dy=(S.sel!==null&&S.tela==='mapa'&&innerWidth<900)?h*0.14:0;sv.setAttribute('viewBox',`${cx-w/2} ${cy-h/2+dy} ${w} ${h}`);const k=w/r.width;sv.querySelectorAll('g.rl').forEach(g=>{g.setAttribute('font-size',11.5*k);g.setAttribute('stroke-width',3*k)});sv.querySelectorAll('g.pin').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${k})`))})}
 
-const API=(document.querySelector('meta[name=pv-api]')||{}).content||'';
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'':(document.querySelector('meta[name=pv-api]')||{}).content||'';
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const quando=u=>{const m=Math.max(0,Date.now()/1000-u);return m<3600?'Agora há pouco':m<86400?'Há '+Math.floor(m/3600)+' h':m<172800?'Há 1 dia':'Há '+Math.floor(m/86400)+' dias'};
 const mapa_api=r=>({id:r.id,t:r.tipo,la:r.lat,lo:r.lng,a:r.apoios,d:quando(r.criado),texto:r.texto,rua:r.rua,foto:API+r.foto.replace(/^\//,''),own:!!TOK()[r.id]});
