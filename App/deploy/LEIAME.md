@@ -19,5 +19,5 @@ Pré-requisitos: registo DNS `api.portoverde.pt` → IP do VPS (tipo A) já prop
 4. Segredos: criar `/etc/pvapi.env` (`chmod 600`, dono `root`) com linhas `NOME=valor` para `ADMIN_TOKEN` (o do `.env` global do PC), `AZURE_MAI_ENDPOINT`, `AZURE_MAI_KEY`, `AZURE_MAI_DEPLOYMENT`, `OPENROUTER_API_KEY`. Escrever no VPS à mão, nunca no repo nem em chat.
 5. Arrancar: `systemctl daemon-reload && systemctl enable --now pv-api && systemctl restart caddy`.
 6. Verificar: `curl -s https://api.portoverde.pt/api/contributos` devolve JSON; cabeçalho CORS: `curl -sI -H "Origin: https://portoverde.pt" https://api.portoverde.pt/api/contributos` mostra `access-control-allow-origin`. Pedido a `/api/admin/fila` sem `x-admin` tem de recusar.
-7. Cópias: a API guarda 7 em `/var/lib/pvapi/copias/`; trazer para o PC de vez em quando: `scp -r root@<ip>:/var/lib/pvapi/copias/ <pasta fora do OneDrive>`.
+7. Cópias: a API guarda 7 em `/var/lib/pvapi/copias/`; trazer para o PC com `PV_VPS=root@<ip> python deploy/trazer_copias.py` (destino por defeito `~/Dados/porto_verde_copias`, fora do OneDrive).
 8. Só depois de 6 passar: copiar `web/` para `sugerir/` no repo do site e publicar.
