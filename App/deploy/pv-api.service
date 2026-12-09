@@ -1,0 +1,20 @@
+[Unit]
+Description=API Porto Verde (sugestoes da via publica)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pvapi
+WorkingDirectory=/opt/pvapi
+# Segredos e chaves (ADMIN_TOKEN, AZURE_MAI_*, OPENROUTER_API_KEY): ficheiro so legivel pelo pvapi
+EnvironmentFile=/etc/pvapi.env
+Environment=APP_DADOS=/var/lib/pvapi
+ExecStart=/opt/pvapi/venv/bin/uvicorn api.app:app --host 127.0.0.1 --port 8800
+Restart=always
+RestartSec=10
+# a base tem de caber com a recolha dos autocarros no mesmo VPS (1 GB)
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target
