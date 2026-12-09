@@ -332,7 +332,7 @@ n.º 4, 6, 7, 9, 10, 11, 13, 14, 16, 19, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32,
 
 ---
 
-# LOTE 2 (2026-12-09) — pesquisa por época e tema, por triar
+# LOTE 2 (2026-12-09; retirados em 2026-12-10 por já rejeitados: Bolhão 2007-11 e Rosa Mota) — pesquisa por época e tema, por triar
 
 Pedido: mais 50, podendo recuar no tempo. Resultado: **~30 candidatos, não 50**. Cinco agentes Sonnet leram só o que o WebFetch abre; Público, JN, DN, RR e Idealista dão 403, e os repositórios universitários (teses sobre Barredo, Sé, Avenida da Ponte) não respondem. Citações «via WebFetch» são extractos da ferramenta: conferir à letra antes de gravar. Duplicados entre blocos: Palácio de Cristal 1951 (1940-79 e verde), Rosa Mota (2013-26 e verde), Bolhão 2007-11 (2000-12; já havia a proposta n.º 1 não escolhida sobre as galerias). Secções abaixo = ficheiros dos agentes, sem reordenar.
 
@@ -446,15 +446,6 @@ Resultado honesto: 7 candidatos utilizáveis (3 fortes) + 1 fraco; a pesquisa n�
 
 ---
 
-#### 1. Mercado do Bolhão — concessão e «demolição do interior» à TCN (Baixa)
-- Tipo: património alterado · Anos: 2007-2011 · Solidez: alta
-- **O problema.** O Mercado do Bolhão (imóvel de interesse público desde Fevereiro de 2006) foi posto a concurso em 2007 para concessão a privados por 50+20 anos. Ganhou a empresa holandesa TCN (TramCroNe), cujo programa previa parque automóvel, habitação de luxo, centro comercial e cerca de 3 % da área para o comércio tradicional, com demolição do interior. Decidiram a Câmara (anúncio em Dezembro de 2007) e a Assembleia Municipal (aprovação a 21 de Janeiro de 2008, contra a oposição). Foi polémico por causa da demolição prevista, da perda do comércio tradicional e da suspeita de um centro comercial; houve petição (45-50 mil assinaturas, ao Parlamento), acção judicial, manifestações e o «Cordão Cultural do Bolhão». A TCN não assinou a escritura, a Câmara rompeu em 2008, a empresa ficou insolvente em 2009 e o mercado ficou sem obras até 2022. Sucesso parcial: a contestação coincidiu com o travão, mas a causa directa foi o incumprimento do contrato. Nota: o repositório já tem a Mercearia e as Galerias do Bolhão (2019); este é o caso de 2007-2011, distinto.
-- **Fontes lidas.**
-  - Observador, «Como Rui Rio governou o Porto. 12 histórias…», secção Bolhão — https://observador.pt/especiais/como-rui-rio-governou-o-porto-12-historias-para-conhecer-melhor-o-candidato-a-lider-do-psd/ — «O caso chega ao Parlamento, através de uma petição com 50 mil assinaturas.» e «A demolição de todo o interior do Mercado do Bolhão é uma inevitabilidade para rentabilizar o investimento» (via WebFetch).
-  - Wikipédia pt, Mercado do Bolhão — https://pt.wikipedia.org/wiki/Mercado_do_Bolh%C3%A3o — «Estas premissas provocaram uma série de movimentos cívicos» (via WebFetch). Lista também petição com mais de 50 000 assinaturas e acção judicial, sem as datar.
-  - Divergência a registar: o DN (pesquisa, URL de arquivo 404 ao abrir) dá 45 mil assinaturas; Observador e Wikipédia dão 50 mil. Usar «cerca de 50 mil» ou citar só uma fonte.
-- **Fotos.** Commons tem a categoria Mercado do Bolhão (https://commons.wikimedia.org/wiki/Category:Mercado_do_Bolh%C3%A3o) com ficheiros de 2011 (Wiki Loves Monuments 2011) e de 2016 (interior). «Depois» (reaberto em 2022) existe na Wikipédia (Bolhão2023.jpg). Par antes/depois: viabilidade média-alta, falta escolher ficheiros com data de 2007-2012 (não confirmado).
-
 #### 2. Túnel de Ceuta — saída junto ao Museu Soares dos Reis (Miragaia / Cedofeita)
 - Tipo: construção intrusiva (património) · Anos: 2005-2006 · Solidez: alta
 - **O problema.** A Câmara do Porto construiu o túnel de Ceuta com uma rampa de saída na Rua de D. Manuel II, na zona de protecção do Palácio dos Carrancas (Museu Nacional de Soares dos Reis, imóvel de interesse público). O IPPAR chumbou o projecto, embargou a obra a 2 de Maio de 2005 (confirmado também pelo tribunal administrativo, que recusou a providência cautelar da Câmara) e apresentou queixa-crime; o presidente da Câmara chegou a ser constituído arguido. A direcção do IPPAR/Porto demitiu-se. O embargo só foi levantado em Fevereiro de 2006, após acordo que manteve a saída no mesmo sítio, com limite de velocidade. O túnel foi inaugurado a 29 de Julho de 2005 só com a saída do Carregal. Polémico por pôr uma via de trânsito na zona de protecção de um museu nacional e por obra iniciada sem parecer prévio. Estado hoje: túnel em uso; museu com saída de tráfego ao lado. Atenção: o Jardim do Carregal (excluído) é outro caso, de 2021, sobre a Linha Rosa do Metro.
@@ -559,14 +550,6 @@ Fonte transversal muito útil e ainda pouco explorada: blogue do Fórum Cidadani
 - **O problema:** Conjunto modernista de Agostinho Ricca, João Serôdio e Magalhães Carneiro (galerias comerciais, escritórios, hotel, cinema, igreja à volta de um jardim central). Em 2017-2018 um projecto aprovado (processo 246477/17/CMP, segundo uma fonte académica em resumo de pesquisa, não aberta) alterava profundamente um dos edifícios, e uma intervenção de arte urbana na fachada alarmou arquitectos. O Docomomo Internacional escreveu à Câmara a apoiar a preservação do conjunto no seu todo, foi lançada uma petição pública (mais de 600 assinaturas segundo um resumo de pesquisa) e pediu-se a classificação. Desfecho não confirmado.
 - **Fontes lidas:** Docomomo Portugal, «Foco – Santo António Office Block», https://www.docomomo.pt/heritage/save/foco-santo-antonio-office-block — lido; descreve o conjunto e o apoio do Docomomo Internacional «aos esforços de preservação» (paráfrase); as ligações a notícias de Jan 2018 e à petição estão só como títulos. Segunda fonte independente (Público, 19 Jan 2018, «Lançada petição para proteger o Foco, no Porto», https://www.publico.pt/2018/01/19/local/noticia/lancada-peticao-para-proteger-o-foco-no-porto-1799972) **não lida** (403): só aparece nos resultados de pesquisa.
 - **Fotos:** não confirmado (a categoria que tentei no Commons deu 404). Viabilidade: baixa-média.
-
-#### 5. Pavilhão Rosa Mota / «Super Bock Arena» (Jardins do Palácio de Cristal)
-- **Tipo:** equipamentos (património simbólico) · **Anos:** 2018-2019 · **Solidez:** média-baixa para a galeria (o dano é ao nome, não ao edifício)
-- **O problema:** Edifício de 1952 (Pavilhão dos Desportos) que em 1988 recebeu o nome da atleta Rosa Mota. Reabilitado por um consórcio privado (concessão de 20 anos), reabriu em 28 de Outubro de 2019 como «Super Bock Arena – Pavilhão Rosa Mota». A atleta disse sentir-se «enganada» e não foi à inauguração; vereações do PS, PSD e CDU boicotaram a reabertura; a CDU propôs na Assembleia Municipal repor o nome inicial e foi chumbada (4 Nov 2019). A Câmara diz que o contrato previa a mudança de marca. Estado: nome mantido. Não confundir com o caso «jardins-palacio-de-cristal-congressos» (já em `_casos`).
-- **Fontes lidas:**
-  - DN, 5 Nov 2019, https://www.dn.pt/pais/assembleia-do-porto-mantem-super-bock-arena-em-vez-de-pavilhao-rosa-mota-11479414.html — a CDU (Rui Sá) argumentou que a decisão de 18 Nov 2018 «não era o que foi aplicado»; o BE disse que a mudança «não tinha base legal» (paráfrases da ferramenta; o artigo não menciona petições).
-  - Observador (explicador), https://observador.pt/explicadores/pavilhao-rosa-mota-8-respostas-para-explicar-a-polemica-em-torno-do-novo-edificio/ — a atleta diz sentir-se «enganada» pelo executivo.
-- **Fotos:** não verificado no Commons; a Wikipédia tem artigo «Super Bock Arena». Viabilidade: média-alta (edifício muito fotografado antes e depois de 2019), mas o «antes/depois» seria sobretudo fachada/letreiro.
 
 #### 6. Palácio dos Príncipes (Rua de Cedofeita / Rua Miguel Bombarda)
 - **Tipo:** património alterado (azulejos de fachada) · **Ano:** 2018 · **Solidez:** baixa (uma só fonte de contestação lida)
@@ -692,15 +675,6 @@ Nota de método: páginas abertas com WebFetch (devolve texto processado por mod
 **Fotos:** não verifiquei. Viabilidade baixa.
 **Solidez:** baixa (11 árvores, denúncia de associação, sem reacção pública).
 
-#### 12. Pavilhão Rosa Mota / Super Bock Arena (Jardins do Palácio de Cristal) · equipamentos / património alterado · 2014-2019
-**O problema:** Pavilhão de 1952 (hoje no jardim do Palácio de Cristal), degradado desde os anos 90, com alerta do LNEC em 2005. Em 2014 a Câmara abriu concurso de concessão por 20 anos; ganhou um consórcio que pagou cerca de 8 M€ de obras e acrescentou a marca de uma cervejeira ao nome (proposta municipal de Novembro de 2018). A atleta que dá nome ao pavilhão escreveu aos vereadores, sentindo-se «enganada», e não esteve presente na inauguração de 2019. Polémico mais pelo nome e pela concessão do que pelo verde. Estado: reaberto como «Super Bock Arena – Pavilhão Rosa Mota». Fraco para «Horrores» de verde; só serve como ficha de equipamento/património.
-**Fontes lidas:**
-- Observador (explicador, 28/10/2019), https://observador.pt/explicadores/pavilhao-rosa-mota-8-respostas-para-explicar-a-polemica-em-torno-do-novo-edificio/ — a atleta sente-se «enganada» pela Câmara (paráfrase devolvida; não tenho excerto literal verificado).
-**Fotos:** Commons Category:Pavilhão Rosa Mota (64 ficheiros; «Super Bock Arena (1)-(5)» etc., https://commons.wikimedia.org/wiki/Category:Pavilh%C3%A3o_Rosa_Mota); sem imagens do interior antes das obras confirmadas. Viabilidade média.
-**Solidez:** baixa (fora do foco verde/água).
-
----
-
 #### Pistas sem ficha (não propostas)
 - Avenida dos Aliados, 19 árvores a abater (Time Out, 09/09/2026, lido): sem contestação no texto. Já há ficha sobre a avenida.
 - Metrobus 2.ª fase (86 árvores, petição, providência cautelar) e Rotunda da Boavista (liquidâmbares, Campo Aberto 2024): já excluídos.
@@ -762,3 +736,304 @@ Nota de método: o browser aberto era o Edge (extensão Claude), pesquisa via Bi
 - JN (paywall) e algumas páginas do Público (EXCLUSIVO).
 - Operadores de pesquisa (site:, OR) não funcionam no Bing aqui; pesquisas por frases funcionam.
 - Não cobertos por falta de ciclo: Palacete Ferreirinha, Eden Teatro, Praça de Touros da Alegria, Café Capitólio, Casa das Artes (só confirmado que fechou em 1999 e ficou à espera de obras: Público 2008), Mercado Ferreira Borges, Estação de Campanhã, Hospital de Santo António, Quinta do Covelo, Avenida da Boavista (anos 80-90). Muitas pesquisas de Bing devolvem páginas actuais; para o período 1940-1999 o melhor caminho é RTP Arquivos, JPN e o arquivo do Público por URL.
+
+
+---
+
+# Verificação dos fracos (2026-12-10)
+
+Veredictos (3 agentes, 2.ª e 3.ª fontes lidas): **MANTER** Foco/Parque Residencial da Boavista; Quinta de Salgueiros (= a «Quinta dos Ingleses 2004» antes descartada, agora com 4 fontes); Ala poente e passadiço de Serralves (fraco). **ESPERA** Palacete Pinto Leite; Matadouro de Campanhã; Magnólia da R. S. Vicente (passou a sucesso: classificada em Dez 2025?); Horta do Conde Ferreira; Casa dos 24; S. João de Deus; prédio 13 andares Antas; Carris/2.º viaduto Parque da Cidade (sobrepõe-se a casos existentes); VCI 2026 (sobrepõe-se a vci-prelada-ramalde); Confeitaria Cunha/Emporium; Hortas de Francos. **DESCARTADOS** Parque de São Roque; Arca d'Água; choupos da VCI; Palácio dos Príncipes; Dispensário; Largo de Nevogilde 21; Plano de Salubrização das Ilhas. Textos reescritos abaixo.
+
+
+## verif_A
+
+### Verificação A (2026-12-10)
+
+Nota de método: WebFetch devolve resumos, não o HTML bruto; os excertos abaixo são os que a ferramenta devolveu entre aspas, curtos (<40 palavras). Público, JN, Idealista, Porto Canal, DGPC (imovel.patrimoniocultural.gov.pt) deram 403/redirecção: usados só como pista. Sem nomes de pessoas singulares.
+
+#### 1. Palacete Pinto Leite (Rua da Maternidade 13) — FICAR EM ESPERA
+Falta: (a) contestação além de um pedido de esclarecimentos do Fórum (sem resposta, sem petição/parecer/queixa); (b) desfecho/estado de hoje (sem notícia 2024-2026 sobre obras; devoluto desde 2008 segundo a Wikipédia). Não há demolição nem alteração: o «horror» seria venda de património municipal sem uso cultural visível. Cuidado: o vídeo CM de 21 Abr 2026 sobre «palacete do sogro de Eça» NÃO é este edifício (refere o Conde de Resende).
+
+Texto do caso (só factos confirmados): O palacete oitocentista (obras iniciadas em 1830) e o jardim foram comprados pela Câmara e serviram o Conservatório de Música até 2008. Em Fevereiro de 2016 a Câmara vendeu-os em hasta pública por 1,643 milhões de euros (base 1,55), com a condição de uso «exclusivamente de natureza cultural, artística ou afins». O comprador prometeu um espaço «aberto à cidade». Em 10 de Outubro de 2018 um grupo de cidadãos escreveu ao presidente da Câmara, com cópia à Assembleia Municipal, a perguntar se havia projecto e que destino teria o acervo das antigas cavalariças; a página não regista resposta. Segundo a Wikipédia, em 2019 um dos sócios saiu do projecto e o palacete continua devoluto, com obras previstas.
+
+Fontes lidas:
+- DN 16 Fev 2016 https://www.dn.pt/arquivo/diario-de-noticias/palacete-pinto-leite-vendido-por-1643-milhoes-a-um-ex-futebolista-e-um-colecionador-5032164.html — «exclusivamente de natureza cultural, artística ou afins»; «aberto à cidade» (comprador). Não regista críticas.
+- Wikipédia EN https://en.wikipedia.org/wiki/Pinto_Leite_Palace e PT https://pt.wikipedia.org/wiki/Palacete_Pinto_Leite — venda, 2019 saída de sócio, devoluto desde 2008, estatuto «Em estudo». Fonte terciária.
+- Fórum Cidadania Porto 10 Out 2018 https://cidadaniaprt.blogspot.com/2018/10/palacete-pinto-leite-pedido-de.html — «a venda do Palacete Pinto Leite a privados ocorreu há mais de dois anos e meio»; 9 signatários; sem comentários/resposta. Parte interessada, não independente da contestação.
+- Não lidos (403): JPN 2016, Idealista 2016, JN 2016.
+
+Fotos (Commons, abri as páginas):
+- «Palacete Pinto Leite (Porto).JPG»: 9 Mar 2008, Manuel de Sousa, GFDL 1.2+ e CC BY-SA 1.0-4.0; mostra o palacete e jardim com o Conservatório ainda instalado.
+- «POR Porto Rua da Maternidade 01.jpg»: 25 Jan 2018, utilizador -wuppertaler, CC BY-SA 4.0; mostra o edifício já vendido e fechado.
+- Par 2008/2018 existe, mas mostra pouco (fachada igual; o «depois» é abandono).
+
+Por confirmar: resposta da Câmara; obras ou uso actual; se há parecer/queixa formal; classificação (Monumentos.gov.pt/SIPA ficha 3970 não aberta).
+
+#### 2. Foco / Parque Residencial da Boavista — MANTER (com ressalva)
+Contestação e desfecho administrativo documentados; o desfecho físico (hospital no antigo hotel) não está confirmado. Sugestão: enquadrar como «classificação pedida e arquivada, protecção parcial», não como demolição.
+
+Texto do caso: O Parque Residencial da Boavista («Foco») é um conjunto modernista dos anos 60 com galerias comerciais, escritórios, hotel, cinema, igreja e cerca de 450 fogos. Em Janeiro de 2018 uma petição pública (1976 assinaturas à data da consulta) pediu à Câmara a classificação como património de interesse municipal, e a Ordem dos Arquitectos (Secção Norte) apoiou-a por temer uma intervenção artística que «implica uma destabilização da visão de conjunto». Em Maio de 2018 cerca de 70 pessoas pediram à Direcção Regional de Cultura do Norte a classificação como Conjunto de Interesse Público, por causa de um pedido de informação prévia aprovado para converter o antigo hotel em hospital privado. Em Fevereiro de 2019 a DGPC arquivou o pedido de classificação do conjunto, mas abriu a classificação da igreja e do centro paroquial e fixou uma zona especial de protecção provisória que inclui o parque. Já em 2012 a Câmara recusara a classificação municipal por considerar o conjunto protegido pelo PDM.
+
+Fontes lidas (todas abertas):
+- Docomomo Portugal 23 Dez 2017 https://www.docomomo.pt/heritage/save/foco-santo-antonio-office-block — apoio «to the efforts that are being carried out in order to preserve FOCO» (parafraseado pela ferramenta).
+- Petição pública https://peticaopublica.com/pview.aspx?pi=PT88083 (criada 18 Jan 2018, dirigida ao presidente da Câmara) — «a sua justa e urgente classificação como Património de Interesse Municipal».
+- Espaço de Arquitectura 23 Jan 2018 https://espacodearquitetura.com/noticias/ordem-dos-arquitetos-defende-classificacao-do-parque-residencial-da-boavista-no-porto/ — «implica uma destabilização da visão de conjunto»; Câmara: «o município e o promotor estão a estudar as várias propostas para o local».
+- DN/Lusa 28 Mai 2018 https://www.dn.pt/lusa/pedida-classificacao-da-zona-do-foco-porto-devido-a-risco-de-hospital-privado-9386385.html/ — pedido «coloca em risco manifesto o equilíbrio programático e a unidade do conjunto»; Câmara de 2012 recusou classificação municipal por protecção do PDM.
+- DN/Lusa 29 Mai 2018 https://www.dn.pt/lusa/proponente-da-classificacao-do-foco-alerta-para-risco-de-obras-de-fachadismo-9389779.html — «ampliação muito significativa de área construtiva», interior do hotel destruído e perímetro mantido; Câmara: projecto «não se encontra licenciado», PIP aprovado por vereação anterior, «concorda» com o pedido.
+- DN/Lusa 21 Fev 2019 https://www.dn.pt/lusa/direcao-de-patrimonio-abre-classificacao-de-igreja-e-centro-paroquial-do-foco-no-porto--10604117.html e Viva Porto 22 Fev 2019 https://viva-porto.pt/dgpc-quer-classificar-igreja-do-foco-no-porto/ — «O pedido de classificação do Parque Residencial da Boavista/Foco foi arquivado»; ZEPP inclui o Parque do Foco.
+- Não lidos (403): Público 2018 (3 artigos), página DGPC.
+
+Fotos: Commons Category:Foco_(Porto) (8 ficheiros). Ex.: «Foco Porto (17278805944).jpg», 20 Mai 2015, autor Jota (Flickr), CC BY-SA 2.0, mas mostra contentores de reciclagem (inútil). Outros ficheiros listados («Edifício Foco Porto (17901892651).jpg», «Graffiti Foco Porto (17901351215).jpg», «Urbanizacao William Graham 1/2 (Porto).JPG») não abertos. Sem par antes/depois (o conjunto não foi demolido).
+
+Por confirmar: licenciamento/obras do hospital (a Câmara disse em 2018 que não estava licenciado); estado do hotel hoje; desfecho do processo da igreja e da ZEP definitiva; abrir 1-2 ficheiros Commons úteis antes de usar.
+
+#### 3. Palácio dos Príncipes (Cedofeita, azulejos) — DESCARTAR
+Só 1 fonte de contestação (Fórum, 6 signatários, 21 Fev 2018) e nenhuma independente; o desfecho dos azulejos não se confirma (Idealista, 403, diz só que foi convertido em residências de luxo, sem falar de azulejos). Não há Wikipédia, SIPA ou imprensa legível. Reabrir só com acta da Câmara ou notícia que diga se os azulejos ficaram.
+Fonte lida: Fórum Cidadania Porto 21 Fev 2018 https://cidadaniaprt.blogspot.com/2018/02/palacio-dos-principes-apelo-ao.html — projecto «não trata da reabilitação de fachadas mas tão só da remoção de azulejos antigos e da sua substituição por novos de gosto mais que duvidoso»; aprovação anterior à Lei 79/2017, projecto com mais de dez anos.
+Fotos: não encontradas.
+
+#### 4. Antigo Dispensário do Porto para Crianças Pobres — DESCARTAR
+Só 1 fonte (Fórum, 5 Jun 2017, dirigida à DRCN e à ARS Norte; formula-se como pedido de confirmação: «A confirmar-se essa intenção tratar-se-á de uma significativa amputação da história do edifício»). Duas pesquisas não encontraram nenhuma notícia, ficha SIPA ou foto livre; desfecho desconhecido (nem se sabe se a escultura foi removida).
+Fotos: não encontradas.
+
+#### 5. Largo de Nevogilde 21 — DESCARTAR (por agora)
+Só 1 fonte, de parte (Fórum, 7 Ago 2025, 6 signatários, ao presidente da Câmara): «Em nosso entender, nada justifica a remoção desta escada de pedra de granito». Afirma que um cartaz da operação (NUP/62009/2024/CMP) mostra a escada removida, mas é leitura do próprio Fórum. Nenhuma fonte independente, nenhum desfecho, nenhuma foto livre; edifício fora da área protegida e sem classificação. Reabrir se houver notícia ou resposta da Câmara.
+
+#### 6. Matadouro Industrial de Campanhã — FICAR EM ESPERA
+Falta: (a) fonte independente da contestação (só o Fórum); (b) confirmação de que o pórtico/pavilhão de entrada/esquadra foram de facto demolidos (as fontes independentes não os mencionam); (c) resposta da Câmara. Atenção: o projecto em si é muito noticiado e a Câmara apresenta-o como preservação (11 edifícios mantidos), pelo que o caso só serve se se provar a perda concreta.
+
+Texto provisório (só factos confirmados): O antigo matadouro industrial de Campanhã (funcionou desde 1923) está a ser convertido no centro M-ODU (concurso ganho por consórcio liderado pela Mota-Engil, projecto de um atelier japonês com um gabinete do Porto), com obras desde Maio de 2021. Em 13 de Setembro de 2023 um grupo de cidadãos escreveu ao presidente da Câmara depois de ver imagens do projecto: perguntava porque se demoliriam o edifício da esquadra da PSP, o antigo pavilhão de entrada, o gradeamento e as colunas da Rua de São Roque da Lameira, o pórtico e uma colunata, e pedia que as alterações «não sigam avante». A Lusa (Maio 2024) confirma que o muro virado à Rua de São Roque da Lameira será demolido para abrir o complexo, e que a esquadra ficará na nova praça. Abertura prevista: gradual em 2027.
+
+Fontes lidas:
+- Fórum Cidadania Porto 13 Set 2023 https://cidadaniaprt.blogspot.com/2023/09/reabilitacao-do-antigo-matadouro.html — «Nas imagens virtuais mais recentes temos no seu lugar uma enorme parede cega, tal mudança nunca foi divulgada.»; pede que as demolições «totalmente desnecessárias» não avancem (excerto do bloco anterior).
+- Notícias ao Minuto/Lusa 16 Mai 2024 https://www.noticiasaominuto.com/pais/2562129/antigo-matadouro-do-porto-ira-designar-se-m-odu-e-acolher-2300-pessoas — muro virado à Rua de S. Roque da Lameira será demolido; «Nessa praça, que será ocupada pelas esplanadas do restaurante, ficará sediada a esquadra da PSP.»
+- Time Out 23 Mai 2024 https://www.timeout.pt/porto/pt/noticias/chama-se-m-odu-e-abre-em-2026-eis-a-nova-vida-do-antigo-matadouro-de-campanha-052324 — «Serão preservados os 11 edifícios independentes»; nada sobre o pórtico.
+- DN/Lusa 24 Ago 2026 https://www.dn.pt/cultura/centro-cultural-do-matadouro-do-porto-com-abertura-prevista-para-2027 — entrega no fim de 2026, abertura progressiva em 2027; nada sobre demolições.
+- ECO 26 Set 2022 https://eco.sapo.pt/especiais/de-antigo-matadouro-do-porto-a-centro-empresarial-social-e-cultural-a-partir-de-outubro-de-2024/ — um edifício vizinho «totalmente demolido, porque estava em péssimas condições».
+
+Fotos: nenhuma livre confirmada (Commons/Wikipédia sem página do matadouro nos resultados; Open House Porto 2015 e Arquivo Municipal não abertos). Dissertação UC (Laurianne Ferreira) deu ligação recusada.
+
+Por confirmar: demolição efectiva do pórtico e pavilhão; resposta da Câmara; fonte independente (imprensa/Assembleia Municipal); fotos antes/depois.
+
+
+## verif_B
+
+### Verificação B (10 Dez 2026)
+
+Notas gerais: Público, JN, idealista e CNN Portugal dão 403 ou truncam; usados só como pista. Fotos livres: não consegui abrir páginas de ficheiros do Commons nem Mapillary nesta passagem (o WebSearch só devolveu categorias genéricas); em nenhum caso há nome de ficheiro confirmado. Nenhuma foto antes/depois verificada.
+
+#### 1. Hortas informais de Francos (Abril de 2020) — FICAR EM ESPERA (inclina para DESCARTAR)
+Falta: 2.ª fonte lida independente do artigo académico (Público 403; as duas peças do Público existem, URLs abaixo, só lidas como título/excerto de pesquisa); acta ou proposta da CDU de 2020 não encontrada; decisor é privado (não há decisão pública contestável); sem fotos livres; estado de hoje do terreno desconhecido.
+**Texto possível (só factos lidos):** Em Abril de 2020, durante o primeiro confinamento, máquinas pesadas entraram num terreno por construir no centro de Francos onde cerca de 24 hortelãos cultivavam e destruíram colheitas, estruturas, ferramentas e animais. Uma semana antes, um homem alheio à comunidade avisara um dos hortelãos. A Câmara afirmou o direito absoluto do proprietário à sua terra, mas reconheceu a importância das hortas para o sustento de famílias de baixos rendimentos; ofereceu talhões nas hortas municipais, só pela lista de espera (centenas de pessoas), e recusou servir um grupo específico, apesar de os hortelãos terem identificado um terreno próximo. A acção judicial contra o proprietário caiu por falta de meios.
+**Fontes lidas:**
+- Social Inclusion 12 (2024), art. 8490, PDF lido em texto, https://cogitatiopress.com/socialinclusion/article/download/8490/3970 — «the growers of a Porto I‐UAP located in a pocket of unbuilt land, in the central area of Francos, were faced with the entry of heavy machinery into the cultivated grounds.» E: «The legal action against the owner of the land fell through due to the inability of the growers to bear the costs that legal representation and litigation involved.» Cita Público (Pinto, 2020a/b).
+**Só pista (403, não lidas):** https://www.publico.pt/2020/04/28/local/noticia/porto-destruiramlhes-hortas-comunitarias-deixandoos-pobres-1914265 ; https://www.publico.pt/2020/05/11/local/noticia/camara-porto-admite-criar-hortas-moradores-francos-vao-lista-espera-1916095 ; Público P3 2023 (fotogaleria hortas informais, recorda Francos).
+**Contestação:** só há a queixa/acção dos hortelãos (artigo académico); a proposta da CDU para terreno municipal vem do excerto do Público, não confirmada em acta.
+
+#### 2. Magnólia da Rua de São Vicente (Prelada/Ramalde) — FICAR EM ESPERA (mudou: já está classificada)
+**Descoberta que muda o caso:** não é «ameaça latente». Lusa de 7 Jan 2026: a árvore foi classificada de interesse público por despacho do ICNF de 23 de Dezembro (de 2025, o ano não vem no excerto lido), com zona de protecção de 15 m. Isto é um desfecho positivo contra a oposição de co-proprietários, logo caso de «sucesso», não de horror.
+Falta: (i) 2.ª fonte lida sobre a classificação de 2026 (só a Lusa/Agroportal); (ii) o despacho no Diário da República com número e data (não consegui abri-lo); (iii) confirmar que a árvore do despacho (pátio em Ramalde) é a mesma da Rua de São Vicente/Prelada (muito provável: Prelada pertence a Ramalde, mesma espécie, «maior e mais antiga», mas a rua não vem na Lusa); (iv) saber se a oposição dos co-proprietários foi ultrapassada ou retirada.
+**Texto possível:** Uma magnólia (Magnolia denudata) com mais de cem anos, no pátio traseiro de um prédio em Prelada, considerada a maior e mais antiga da cidade, foi proposta para protecção por um grupo de moradores em 2022-2023. Em Março de 2023 o ICNF disse que a oposição de uma das famílias co-proprietárias podia impedir o processo. Em Dezembro de 2025 o ICNF classificou-a de interesse público, por «porte majestoso, antiguidade e perfeito estado de conservação», com zona de protecção de 15 m onde ficam proibidos cortar raízes ou tronco e escavar.
+**Fontes lidas:**
+- Lusa/Agroportal, 07/01/2026, https://www.agroportal.pt/classificada-como-de-interesse-publico-maior-e-mais-antiga-magnolia-do-porto/ — «porte majestoso, antiguidade e perfeito estado de conservação» (motivo do ICNF); árvore «num pátio de um prédio na freguesia de Ramalde».
+- JN via Agroportal, 15/03/2023 (corpo truncado, paywall), https://www.agroportal.pt/?p=982886 — árvore em Prelada, longe da via pública, «especialmente vulnerável»; co-proprietários querem deixar tudo como está. Citação do requerente: «A posição da família é de alguém que não demonstra qualquer amor pela árvore» (autor identificado na fonte; não usar nome).
+- CNN Portugal via Agroportal, 19/03/2023 (truncado), https://www.agroportal.pt/?p=984025 — «o organismo diz que a oposição de uma das famílias pode impedir que o processo avance».
+Independência: as duas peças de 2023 são do mesmo tema mas de órgãos distintos (JN, CNN); a de 2026 é Lusa. Rua de São Vicente: só aparece num excerto de pesquisa, não lido.
+**Fotos:** não verificadas (a árvore é de pátio privado; sem Mapillary útil).
+
+#### 3. Abate de árvores junto à VCI, Ramalde/Prelada (2026) — FICAR EM ESPERA
+Falta: 2.ª fonte independente lida (só O Cidadão; Sábado só excerto, não lido); desfecho da reposição «até final de Março» sem notícia; número em conflito (7 abatidas vs 41 podadas segundo a Câmara).
+**Texto possível:** No início de 2026, pouco depois da tomada de posse do novo executivo, foram abatidas sete árvores junto à VCI em Ramalde/Prelada (a Câmara refere ainda a poda de 41), por risco para pessoas e bens, ao abrigo de um acordo entre a Infraestruturas de Portugal e a Câmara. Os moradores queixaram-se à Câmara e à Junta de falta de aviso e transparência, lembrando que há mais de 20 anos pedem soluções para o ruído da VCI. A Câmara disse ter exigido à IP medidas de compensação, pelo menos tantas árvores como as abatidas, até ao fim de Março de 2026. Desfecho por confirmar.
+**Fontes lidas:**
+- O Cidadão, 06/03/2026, https://ocidadao.pt/porto-camara-promete-repor-arvores-na-zona-ramalde-prelada-ate-final-de-marco/?print=pdf — «A falta de informação prévia agravou a desconfiança e fez com que nos queixássemos à Câmara» (excerto do ficheiro anterior, mantido literal da nota inicial; a leitura de hoje confirma que a queixa é pela falta de informação e transparência).
+**Pista não lida:** Sábado, https://www.sabado.pt/portugal/detalhe/camara-do-porto-aprova-recomendacao-para-municipes-serem-informados-sobre-abates-de-arvores (recomendação de 19 Fev 2026).
+**Fotos:** não verificadas (Mapillary pode dar o par, não consultado).
+**Nota:** possível sobreposição com o caso já em `_casos` «vci-prelada-ramalde» (excluir.txt): verificar antes de fichar.
+
+#### 4. Parque de São Roque abandonado (2009-2022) — DESCARTAR
+Porquê: o enquadramento «palacete e jardins abandonados até 2022» é enganador. Time Out (Jan 2022): a Casa São Roque «opened to the public in 2019 after about two years of restoration» e ganhou o Prémio João de Almada (a recuperação do palacete e da envolvente ajardinada), com projecto de João Mendes Ribeiro. A contestação documentada é só uma recomendação de vereador da CDU (19/02/2013) sem petição nem imprensa lida. Desfecho: parque reabriu requalificado a 1 Set 2022 com mais ~1,2 ha, ou seja, sem horror a mostrar.
+**Fontes lidas:**
+- Recomendação CDU 19/02/2013, https://www.cidadedoporto.pcp.pt/wp-content/upLoads/2013/03/PR_20130219_Parque_S_Roque.pdf — «o palacete existente e os jardins envolventes encontram-se abandonados e num estado acelerado de degradação».
+- Time Out, 2022, https://www.timeout.pt/porto/pt/noticias/casa-sao-roque-vence-premio-de-recuperacao-arquitectonica-012022 — jurí valoriza «o esforço na recuperação de toda a envolvente ajardinada da casa».
+- Time Out, 07/04/2021, https://www.timeout.pt/porto/pt/noticias/parque-de-sao-roque-vai-ser-aumentado-e-reabilitado-040721 — alargamento >1 ha, concurso das obras ~825 000 EUR.
+- Câmara (só título lido, corpo não obtido): https://www.porto.pt/en/news/the-refurbished-parque-de-sao-roque-opens-with-one-more-hectare-of-green-area
+**Fotos:** nenhuma categoria Commons confirmada.
+
+#### 5. Plátanos do Jardim Arca d'Água (2011) — DESCARTAR
+Porquê: fonte única (arquivo Anti-Arboricida da Quercus); a própria Quercus admite que o abate era inevitável; sem petição, imprensa nem desfecho; sem nº de árvores. A pesquisa não achou nenhuma outra fonte.
+**Fonte lida:** https://antiarboricida.wordpress.com/arquivodenuncias/porto/jardimarcadagua/ — queixa recebida a 22/02/2011; a Câmara citou «extensos cancros activos»; a Quercus reconheceu o risco mas criticou a falta de medições e as podas abusivas; comentário de leitor de 16/03/2013 diz que continuam a cortar árvores de grande porte. (Parafraseado: a página não foi copiada literalmente além da frase «extensos cancros activos».)
+**Fotos:** nenhuma.
+Nota lateral: em 2021 um grupo de 12 Magnolia grandiflora do mesmo jardim foi classificado de interesse público (Time Out 02/11/2021, só excerto de pesquisa); poderia ser um caso de sucesso separado, não verificado.
+
+#### 6. Choupos da VCI no Campo Alegre (Jan 2011) — DESCARTAR
+Porquê: fonte única (Anti-Arboricida), 11 choupos, sem reacção pública, sem resposta de Brisa/InIR registada, sem desfecho; a área nem é municipal (concessão Brisa). Reforçar: a Câmara também ficou sem informação e pediu explicações ao InIR.
+**Fonte lida:** https://antiarboricida.wordpress.com/arquivodenuncias/porto/vci-campoalegre/ — abates entre 3 e 9/01/2011; alerta no Facebook da Associação de Cidadãos do Porto a 5/01/2011; a Quercus defende que o InIR/Brisa «não parece ter informado nem esperado por um parecer favorável» (artigos C-2/7 e C-2/10 do Código Regulamentar). Página sem resposta final; actualizada em Maio de 2011 só com fotos.
+**Fotos:** nenhuma livre confirmada (as da página são de pessoa singular, sem licença verificada).
+
+#### 7. Horta comunitária do Conde Ferreira (2026) — FICAR EM ESPERA
+Falta: contestação documentada em fonte lida (só se sabe de uma «acção» marcada à porta do hospital, sem conteúdo; nenhuma petição, moção nem queixa encontrada); desfecho depois de 31 Out 2026 (nenhuma notícia encontrada); fotos.
+**Texto possível:** A horta comunitária do Parque José Avides Moreira, no Centro Hospitalar Conde Ferreira, parte do projecto «Horta à Porta» da Lipor, abriu em Março de 2015 e tinha 232 talhões. A Santa Casa da Misericórdia do Porto, proprietária do campus, decidiu «descontinuar este projeto» e mandou os hortelãos entregar as chaves, retirar os seus pertences e fazer a última colheita até 31 de Outubro de 2026, por causa de uma intervenção profunda no hospital. Os hortelãos pagavam 50 EUR/ano em licença anual renovável; a Santa Casa admite repensar o espaço depois das obras com foco pedagógico e terapêutico. Um hortelão disse à Lusa que haveria uma acção de protesto à porta do hospital. Não se sabe se o fecho se concretizou.
+**Fontes lidas (2 independentes de tratamento, mas ambas Lusa):**
+- Observador/Lusa, 07/07/2026, https://observador.pt/2026/07/07/misericordia-do-porto-encerra-hortas-para-requalificacao-do-hospital-conde-ferreira/ — «descontinuar este projeto»; hortelãos com chaves a entregar até 31 de Outubro.
+- Rádio Metropolitana Porto, 12/07/2026, https://www.radiometropolitanaporto.pt/misericordia-do-porto-encerra-hortas-comunitarias-do-conde-ferreira-para-avancar-com-obras-de-requalificacao/ — 232 hortelãos, quota anual de 50 EUR; sessão de esclarecimento com o vice-provedor; sem reacção dos hortelãos na peça.
+- Lusa/Agroportal, 07/07/2026, https://www.agroportal.pt/santa-casa-da-misericordia-encerra-horta-comunitaria-no-porto-a-31-de-outubro/ — «está prevista uma ação à porta do hospital».
+**Fotos:** não verificadas.
+
+#### Resumo
+1 espera (inclina descartar), 2 espera (já classificada: ficha de sucesso se houver 2.ª fonte e despacho), 3 espera, 4 descartar, 5 descartar, 6 descartar, 7 espera. Nenhum MANTER.
+
+
+## verif_C
+
+### Verificação C: 8 candidatos «fracos» (2026-12-10)
+
+Método: WebFetch/WebSearch. Público, JN, Público arquivo, TSF, idealista e Porto Canal devolveram 403 (ou o browser não ficou disponível: o classificador não deu veredicto à navegação); o que só vi em excerto de pesquisa fica marcado «pista, não lida». Citações literais ≤ 40 palavras, copiadas das páginas lidas.
+
+Resumo:
+1. Plano de Salubrização das Ilhas: DESCARTAR
+2. Casa dos 24: FICAR EM ESPERA
+3. Prédio de 13 andares nas Antas: FICAR EM ESPERA (quase descartar)
+4. Carris/segundo viaduto do Parque da Cidade: FICAR EM ESPERA
+5. Bairro de São João de Deus: FICAR EM ESPERA
+6. Quinta de Salgueiros: MANTER
+7. Ala poente e passadiço de Serralves: MANTER (caso fraco, sem fotos antes/depois)
+8. Confeitaria Cunha / Emporium: FICAR EM ESPERA
+
+---
+
+#### 1. Plano de Salubrização das Ilhas (1956-66): DESCARTAR
+
+Porquê: é política de cidade inteira. Nenhuma das fontes lidas (artigo redalyc, resultados da pesquisa de 2026-12-10) nomeia um local com demolição documentada e oposição do tempo; a contestação é crítica académica posterior, sob ditadura. Sobrepõe-se, no tema, a locais já recusados (Ilhas da Lomba, Ilha de Ramalde) e aos bairros camarários já tratados. Não encontrei fotografias de um local concreto (Arquivo Municipal não pesquisado na catalogação).
+
+Fonte lida (corpo, pela ronda anterior): https://www.redalyc.org/journal/5522/552264299002/552264299002.pdf — «o Plano de Salubrização pode ser lido não como uma intervenção de caráter social, mas antes de tudo como uma vasta operação policial de repressão à moradia irregular e de reordenamento urbano.»
+
+Se um dia se quiser: fazer ficha de um local (uma ilha) a partir do Arquivo Municipal; não identificado.
+
+---
+
+#### 2. «Casa dos 24» / Antiga Casa da Câmara (Terreiro da Sé, 2002): FICAR EM ESPERA
+
+Falta: um documento da contestação (notícia, abaixo-assinado ou queixa à Unesco) lido por mim. A «denúncia à Unesco» só aparece na Wikipédia, sem autor nem data. Os resultados de pesquisa apontam um abaixo-assinado de 5 de Novembro de 2000 (mais de 200 assinaturas) e um artigo de «O Comércio» («Moradores da Sé contestam recuperação da "Casa dos 24"»), mas a fonte que os cita não foi aberta e não os encontrei em nenhuma página lida. Possível sobreposição de tema com `avenida-da-ponte` (a tese FAUP liga a polémica à zona da Avenida da Ponte e ao projecto de Siza de 2000); local diferente (Terreiro da Sé), mas a decidir pelo utilizador.
+
+Texto provisório (só factos lidos): No Terreiro da Sé, a antiga Casa da Câmara, ou «Casa dos 24», nome vindo dos 24 representantes dos mesteres, ficou em ruína depois de um incêndio em 1875 e das demolições em redor da Sé nos anos 1940. Em 1995 a Câmara encomendou o projecto a Fernando Távora, e em 2002 ergueu-se sobre as fundações um edifício contemporâneo, sem programa funcional, a cerca de sete metros da Sé, em zona de Património Mundial; custou 858 mil euros. A obra foi muito controversa. Hoje faz parte do Museu da Cidade, ainda por abrir ao público em 2020.
+
+Fontes lidas:
+- Wikipédia, https://pt.wikipedia.org/wiki/Antiga_Casa_da_C%C3%A2mara_(Porto) — «Esta obra de reconstrução custou 858 mil euros e foi muito controversa, foi alvo de denúncia à Unesco,» e «parte da cidade contesta a sua existência, embora seja também defendida por muitos». Referências da página: só portoturismo e JN 28/10/2004 «Casa dos 24 abre de vez em quando».
+- Dissertação FAUP (Beatriz Santos de Sousa, 2018), https://repositorio-aberto.up.pt/handle/10216/118071 (PDF lido) — «face às polémicas geradas em torno do novo edifício, de caráter claramente contemporâneo e construído a apenas 7 metros de distância da Sé do Porto.» Também: «As polémicas em torno deste projeto aparentam resultar da dificuldade, em certa medida, em aceitar uma relação positiva de arquiteturas de épocas tão distintas». Não nomeia queixoso nem data.
+- Museu do Porto, https://museudoporto.pt/en/estacao/casa-dos-24/ — reconstruído em 2002; integrado em 2019 no Museu da Cidade; «CASA DOS 24—to be opened». Sem menção de polémica.
+- Time Out Porto (14 Fev 2020), https://www.timeout.pt/porto/pt/museus/casa-dos-24 — Câmara a fazer obras para integrar no Museu da Cidade; sem polémica; (diz restauro de 2000, discorda das outras datas).
+- Heritage Atlas Porto, https://heritageatlasporto.arq.up.pt/?p=13564 — obra de 1995-2003; sem polémica.
+Datas divergem: 2000, 2002, 1995-2003.
+
+Fotos: Commons «Category:Antiga Casa da Câmara» está vazia (redireccionada para «Casa dos Vinte e Quatro (Porto)», não aberta). Antes/depois: não confirmado.
+
+Por confirmar: o abaixo-assinado de 2000 e o artigo de «O Comércio» (ler a fonte original); quem fez a denúncia à Unesco e quando; foto da ruína antes de 2002.
+
+---
+
+#### 3. Prédio de 13 andares nas Antas (Rua Bento de Jesus Caraça): FICAR EM ESPERA (se não surgir 2.ª fonte, DESCARTAR)
+
+Falta: 2.ª fonte, data certa, estado de hoje, foto. Uma só fonte (RTP/Lusa, «© 2007»), sem qualquer outra peça encontrada em duas pesquisas (a pesquisa só devolveu outro prédio de 13 pisos em Campanhã, caso diferente, e o Prédio Coutinho, de Viana do Castelo). A contestação (moradores, PDM) vem só dessa peça e como pano de fundo do presidente da Câmara.
+
+Texto provisório: Em 2007, a Câmara aprovou um prédio de 13 andares na Rua Bento de Jesus Caraça, nas Antas, num terreno comprado em hasta pública em 1982. Os moradores protestaram, dizendo que violava o PDM. O presidente da Câmara respondeu que nada podia fazer, por causa de uma decisão do Tribunal Administrativo do Porto a favor dos proprietários, e que ali só caberiam seis ou sete andares.
+
+Fonte lida (resumida pela ferramenta; página sem data visível): RTP/Lusa, https://www.rtp.pt/noticias/pais/rui-rio-resignado-com-predio-de-13-andares-nas-antas_n49892 — «É pena. Pela envolvência, naquele sítio só poderia ser construído um prédio de seis ou sete andares, no máximo» (excerto da ronda anterior); crédito «© 2007 LUSA». Resumo da página: terreno comprado em 1982 pela Edimaia; altura reduzida de 16 para 13 pisos «sob Fernando Gomes»; moradores protestam por violação do PDM.
+
+Fotos: não pesquisadas. Por confirmar: data da aprovação; se o prédio existe e como é hoje; 2.ª fonte; forma concreta do protesto (petição? queixa?).
+
+---
+
+#### 4. Carris do Metro no viaduto / segundo viaduto do Parque da Cidade (2004-2005): FICAR EM ESPERA
+
+Falta: desfecho do 2.º viaduto (se foi construído) e leitura de uma 2.ª fonte independente sobre a oposição. Os carris retirados: 1 fonte lida (RTP) e a contestação é de um partido. Sobreposição parcial: `parque-da-cidade-frentes-urbanas-imoloc` (mesmo parque, Campo Aberto liga os dois assuntos) e `campo-alegre-linha-rubi` (mesma linha de metro). Se o utilizador não quiser um segundo caso no Parque da Cidade, DESCARTAR; se quiser, fundir como adenda a esse.
+
+Texto provisório (só factos lidos): Em Dezembro de 2004, a plataforma Convergir (Campo Aberto, Quercus, Fapas, GAIA, NDMALO, Olho Vivo, April, Terra Viva) opôs-se ao projecto da Metro do Porto, acordado com a Câmara, de um segundo viaduto sobre o Parque da Cidade, ao lado do existente, por quebrar a unidade visual do parque e porque o engenheiro do primeiro viaduto dizia que este já podia receber o metro. Em 2005 (ano sem data visível na página), a Câmara mandou retirar os carris, já instalados por cerca de 500 mil euros, para o Grande Prémio do Porto; o Bloco de Esquerda chamou-lhe «vandalismo político».
+
+Fontes lidas:
+- Campo Aberto, 22/12/2004, https://www.campoaberto.pt/2004/12/22/um-viaduto-incompreensivel/ — assinada pela Plataforma Convergir; o viaduto iria «rompendo a unidade visual» do parque (projecto de Sidónio Pardal).
+- RTP/Lusa (sem data na página), https://www.rtp.pt/noticias/pais/be-acusa-rui-rio-de-vandalismo-politico-por-retirar-carris-de-viaduto_n8719 — o deputado municipal do BE falou em «simplesmente para servir um capricho do senhor presidente da Câmara»; o presidente invocou a «inutilidade» dos carris e o Grande Prémio em Julho; «Um viaduto paralelo só para o metro está a ser estudado pelo gabinete de Siza Vieira.»
+- RTP/Lusa, https://www.rtp.pt/noticias/pais/estudo-de-impacto-ambiental-viabiliza-tracado-a-superficie-ou-enterrado-no-parque-da-cidade_n305311 (dia 22 Dez, sem ano) — o estudo de impacte ambiental da linha do Campo Alegre admite travessia à superfície ou em túnel e não inclui a opção do viaduto. Não menciona ambientalistas.
+- Pistas não lidas: JN arquivo «Trilhos do viaduto retirados sem terem sido estreados» (403); Público 11/01/2005 (403).
+
+Fotos: não pesquisadas (viabilidade baixa).
+
+Por confirmar: o ano da retirada dos carris; se o 2.º viaduto foi alguma vez construído (não encontrei nada; presumo que não, mas sem prova); o que existe hoje.
+
+---
+
+#### 5. Bairro de São João de Deus (demolição 2002-2008): FICAR EM ESPERA
+
+Falta: ler peças contemporâneas da contestação (2002-2006). Existem (pista, não lidas, 403): Público 12/12/2002 «O futuro do Bairro de S. João de Deus começou ontem»; Público 03/04/2004 «Demolição de mais dois blocos ... deixa várias famílias na rua»; Público 28/08/2004 «autarquia ordena demolição de onze fogos»; Público 03/12/2006; TSF «Ciganos exigem novas casas». Segundo os resumos de pesquisa (a confirmar), os moradores não se opunham à demolição mas ao não realojamento, com cerca de 50 pessoas a protestar na Câmara. Lido: só contestação posterior (2012-2013) de um vereador da CDU, que é fonte partidária.
+
+Texto provisório (só factos lidos): No bairro de habitação social de São João de Deus, em Campanhã, a Câmara demoliu 25 blocos, o último a 16 de Dezembro de 2008: 562 fogos, 430 famílias realojadas e 162 despejadas, segundo a CDU. Os terrenos ficaram devolutos. Em 2012 e em 2013 o vereador da CDU propôs recomendar à Câmara estudar a reabilitação das 144 moradias que ficaram e um projecto de habitação a custos controlados nos terrenos.
+
+Fontes lidas:
+- Proposta de recomendação (CDU), 27/03/2012, https://cidadedoporto.pcp.pt/wp-content/upLoads/2012/03/joaodedeus.pdf (PDF; texto extraído) — «A 16 de Dezembro de 2008 foi demolido o último dos 25 blocos habitacionais do Bairro S. João de Deus, na freguesia de Campanhã».
+- Proposta de recomendação (CDU), 12/11/2013, https://www.cidadedoporto.pcp.pt/wp-content/upLoads/2013/11/PR_20131112_Bairro_S_João_de_Deus.pdf — «Este bairro nunca foi alvo de uma intervenção de requalificação por parte da Câmara Municipal do Porto».
+- Correio da Manhã, 20/07/2008, https://www.cmjornal.pt/domingo/detalhe/os-guetos-de-betao-do-realojamento — «O bairro S. João de Deus, na zona oriental da cidade, foi ficando despido de betão com a demolição gradual dos seus blocos.»; cerca de 5 mil residentes; realojar as famílias sem casa era problema por resolver. Tom de reportagem sobre realojamento, não de contestação.
+Fontes não lidas (403): Público 2002-2006, TSF, idealista.
+
+Fotos: não pesquisadas. Estado de hoje: o 2.º resultado do DN/Lusa «2.ª fase de obras do S. João de Deus» sugere obras posteriores; não lido.
+
+Por confirmar: contestação concreta de 2002-2008 (quem, quando); estado actual dos terrenos; se não é mais um caso de realojamento do que de património (tema de «demolição» ao lado do já proposto Bairro do Aleixo).
+
+---
+
+#### 6. Quinta de Salgueiros (Antas/Campanhã): MANTER
+
+Fontes independentes lidas: agência Lusa via DN (2018), Junta de Freguesia de Campanhã (2018), New in Porto (2026), blogue de árvores (2007). Contestação: petição, com resposta camarária. Desfecho conhecido: projecto de parque adjudicado em concurso, obras previstas. Nota: «Quinta dos Ingleses (2004)» está nos RECUSADOS por ter só título; é o mesmo sítio (o NiP diz «Quinta dos Ingleses» nos anos 1950). Agora há matéria para a incluir; decidir se o recusado sai da lista.
+
+Texto do caso: A Quinta de Salgueiros, de 1744, com 6 hectares, casa, capela e jardim, foi vendida ao FC Porto em 2000, no âmbito do Plano de Pormenor das Antas, e passou depois para a Câmara. Ficou abandonada durante anos; um blogue de defesa das árvores avisava em 2007 que, sem intervenção, «todas as árvores estão condenadas a prazo». Em 2018 a Junta de Freguesia de Campanhã apoiou, e um familiar dos antigos proprietários entregou, uma petição pela «salvaguarda, classificação e reabilitação», com 1050 assinaturas, ao vice-presidente da Câmara, que disse haver já uma equipa a preparar um projecto. A 27 de Novembro de 2026 a Câmara anunciou um parque de 6 hectares, com 220 árvores mantidas e 1226 plantadas; obras previstas de Abril de 2027 a Setembro de 2028. Hoje a quinta continua abandonada.
+
+Fontes lidas:
+- Lusa/DN, 13/07/2018, https://www.dn.pt/lusa/camara-do-porto-esta-a-elaborar-projeto-para-salvaguardar-quinta-de-salgueiros-9590894.html — petição pede «salvaguarda, classificação e reabilitação»; 1050 assinaturas; entregue ao vice-presidente; «vasta equipa multidisciplinar» a preparar projecto; a Câmara ia vedar e limpar; nada previsto para casa e capela. (Excerto literal: só as expressões entre aspas.)
+- Junta de Freguesia de Campanhã, https://www.campanha.net/index.php/top-stories/info/1368-peticao-pela-salvaguarda-da-quinta-de-salgueiros — apoia e promove a petição (quase 1100 assinaturas), «abandonada ao longo dos anos»; foi o viveiro de um dos principais jardineiros paisagistas da 1.ª metade do séc. XX (resumo da página; data do anúncio não visível, «8 anos» atrás).
+- New in Porto, 27/11/2026, https://newinporto.nit.pt/cultura/quinta-de-salgueiros-parque-campanha — venda ao FC Porto em 2000 e transferência para a Câmara (valor de 4 milhões, arranjo pouco claro no artigo); 1.ª fase de 4 ha, 2,56 M€; «Quinta dos Ingleses» nos anos 1950.
+- Blogue «Dias com árvores», 2007, https://dias-com-arvores.blogspot.com/2007/02/manhattan-nas-antas.html — «todas as árvores estão condenadas a prazo pelo avanço da vegetação daninha» (excerto; fonte de opinião).
+Pistas não lidas: RR 27/11/2026 (403), Público 2025, Porto Canal, CM.
+
+Fotos: só Commons File:Expedição de plantas.png (https://commons.wikimedia.org/wiki/File:Expedi%C3%A7%C3%A3o_de_plantas.png), do «Catálogo Geral de Plantas e Sementes n.º 28» (1910), carregada em 28/12/2022, licenças GFDL 1.2+ e CC BY-SA 1.0 a 4.0; mostra a legenda «Expedição de Plantas na Quinta do Salgueiro em Antas». Não é antes/depois. Antes/depois: falta (Arquivo Municipal e Street View a testar).
+
+Por confirmar: ano de lançamento da petição (2017 ou 2018); sobreposição com `jardim-do-no-das-antas` e `jardim-do-marques` (mesmo bairro, locais diferentes); se o abandono é «dano» suficiente para a galeria (não houve demolição).
+
+---
+
+#### 7. Ala poente e passadiço de Serralves (2019-2024): MANTER (caso fraco)
+
+Duas contestações, duas obras, ambas construídas; a contestação não travou nada. Fotos antes/depois da ala: falta.
+
+Texto do caso: O Parque de Serralves, monumento nacional, recebeu em Setembro de 2019 um passadiço de 250 m ao nível das copas. A associação FAPAS criticou-o por perturbar o parque e ter sido pago pelo Fundo Ambiental, e a Fundação recusou comentar. Em 2021 foi apresentada uma nova ala (Edifício Poente, de Álvaro Siza), com 13 árvores a transplantar, segundo a presidente da Fundação, e a licença de abate de azinheiras condicionada pela Câmara. O Núcleo de Defesa do Meio Ambiente de Lordelo do Ouro-Grupo Ecológico disse estar contra qualquer construção que diminuísse a área verde e pediu que o projecto fosse público antes de aprovado. A ala abriu em Fevereiro de 2024; o arquitecto disse que as árvores classificadas não foram perturbadas.
+
+Fontes lidas:
+- Lusa/Notícias ao Minuto, 03/04/2021, https://www.noticiasaominuto.com/pais/1724063/grupo-ecologico-contra-alargamento-de-serralves-para-os-espacos-verdes — o grupo defende que Serralves «não pode continuar a ocupar progressivamente as áreas verdes»; pede o projecto público; a Fundação não responde na peça; CCDR-N convidou à candidatura de 4,25 M€.
+- 24 Notícias (Sapo), 30/09/2021, https://24noticias.sapo.pt/vida/artigos/os-museus-tambem-crescem-vinte-anos-depois-siza-alarga-serralves-para-poente — 13 árvores «transplantadas e não abatidas» (resumo da página), despacho de 28/04/2021 que condiciona o abate de azinheiras; concurso de 8,2 M€; área de 4484,90 para 6280 m². O NDMALO-GE pediu o projecto público por causa da «destruição das áreas verdes».
+- RTP/Lusa, 18/09/2019, https://www.rtp.pt/noticias/cultura/associacao-diz-que-passadico-de-serralves-perturba-e-prejudica-ambiente_n1173334 — FAPAS contra o passadiço de 250 m; Fundação não comentou.
+- Notícias ao Minuto, 22/02/2024, https://www.noticiasaominuto.com/cultura/2507371/serralves-abre-nova-ala-alvaro-siza-no-sabado-com-duas-exposicoes — abre no sábado (24/02/2024); o arquitecto disse que as árvores «quase fizeram o favor de desenhar o projeto» e que as classificadas não foram perturbadas.
+Atenção: o número de árvores varia entre fontes (13 a transplantar, 11 e cerca de 6 em pistas não lidas); usar «13 a transplantar, segundo a Fundação» e não afirmar o total real.
+
+Fotos (Commons; nenhuma da ala poente nem antes/depois):
+- File:Treetop walk at Fundação Serralves (51707327334).jpg, 16/11/2021, autor Bex Walton, CC BY 2.0: passadiço.
+- File:Tree top Serralves (1).jpg a (15).jpg, 21/12/2023, mostram o passadiço (licença não aberta).
+- File:Porto Serralves treetop walk (53093259796).jpg, 30/07/2023.
+Categoria: https://commons.wikimedia.org/wiki/Category:Parque_de_Serralves.
+
+Por confirmar: resposta da Fundação ao grupo ecológico; parecer sobre as árvores; área verde perdida (a página diz que a ala ocupa uma clareira, só do museu); se a galeria Horrores aceita uma contestação só declarativa; custo final (8,2 M€ no concurso, 10 M€ numa pista).
+
+---
+
+#### 8. Confeitaria Cunha e edifício Emporium (Rua de Sá da Bandeira, 2017-2019): FICAR EM ESPERA
+
+Falta: ler o desfecho (Público 15/02/2021 e Porto Canal, ambos 403). Pelo excerto da pesquisa (pista), a fachada e o interior ficaram intactos mas a Cunha não voltou ao Emporium. Não confundir com `emporium-park`; não há sobreposição de local com os casos da lista.
+
+Texto provisório (só factos lidos): A Confeitaria Cunha, na Rua de Sá da Bandeira, com projecto dos anos 1970 de Victor Palla e Bento d'Almeida, esteve em Outubro de 2017 em risco de fechar. Em Abril de 2018 a Câmara incluiu-a no programa Porto de Tradição (50.º espaço), depois de os proprietários do prédio, a Emporium 658, terem contestado a decisão por não quererem renovar o arrendamento. Em Maio de 2019, o Fórum Cidadania Porto, em carta de onze subscritores ao presidente da Câmara, opôs-se à alteração da fachada do rés-do-chão num projecto de remodelação do prédio e ligou a uma petição pública.
+
+Fontes lidas:
+- Time Out Porto, 18/04/2018, https://www.timeout.pt/porto/pt/noticias/confeitaria-cunha-ja-esta-ao-abrigo-do-porto-de-tradicao-041818 — os proprietários «contestaram a decisão» e «não queriam renovar o contracto de arrendamento que termina este mês».
+- Fórum Cidadania Porto, 31/05/2019, https://cidadaniaprt.blogspot.com/2019/05/edificio-emporium-confeitaria-cunha.html — pede que a fachada «deve ser entendida como parte integrante do espaço protegido»; protege também escadas e átrios; carta assinada por onze pessoas. (Fonte parte interessada, não independente.)
+- Revista Punkto, 10/2017, https://www.revistapunkto.com/2017/10/confeitaria-restaurante-cunha-victor.html — «a continuidade da confeitaria Cunha estaria em risco» (ordem de despejo); a Cunha fora excluída do Porto de Tradição.
+- Morais Soares Arquitectos, https://moraissoaresarquitectos.pt/projectos/emporium/ — «Year: 2021», intervenção «collective housing»; no rés-do-chão há comércio e restauração.
+Pistas não lidas (403): Público 14/06/2019 «Forum Cidadania preocupado com alteração da fachada da Cunha»; Público 15/02/2021; Porto Canal «Quatro anos após encerramento, restaurante da antiga Confeitaria Cunha continua sem destino»; JN «Cunha luta contra fecho».
+
+Fotos: Commons sem resultados para a Cunha. Antes/depois: não encontrado.
+
+Por confirmar: desfecho (fachada mantida? Cunha fechou quando?); se o programa Porto de Tradição cobre só o restaurante; se a petição existe (não aberta).
