@@ -59,6 +59,14 @@ try:
             assert pg.evaluate("fetch('/api/contributos').then(r=>r.json()).then(j=>j.length)") == 0
             ctx.close()
             print(nome, "ok")
+        # sem GPS e sem tocar no mapa: "Confirmar local" não avança (o pino por defeito não conta)
+        ctx = b.new_context(user_agent="pw-teste-semgps", viewport={"width": 375, "height": 812})
+        pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(800)
+        pg.get_by_text("Sugerir agora").click()
+        pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
+        pg.get_by_text("Confirmar local").click(); pg.wait_for_timeout(300)
+        assert "Falta o local" in pg.inner_text("#gps") and pg.locator("textarea").count() == 0, "avançou sem local"
+        ctx.close(); print("sem GPS ok")
         b.close()
     print("erros JS:", erros)
     assert not erros
