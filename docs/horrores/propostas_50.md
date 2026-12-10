@@ -1037,3 +1037,16 @@ Pistas não lidas (403): Público 14/06/2019 «Forum Cidadania preocupado com al
 Fotos: Commons sem resultados para a Cunha. Antes/depois: não encontrado.
 
 Por confirmar: desfecho (fachada mantida? Cunha fechou quando?); se o programa Porto de Tradição cobre só o restaurante; se a petição existe (não aberta).
+
+
+---
+
+# Em espera: verificação inline de 2026-12-10 (sem agentes: o classificador não deixou lançá-los)
+
+Resultado: **nenhum** destes passa a rascunho (falta contestação documentada de fonte independente). Ficam fora; reabrir só com fonte nova.
+- **Horta do Conde Ferreira (2026):** fecho a 31 Out confirmado (Lusa, 7 Jul 2026: a Santa Casa encerra a horta comunitária do Parque José Avides Moreira para um plano global do campus). Nenhuma petição, moção ou parecer encontrado.
+- **Confeitaria Cunha / Emporium (2017-2019):** só a Time Out dizendo que passou a estar abrigada pelo programa «Porto de Tradição» (50.º espaço); nenhuma petição nem fecho encontrados.
+- **Casa dos 24 (Terreiro da Sé, 1995-2002):** a polémica só consta numa dissertação da UP (repositorio-aberto.up.pt/handle/10216/118071) e na Wikipédia; sem abaixo-assinado nem denúncia datados. Pista por ler: dissertação e artigo HPA (doi 10.6092/issn.2611-0075/19803).
+- **Bairro de São João de Deus (demolição 2002-2008):** só propostas do PCP de 2012-2013 e artigos académicos; sem protesto de moradores da época encontrado. Pistas por ler: tese Sofia Lima (repositorio-aberto.up.pt/bitstream/10216/121583/2/344211.pdf) e «Spaces & Flows» 2011.
+- **Prédio de 13 andares nas Antas:** sem resultado nenhum na pesquisa (rua e bairro não aparecem).
+- **Hortas de Francos (2020):** não reverificado; continua em espera (só um artigo académico citando o Público).
