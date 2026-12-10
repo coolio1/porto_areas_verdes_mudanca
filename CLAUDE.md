@@ -6,7 +6,7 @@
 - `CARTO_BASEMAPS_KEY`: sem chave, os mosaicos CARTO saem com marca de água «API KEY REQUIRED». `carto.py` (`aplicar_chave`/`com_chave`) junta `?key=` aos URLs `basemaps.cartocdn.com`; **todo o gerador de mapa (também os novos) chama `aplicar_chave(html)` antes de gravar**.
 
 ## Estrutura do projecto
-Raiz = site Jekyll/GitHub Pages; detalhe em `docs/estrutura.md`.
+Raiz = site Jekyll/GitHub Pages; detalhe em `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 - **`mapa_unico/` = página única dos mapas (5 temas em separadores)**. Páginas antigas = redirects (`mapa_unico/gerar_stubs.py`): `mapa/` (Sentinel-2 2016-2025), `ndvi_historico/` (Landsat 1947-2024), `interiores/` (verde privado), `1947/` (classificação ortofoto), `animacao/`, `atropelamentos/` (dashboard + DB), `acessibilidade/` (pipeline 2SFCA + conversão).
 - `layers/`, `layers_historico/`: layers partilhados na raiz. `docs/`: planos e specs (fora do Jekyll).
 - `App/` = PWA de sugestões de melhoria da via pública (em arranque, 2026-12-07); regras em `App/CLAUDE.md`.
@@ -126,7 +126,7 @@ Dados e geração:
 
 ## Lições — onde estão
 - Detalhe (50 Espaços, fichas/fotos, mapa único, moldura, design/identidade visual, artigos, PDF da habitação) → `docs/licoes.md`; **ler antes de mexer nesses temas**.
-- Lições técnicas antigas (OBIA 1947, Overpass): fim de `docs/estrutura.md`.
+- Lições técnicas antigas (OBIA 1947, Overpass): fim de `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 
 ## Modelo dos subagentes (pedido do utilizador: poupar custo)
 **`model` explícito em cada chamada** (por herança, os `general-purpose` saem todos em Sonnet):
