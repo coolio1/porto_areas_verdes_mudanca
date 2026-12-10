@@ -11,7 +11,8 @@ ano: 2026
 estado: revertido
 contestacao: "Segundo o Observador (Março de 2023), uma família com fracções no prédio opôs-se à classificação da árvore pedida pelos moradores; o ICNF disse então que o processo não estava concluído."
 criterio: documental
-fotos: []
+fotos:
+  - {papel: antes, ficheiro: antes-2022.jpg, ano: 2022, fonte: "D.R., Observador (legenda: «Em janeiro do ano passado [2022] ... abriram as portas das traseiras para que o público admirasse a alta magnólia pintada de branco»; foto usada na notícia de 15 de Março de 2023)", url: "https://observador.pt/2023/03/15/o-escritor-e-a-magnolia-como-a-classificacao-da-arvore-centenaria-no-porto-se-tornou-polemica/", sha256: 38ff8c81c0f4f05bf9abdcb1270c6c27661bc1ec018deb88e0d2d46c95a45882}
 referencias:
   - titulo: "O escritor e a magnólia. Como a classificação da árvore centenária no Porto se tornou polémica (Observador)"
     url: "https://observador.pt/2023/03/15/o-escritor-e-a-magnolia-como-a-classificacao-da-arvore-centenaria-no-porto-se-tornou-polemica/"
@@ -40,4 +41,4 @@ Em Março de 2023, segundo o Observador, uma família que detém fracções do p
 
 A Lusa noticiou a 7 de Janeiro de 2026, e o Observador e o Viva Porto reproduziram, que um despacho do ICNF, datado de 23 de Dezembro, classificou a árvore como de interesse público, pelo «porte majestoso, antiguidade e perfeito estado de conservação». O despacho fixa uma zona geral de protecção de 15 metros e proíbe o corte do tronco, ramos ou raízes, as escavações e o depósito de materiais nessa zona. O registo público do ICNF lista o exemplar na Rua de São Vicente, em Ramalde.
 
-Não confirmámos o texto do despacho no Diário da República (a página é dinâmica e não a conseguimos ler: a data e o conteúdo vêm da imprensa e do registo do ICNF) nem lemos o Público, o JN e o Porto Canal (acesso recusado). A árvore está num pátio privado e não encontrámos foto livre dela: fica em rascunho, sem par de fotos.
+Não confirmámos o texto do despacho no Diário da República (a página é dinâmica e não a conseguimos ler: a data e o conteúdo vêm da imprensa e do registo do ICNF) nem lemos o Público, o JN e o Porto Canal (acesso recusado). A árvore está num pátio privado, fora do alcance da rua. A foto é de Janeiro de 2022 (Observador, autoria «D.R.»), com a árvore em flor e o pátio aberto ao público. Não encontrámos foto posterior à classificação acessível: falta o «depois».

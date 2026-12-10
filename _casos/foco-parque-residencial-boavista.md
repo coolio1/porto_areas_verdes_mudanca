@@ -11,7 +11,8 @@ ano: 2018
 estado: outro
 contestacao: "Em 2006 um grupo de cidadãos preparou uma petição contra a destruição da sala do cinema Foco no projecto de ampliação do Hotel Tivoli; em 2018, uma petição pública (1905 assinaturas, segundo o processo citado pela Lusa) e cerca de 70 subscritores pediram a classificação do conjunto, por causa de uma intervenção num edifício e da instalação de um hospital privado no antigo hotel; a DGPC arquivou o pedido em 2019."
 criterio: documental
-fotos: []
+fotos:
+  - {papel: antes, ficheiro: antes-2007.jpg, ano: 2007, fonte: "Manuel de Sousa, Wikimedia Commons, CC BY-SA 3.0 (data da ficha do Commons: 22 de Agosto de 2007; categoria «Hotels in Porto»; antigo Hotel Tivoli, ainda com o letreiro no topo)", url: "https://commons.wikimedia.org/wiki/File:Urbanizacao_William_Graham_1_(Porto).JPG", sha256: 7e0be460d67233da35b5e1b4fc6f3a3d446328230b5f1cfb0c663b80c5593c4a}
 referencias:
   - titulo: "Ordem dos Arquitetos defende classificação do Parque Residencial da Boavista no Porto (Lusa, Espaço de Arquitetura)"
     url: "https://espacodearquitetura.com/noticias/ordem-dos-arquitetos-defende-classificacao-do-parque-residencial-da-boavista-no-porto/"
@@ -62,4 +63,4 @@ Em Janeiro de 2018, uma petição pública pediu à Câmara a classificação co
 
 Em Fevereiro de 2019, segundo a Lusa, a DGPC arquivou a classificação do conjunto, por a Direcção Regional de Cultura do Norte a considerar excessiva a nível nacional, mas abriu a classificação da igreja e do centro paroquial e fixou uma zona especial de protecção provisória que abrange o parque residencial. Já em 2012 a Câmara recusara a classificação municipal, por entender que o regulamento do PDM protegia o conjunto.
 
-Não confirmámos o desfecho da sala do cinema (a Wikipédia diz que o hotel fechou em 2008 e que as obras de ampliação «não terão sequer começado»), se o hospital chegou a ser licenciado, nem o estado actual do antigo hotel; não lemos a página da DGPC nem o Diário da República. A fonte de 2006 é um artigo do Público lido no browser. Nada foi demolido, que saibamos: o caso é de classificação pedida e arquivada. Sem par de fotos antes/depois: fica em rascunho.
+Não confirmámos o desfecho da sala do cinema (a Wikipédia diz que o hotel fechou em 2008 e que as obras de ampliação «não terão sequer começado»), se o hospital chegou a ser licenciado, nem o estado actual do antigo hotel; não lemos a página da DGPC nem o Diário da República. A fonte de 2006 é um artigo do Público lido no browser. Nada foi demolido, que saibamos: o caso é de classificação pedida e arquivada. A foto de 2007 (Commons) mostra o edifício do antigo hotel, com o letreiro no topo, e a torre residencial ao fundo. Não encontrámos foto livre do mesmo plano depois de 2018 (nas imagens de rua do Mapillary não conseguimos identificar com segurança o edifício do hotel): falta o «depois».
