@@ -1,8 +1,7 @@
 # GEE Porto — Espaços Verdes e Uso do Solo
 
 ## Credenciais
-- Chaves só no `.env` global (`C:\Users\<nome>\OneDrive\Claude\.env`; inclui `GEE_PROJECT`, `CARTO_BASEMAPS_KEY`, `DGT_USER`, `DGT_PASS`), carregado no topo de `GEE/server.py` e de cada gerador (`load_dotenv(.../'..'/'.env')`). Sem `.env` no projecto; se existir, sobrepõe.
-- `GEE_PROJECT` nunca hardcoded; asset paths em f-strings: `f'projects/{GEE_PROJECT}/assets/...'`.
+- Chaves só no `.env` global: `GEE_PROJECT` (nunca hardcoded; asset paths em f-strings), `CARTO_BASEMAPS_KEY`, `DGT_USER`, `DGT_PASS`; `load_dotenv` em `GEE/server.py` e em cada gerador. Sem `.env` no projecto (se existir, sobrepõe).
 - `CARTO_BASEMAPS_KEY`: sem chave, os mosaicos CARTO saem com marca de água «API KEY REQUIRED». `carto.py` (`aplicar_chave`/`com_chave`) junta `?key=` aos URLs `basemaps.cartocdn.com`; **todo o gerador de mapa (também os novos) chama `aplicar_chave(html)` antes de gravar**.
 
 ## Estrutura do projecto
@@ -13,102 +12,37 @@ Raiz = site Jekyll/GitHub Pages; detalhe em `Obsidian\Claude\Porto Verde\docs\es
 - `assets/js/moldura.js` (menu, abas da Mobilidade, rodapé: única fonte), `nav.py` (atalho que devolve a etiqueta `<script>`), `assets/css/porto-verde.css`, `check_leaflet_init.py`.
 
 ## Estilo único do site (2026-12-03, pedido do utilizador)
-- **Só IBM Plex**: Sans (interface, títulos 700; também títulos de página e dos casos), Serif (texto), Mono (rótulos). Schibsted Grotesk e Literata retiradas. `moldura.js` liga `plex.css` em todas as páginas.
-- **Fundo = mesa `#E6EDEB` (`--pv-mesa`) em todas as páginas**; conteúdo numa «folha» de papel `#FAFAF7` com filete (`main` no `default.html`, `.caso`, `.e50`, folhas de `folha.css`).
-- **Mapa único e atlas também na mesa**: 12 px de mesa e filete à volta do painel+mapa no ecrã grande; ecrã inteiro só no telemóvel. Só a entrada ocupa o ecrã sem mesa.
-- **Páginas `wide` (`main.wide`)**: o `main` não leva papel nem filete; a página desenha a folha (o filete a toda a largura tapava a mesa em 50 Espaços, Artigos, casos).
-- **«Porto Verde» na barra = o logótipo, nunca texto nem alterado**: emblema + palavras em máscara (`inicio/emblema.png` + `wordmark-mascara.png`), como na entrada.
-- **Escala de letra única**: 11,5 px (rótulos mono) / 13 (interface) / 15 (texto secundário) / 17 (texto corrido); títulos acima; **nenhum tamanho entre degraus** (tamanho novo = um destes quatro).
-- **Tinta `#10212C`; cinzentos de texto só `#3E5260` (secundário) e `#56697A` (terciário)**; sem tintas quentes nem `#1B2420`/`#4B6270`.
-- Rodapé único (`.pv-rodape--leitura` em `porto-verde.css`); só o mapa único tem a versão compacta.
-- Botões/selectores: Plex Sans 13 px, 7×12, filete 1 px, activo = tinta cheia.
-- Largura do texto corrido (Sobre 780 px, artigos 1000 px): por decidir.
+- Só IBM Plex; mesa `#E6EDEB` + folha `#FAFAF7`; «Porto Verde» na barra = logótipo, nunca texto; letra 11,5/13/15/17 px, nenhum tamanho intermédio; tinta `#10212C` → `docs/template-pagina.md` §«Estilo único do site» (**ler antes de mexer em CSS ou páginas**).
 
 ## Navegação entre páginas
-- **Menu principal** = barra do site «Herbário»: papel, uma cor por secção, activa cheia, sem preto; igual em TODAS as páginas; `.pv-barra` só em `porto-verde.css`, nenhuma página a reestila. Excepção: a entrada `index.html` já é o menu e fica sem barra (pedidos do utilizador, 2026-12-03).
-- **Menu secundário** = `.menu2` (`assets/css/menu2.css`; ícone de linha + nome, traço de 3 px no activo): 1 só por página, vistas todas à vista, nomes de 1 palavra, nunca 3.º nível. Regra completa: `docs/template-pagina.md`. Página nova → `.menu2`, não inventar menu.
-- Menu, abas e rodapé vêm de `assets/js/moldura.js` em todas as páginas (`docs/navegacao.md`); os geradores só escrevem a etiqueta `<script>` (`nav.get_nav`).
-- Rodapé: «Porto Verde» (nunca o nome pessoal do utilizador) e fontes curtas por página (`FONTES` no JS).
-- Componente global novo (barra, rodapé, fonte) → ver TODOS os tipos de página antes de dar por feito: entrada, mapa único, atlas, folhas (casos, Mobilidade, artigos), texto (Sobre, artigo, caso, ficha 50 Espaços).
+- Barra «Herbário» igual em TODAS as páginas (excepto a entrada, sem barra; pedido do utilizador, 2026-12-03); `.menu2` = 1 por página, nunca 3.º nível; menu, abas, rodapé só em `moldura.js`; rodapé «Porto Verde», nunca o nome pessoal. Componente global novo → ver TODOS os tipos de página (entrada, mapa único, atlas, folhas, texto) antes de dar por feito. Detalhe: `docs/navegacao.md`, `docs/template-pagina.md`.
 
 ## Regras de organização
 - **Cada script gera o seu HTML**; nunca editar HTML gerado à mão.
 - **Layers na raiz, não na pasta do script:** `layers/` (partilhada por `mapa/` e `interiores/`: o verde privado subtrai-se da mesma classificação Sentinel-2), `layers_historico/` (de `ndvi_historico/`). Excepção: `1947/layers/` (só de `1947/`).
 - Ficheiros de teste/debug nunca nas pastas de layers; scripts obsoletos apagam-se (git e disco sincronizados).
 - **`_config.yml` exclude** inclui: `*.py`, docs, .claude, .superpowers, `__pycache__/`, `*.bak`, `*.npy`, `*.npz`.
-- Cada sub-projecto na sua pasta; nunca dados espalhados na raiz.
-- Links no `index.html` apontam para o caminho dentro da pasta (ex: `atropelamentos/dashboard_atropelamentos.html`).
 - **Dados inline, nunca `fetch()`:** GeoJSON embutidos nos HTML gerados (`fetch()` falha em `file://`, onde os mapas se abrem).
 - **Fonte partilhada alterada** (`parques_porto.geojson`, …) → antes, `Grep` de todos os consumidores; depois, actualizar em cadeia e regenerar todos os HTML que a consomem.
 - `.gitignore` adicional deste projecto: `*.db`, `*.npy`, `*.npz`, `*.mp4` (dados GEE + animações). `.db` é gerado por `compilar_dados.py`; não commitar.
 
-## Camadas de verde — definições e dependências
-**Três camadas mutuamente exclusivas**; hierarquia parques > verde pago > verde privado; alterar parques → regenerar as outras.
-1. **Parques e jardins** (`parques_porto.geojson`): verde de acesso público gratuito; fonte autoritativa. Polígonos **só** do PDM (fruição colectiva) ou OSM; **nunca do GEE** (§«Operações em dados geoespaciais»).
-2. **Verde pago ou não usufruível** (`verde_pago.png`): pixels (a) em polígonos PDM das categorias verde de fruição colectiva, lúdico-produtiva, protecção e enquadramento, ou associada a equipamento — **excluindo** frente atlântica e ribeirinha; (b) verdes no Sentinel-2; (c) **fora** de qualquer parque/jardim.
-3. **Verde privado** (`interior_subsistente.png`): pixels verdes no Sentinel-2 que **não** são parques/jardins, **nem** verde pago, **nem** estradas (logradouros, quarteirões, quintas privadas).
-
-## Acessibilidade — pipeline de regeneração
-`acessibilidade/` usa PNGs em cache em `acessibilidade/layers/`. **Ao alterar parques** (adicionar, remover, editar geometria):
-1. Editar `parques_porto.geojson` (polígonos PDM ou OSM; ficheiro grande → por script, §«Operações em dados geoespaciais»).
-2. **Apagar os PNGs em cache** dependentes: `layers/verde_publico.png`, `layers/verde_pago.png`, `layers/acessibilidade_2sfca.png`, `layers/proximidade_300m.png`, `layers/kernel_300.npy`, `layers/reach_300.npy`.
-3. `python acessibilidade_verde.py` (só regenera PNGs que não existam).
-4. **Depois**: regenerar o verde privado (abaixo).
-
-Só HTML (PNGs em cache intactos, ~2 s): `acessibilidade/regenerar_html.py` e `regenerar_conversao_html.py`; detalhe em `docs/fluxo-rapido-regeneracao.md`.
-
-## Verde privado — pipeline de regeneração
-`interiores/interiores_quarteiroes.py` (Sentinel-2 → subtrai parques e verde pago → máscara de estradas OSM → vectorização). Sem GEE: apagar `layers/interior_subsistente.png` e `layers/interior_perdido.png` e correr o script a partir da raiz. Passos completos e alternativa rápida: `docs/pipeline-verde-privado.md`.
+## Camadas de verde e regeneração
+- 3 camadas mutuamente exclusivas; hierarquia parques > verde pago > verde privado; alterar parques → regenerar as outras. Polígonos de parques só do PDM ou OSM. Definições (critérios PDM/Sentinel-2/estradas): `docs/pipeline-verde-privado.md` §Camadas.
+- Alterar parques → apagar os PNGs em cache dependentes, correr `acessibilidade_verde.py`, depois regenerar o verde privado: lista exacta de PNGs e comandos em `docs/fluxo-rapido-regeneracao.md` e `docs/pipeline-verde-privado.md` (**ler antes de alterar parques**).
 
 ## Regra 3-30-300 (`regra_303030/`; tema `regra` do mapa único)
-- Unidade = edifício OSM (42 104). Dados pesados em `S:\3 30 300\dados` (`PV_REGRA_DADOS`); venv `%LOCALAPPDATA%\PortoVerde\venv` (`requirements.txt`); `pip` fora do venv ≠.
-- Ordem: `obter_pbf.py` (Geofabrik→edifícios+rede) → `obter_lidar.py` (DGT, `DGT_USER/DGT_PASS`) → `rede300.py` («300») → `copa.py` (nDSM, folhas más) → `arvores.py` → `vista3.py` («3») → `copa500.py` («30») → `numeros.py` (tabela em `docs/regra_303030_numeros.md`) → `populacao.py` (GHS-POP calibrado ao Censos 2021) → `mapa_png.py` (máscaras em `regra_303030/layers/`) → `mapa_unico.py` (`dados/regra.js`).
-- Folha LiDAR má = datas MDS/MDT >30 d **e** >2 % nDSM<−1 m disperso; mancha negativa contínua ≥10 000 px = água, não erro.
-- Serralves e espaços vedados contam como parque (decisão do utilizador, 2026-11-17).
-- Validação (2026-11-18): 150 edifícios lidos na ortofoto DGT por IA, sem o utilizador; `docs/regra_303030_validacao.md`.
-- Atribuição ODbL (OSM) obrigatória na fonte do tema.
-- Testes: `pytest regra_303030/tests` (venv) + `python mapa_unico/tests/pw_regra.py`.
+- Serralves e espaços vedados contam como parque (decisão do utilizador, 2026-11-17). Atribuição ODbL (OSM) obrigatória na fonte do tema. Dados em `S:\3 30 300\dados`; `pip` fora do venv ≠. Pipeline, LiDAR, validação, testes: `regra_303030/CLAUDE.md` (**ler antes de mexer**).
 
 ## Atlas das árvores (`/arvores/`; `arvores_atlas/`)
-Página própria (réplica adaptada de «A forest in the grid», Barcelona), à parte do mapa único (pedido do utilizador, 2026-12-02).
-
-Desenho (aprovado 2026-12-03; pedidos do utilizador de 2026-12-03, salvo outra data):
-- **Vista única, sem scroll de narrativa**: painel à esquerda; mapa (canvas ou tabela HTML) sempre visível à direita.
-- **Só 2 níveis**: barra do site + `.menu2` com 9 vistas à vista (`--n:3`), nomes de 1 palavra: Espécies, Idades, Sombra, Calor, Plantar, Freguesias, Escolas, Classificadas, Casos. Sem vista «Árvores» (o total está no canto do mapa); o atlas abre em Espécies.
-- Cada vista = 1 `.parte` com 1 `.passo` no `template.html` (`data-id` = âncora `#sombra`). «Fontes e método» = botão pequeno no rodapé do painel (9.ª secção, fora do menu).
-- **Sem ícones de copa, sem fotos, sem pontos/«Seguinte», sem selectores sobre o mapa, sem a ideia das «pragas».**
-- **Mapa da vista Espécies colorido por género (sem filtro).** Regra geral: mapa de pontos com categoria (género, espécie, idade) → colorir por categoria por defeito; verde único só como fundo ou com filtro activo.
-- **Género, espécie e «Invasoras» = um só filtro** na vista Espécies (pesquisa + réguas dos 8 géneros + atalhos de 8 espécies), com ficha automática (freguesia dominante, % junto a rua, % ≤10 anos vs total; calculada no JS). Idade: vista Idades (histograma). Tira «Filtros» sob o menu mostra os activos; valem em todas as vistas de mapa.
-- Os 3 achados saem do Python (`ach_*`, `nov_max_*`) e estão em Espécies, Idades e Freguesias.
-- Leigo, termos explicados; ruas OSM esbatidas. Sem prancha de plantações/abates nem abrigos (sem séries temporais).
-- Tipografia = gramática «folha» (`docs/template-pagina.md`; **regra para toda a página nova de dados/mapa**): Plex conforme «Estilo único»; itálico só em nomes científicos e na 2.ª parte do título (a verde, em `<em>`); `hyphens:none`; fontes vêm de `moldura.js` com `data-menu="barra"`; filetes de 1 px, cantos rectos, palco `#E9EEEE`.
-
-Dados e geração:
-- Fluxo: `python arvores_atlas/gerar_dados.py` (venv; descarrega CSV CMP e ruas Overpass se faltarem; ~40 s) → `python arvores_atlas/gerar_arvores.py` → `arvores/index.html` (nunca editar à mão; números do texto saem de `{{chave}}` em `template.html`).
-- Testes: `pytest arvores_atlas/tests` (venv) + `python arvores_atlas/tests/pw_atlas.py` (Playwright em `file://`: filtros, 8 vistas, Fontes, 375 px e 1440 px).
-- `saida/extras.json` (`gerar_extras.py`, junto em `gerar_arvores.juntar_extras`) alimenta: tabela de Freguesias (copa LiDAR, árvores novas 0-10 anos), vista Escolas (escolas/hospitais a 50 m; raio escolha nossa; OSM incompleto nas creches), lista de casos (`/casos/<slug>/`). Análise 30-20-10 (família sem fonte, não calculada): nos dados, sem vista.
-- Rede prioritária do Plano (fig. 68, p. 129) e ruas arborizáveis: só figura, a CMP não publica geometria; **não desenhar** (traçar a figura = inventar geometria).
-- Entrada do site (`index.html`): figura e cartão «Árvores» alimentados por `_data/inicio_arvores.json` e `assets/images/inicio/mapa-arvores.png` (`gerar_inicio_arvores.py`; gravação directa falha → `PV_SAIDA=<scratchpad>` e `cp`).
-- Dados CMP (1 Out 2026): 71 622 árvores no concelho; só **classe de idade** (não há ano de plantação); sem freguesia nem rua (junção espacial).
-- Plano de Arborização (CMP 2025, Downloads): só números de 2021 e árvores de rua; **nunca somar nem comparar directamente** com o inventário (memória `project_tema_arvores`). Sem meta de 15 %/espécie no Plano.
-- Invasoras: anexo II do DL 92/2019 (só as sem asterisco; `INVASORAS_DL92` em `gerar_dados.py`; 13 nomes, 3 553 árvores). Eucalipto-comum: o Plano chama-lhe invasora mas não consta do anexo (2019); não contar. Lei 25/2023 (lida no DR, 2026-12-02) só mexe nos peixes: plantas inalteradas.
-- Autóctone/alóctone: sem fonte, não classificar.
-- Ruas com árvore: 7 m → 15,3 %, 10 m → 30,8 %, 15 m → 43,4 % (`PV_RAIO_RUA`); escolher o raio pelo resultado do Plano = afinar ao alvo.
-- **Vista «Calor» (2026-12-04, pedido do utilizador):** temperatura de superfície de verão (Landsat 8/9, mediana Jun-Set 2019-2025, GEE só raster) × copa LiDAR em células de 90 m; copa repartida em «parques e ruas» (parques + ruas OSM a 7 m) e «fora de parques e ruas» (não separa privado de público). `python arvores_atlas/obter_lst.py` (Python do sistema, tem `ee`) → `dados/lst_verao.tif`; `gerar_calor.py` (venv) → `saida/calor.json`. Mostrar sempre «por zona, não por rua» e «associação, não prova»; copa fora de parques e ruas ≈ sem efeito depois de descontar o edificado.
-- **Vista «Plantar» (2026-12-04, pedido do utilizador):** as 18 ruas que o texto do Plano nomeia (p. 117 e cap. 6, ruas-protótipo) com a copa e o calor de hoje; nomes do texto, geometria do OSM por nome exacto (`gerar_plano.py` → `saida/plano.json`; precisa do `S:\`). O Plano diz «troços» sem os delimitar: mede-se a rua inteira, dizê-lo sempre.
-- **Fotos nas fichas das classificadas (2026-12-04, pedido do utilizador; «uma foto por árvore»):** Mapillary (CC BY-SA 4.0, `MAPILLARY_TOKEN`), `python -X utf8 arvores_atlas/obter_fotos.py` (Python do sistema) → `arvores/fotos/<id>.jpg` + `saida/fotos.json`. Critério 8-25 m e ≤ 15° (com 4-30 m e 30° só ~metade mostrava a árvore); 2.ª camada, 4-30 m e ≤ 30°, marcada «aprox» na ficha. 139 de 238 têm foto, 66 certas; crédito na ficha e nas Fontes. Rever uma amostra a olho antes de gravar.
+- Página própria, à parte do mapa único (pedido do utilizador, 2026-12-02); desenho, dados, Calor, Plantar, fotos: `arvores_atlas/CLAUDE.md` (**ler antes de mexer**). `arvores/index.html` nunca à mão.
+- NUNCA: somar/comparar o Plano de Arborização com o inventário CMP; desenhar a rede prioritária ou ruas arborizáveis (a CMP não publica geometria); classificar autóctone/alóctone (sem fonte); contar eucalipto-comum como invasora (fora do anexo II do DL 92/2019).
 
 ## Validação
-- Script alterado → no mínimo `python -m py_compile <script>.py`.
-- Scripts GEE dependem de autenticação: `ee.Initialize()` a falhar não é bug do código.
-- Mapas HTML gerados têm de abrir no browser e mostrar as layers.
+- Mapas HTML gerados têm de abrir no browser e mostrar as layers; `ee.Initialize()` a falhar (autenticação) não é bug do código.
 
 ## Entrada e artigos (`_posts/`)
 - Criação de artigos: skill `porto-verde-posts`.
-- **Lista `/artigos/` (maquete A «Índice»):** `artigos/index.html` + `assets/css/artigos.css` + `assets/js/artigos.js`; o filtro usa o campo `tema:` de cada artigo (chave `temas:` no front matter da página; artigo sem tema aparece na lista mas sem filtro).
-- **Entrada (`index.html`, maquete P2b «Palco e régua»):** estilo `assets/css/inicio.css` (tudo sob `.inicio`), comportamento `assets/js/inicio.js`, imagens `assets/images/inicio/`; temas e fontes no front matter; contagens só de Liquid/dados.
-- Rede dos autocarros na entrada: `python gerar_inicio.py` → `_data/inicio_autocarros.json` (lê `Mobilidade/autocarros.html` e `analise.html`; `gerar_autocarros.py` e `gerar_analise.py` chamam-no no fim quando gravam a página publicada; `test_inicio.py` acusa dados velhos).
-- Mapas de fundo da entrada: `gerar_inicio_mapas.py` (só do repo, água do OSM; difere ~2 % dos PNG publicados → gerar para outra pasta e comparar antes de substituir).
+- Entrada, lista `/artigos/`, rede dos autocarros e mapas de fundo (ficheiros, geradores, maquetes P2b/A «Índice»): `docs/licoes.md` §«Entrada e artigos» (**ler antes de mexer**); `test_inicio.py` acusa dados velhos.
 - **Método do Histórico mudou** (`ndvi_historico.py`, `porto_stats.py`) → `Grep` dos valores antigos em `_posts/` e `animacao/` e corrigir (o artigo `_posts/2026-03-21-mudanca-verde-porto-1947-2025.md` e a animação repetem números do Histórico e do Sentinel-2).
 - **Nunca inventar referências**: verificar online autores, anos e títulos antes de citar.
 - **Artigos com textos enviados a entidades (caso Aurifícia):** nunca publicar o original nem dados pessoais/referências de notificações; `docs/artigos-textos-entidades.md`.
@@ -129,18 +63,13 @@ Dados e geração:
 - Lições técnicas antigas (OBIA 1947, Overpass): fim de `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 
 ## Modelo dos subagentes (pedido do utilizador: poupar custo)
-**`model` explícito em cada chamada** (por herança, os `general-purpose` saem todos em Sonnet):
-- `haiku`: inventariar ficheiros ou estudos, verificar online se um documento existe/está acessível, triar pastas («online ou não»), explorar páginas, localizar fotos candidatas, contar ou comparar listas.
-- `sonnet`: pesquisa com raciocínio (ordenamento, PDM, biodiversidade, fichas GAMP), síntese e redacção, decisão de classificação com critério (ex.: ciclo dos PGRH).
-- Nunca Haiku para citar autores, anos ou referências. Lote de Haiku com erros → repetir em `sonnet` e anotar aqui o tipo de tarefa.
+- `model` explícito em cada chamada (herança = Sonnet). Nunca Haiku para citar autores, anos ou referências; lote de Haiku com erros → repetir em `sonnet`. Tarefas por modelo: memory/feedback_modelo_subagentes.md.
 
 ## Jekyll
-Skill `/jekyll`. Config: `url: https://portoverde.pt`, `baseurl: ""`; imagens via `{{ site.baseurl }}/assets/...`.
-- **`exclude` do `_config.yml` casa por prefixo:** `Mobilidade/analise` escondeu `Mobilidade/analise.html` (404 com o build «built»). Pasta com o mesmo começo que uma página → escrever `"pasta/*"`.
-- Página nova → abrir o URL real; nunca dar por publicada só com o build verde.
+Skill `/jekyll` (config, `exclude` casa por prefixo → `"pasta/*"`, abrir o URL real antes de dar por publicada).
 
 ## Chat «Perguntar» (apagado)
-Página `chat/`, código do Worker e infra-estrutura na Cloudflare (Worker, AI Search, Turnstile) apagados. Registo e motivo: `Fontes\Habitacao\CLAUDE.md`. Não voltar a propor um chat sem decisão do utilizador.
+Não voltar a propor um chat sem decisão do utilizador. Registo e motivo: `Fontes\Habitacao\CLAUDE.md`; memory/project_chat_habitacao_descontinuado.md.
 
 ## Mobilidade (`Mobilidade/`)
 Autocarros e atropelamentos: método, geração, `.gitignore`, modo «Agora», Análise, Propostas → `docs/mobilidade.md` (ler antes de mexer em `Mobilidade/`). `dashboard_atropelamentos.html` publicado ≠ gerador `mapa_dashboard.py`: não regenerar sem comparar.

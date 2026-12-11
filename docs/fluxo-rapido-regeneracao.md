@@ -30,3 +30,10 @@ python acessibilidade/analise_conversao_verde.py     # ~1-2 min (proximidade + H
 ```
 
 **Arquitectura:** GeoJSONs são lidos do disco e embutidos inline nos templates HTML (nunca `fetch()` — bloqueia em `file://`). Scripts rápidos regeneram HTML sem recalcular PNGs. Se faltarem PNGs em cache, o utilizador avisa-se e deve correr acessibilidade_verde.py ou analise_conversao_verde.py.
+
+## Ao alterar parques — regeneração do cache de PNGs
+`acessibilidade/` usa PNGs em cache em `acessibilidade/layers/`. **Ao alterar parques** (adicionar, remover, editar geometria):
+1. Editar `parques_porto.geojson` (polígonos PDM ou OSM; ficheiro grande → por script, §«Operações em dados geoespaciais»).
+2. **Apagar os PNGs em cache** dependentes: `layers/verde_publico.png`, `layers/verde_pago.png`, `layers/acessibilidade_2sfca.png`, `layers/proximidade_300m.png`, `layers/kernel_300.npy`, `layers/reach_300.npy`.
+3. `python acessibilidade_verde.py` (só regenera PNGs que não existam).
+4. **Depois**: regenerar o verde privado (abaixo).

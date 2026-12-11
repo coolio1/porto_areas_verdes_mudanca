@@ -23,3 +23,16 @@ Todas as páginas de leitura e dados partilham o mesmo topo; mudar em `assets/cs
 - Todas as vistas da página à vista no `.menu2`, lado a lado, **nomes de 1 palavra** (sem frases como «o que se planta»); «Fontes» nunca é vista: linha pequena no rodapé do painel.
 - Marcação: `<nav class="menu2" style="--n:4"><a class="on" style="--c:#0B5232"><svg …/>Nome</a>…</nav>` (ou `<button aria-pressed="true">`); `--n` = colunas por linha (máx. 2 linhas), `--c` = cor-guia (as `--g-*` do mapa único).
 - **Página de mapa com painel** (atlas das árvores): barra do site + painel à esquerda (`.menu2` no topo, texto da vista, linha de fontes no fim) + palco do mapa à direita; um painel, um menu.
+
+## Estilo único do site (2026-12-03, pedido do utilizador)
+**Ler antes de mexer em CSS ou páginas.**
+- **Só IBM Plex**: Sans (interface, títulos 700; também títulos de página e dos casos), Serif (texto), Mono (rótulos). Schibsted Grotesk e Literata retiradas. `moldura.js` liga `plex.css` em todas as páginas.
+- **Fundo = mesa `#E6EDEB` (`--pv-mesa`) em todas as páginas**; conteúdo numa «folha» de papel `#FAFAF7` com filete (`main` no `default.html`, `.caso`, `.e50`, folhas de `folha.css`).
+- **Mapa único e atlas também na mesa**: 12 px de mesa e filete à volta do painel+mapa no ecrã grande; ecrã inteiro só no telemóvel. Só a entrada ocupa o ecrã sem mesa.
+- **Páginas `wide` (`main.wide`)**: o `main` não leva papel nem filete; a página desenha a folha (o filete a toda a largura tapava a mesa em 50 Espaços, Artigos, casos).
+- **«Porto Verde» na barra = o logótipo, nunca texto nem alterado**: emblema + palavras em máscara (`assets/images/inicio/emblema.png` + `wordmark-mascara.png`), como na entrada.
+- **Escala de letra única**: 11,5 px (rótulos mono) / 13 (interface) / 15 (texto secundário) / 17 (texto corrido); títulos acima; **nenhum tamanho entre degraus** (tamanho novo = um destes quatro).
+- **Tinta `#10212C`; cinzentos de texto só `#3E5260` (secundário) e `#56697A` (terciário)**; sem tintas quentes nem `#1B2420`/`#4B6270`.
+- Rodapé único (`.pv-rodape--leitura` em `porto-verde.css`); só o mapa único tem a versão compacta.
+- Botões/selectores: Plex Sans 13 px, 7×12, filete 1 px, activo = tinta cheia.
+- Largura do texto corrido (Sobre 780 px, artigos 1000 px): por decidir.
