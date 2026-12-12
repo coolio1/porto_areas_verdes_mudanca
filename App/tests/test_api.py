@@ -38,7 +38,7 @@ def jpg(com_exif=True, tam=(1200, 800)):
     return b.getvalue()
 
 
-DADOS = dict(lat="41.1488", lng="-8.6064", pol="p", tipo="buraco", texto="Buraco fundo no passeio")
+DADOS = dict(lat="41.1488", lng="-8.6064", pol="p", tipo="estreito", texto="Buraco fundo no passeio")
 
 
 def enviar(c, **kw):
@@ -50,7 +50,7 @@ def test_criar_e_listar(cli):
     r = enviar(cli)
     assert r.status_code == 201 and r.json()["token"]
     ls = cli.get("/api/contributos").json()
-    assert len(ls) == 1 and ls[0]["tipo"] == "buraco" and ls[0]["foto"].endswith(".jpg")
+    assert len(ls) == 1 and ls[0]["tipo"] == "estreito" and ls[0]["foto"].endswith(".jpg")
     assert "token" not in ls[0] and "disp" not in ls[0]
     assert cli.get(ls[0]["foto"]).status_code == 200
 
@@ -69,7 +69,8 @@ def test_fora_do_porto(cli):
 
 def test_validacao(cli):
     assert enviar(cli, tipo="inexistente").status_code == 422
-    assert enviar(cli, pol="i", tipo="buraco").status_code == 422
+    assert enviar(cli, pol="i", tipo="estreito").status_code == 422
+    assert enviar(cli, pol="p", tipo="buraco").status_code == 422  # a CMP trata buracos: ReportaPorto
     assert enviar(cli, texto="ab").status_code == 422
     r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.jpg", b"nao sou imagem", "image/jpeg")})
     assert r.status_code == 415

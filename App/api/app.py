@@ -33,7 +33,7 @@ REVISAO = __import__("os").environ.get("PV_REVISAO", "1") != "0"  # novas fotos 
 ADMIN_TOKEN = __import__("os").environ.get("ADMIN_TOKEN", "")  # sem ele, os pontos de revisão ficam desligados
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
-TIPOS = {"p": {"estreito", "obstaculo", "buraco", "semaforo", "faltapass", "outrop"},
+TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
          "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira"}}
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 

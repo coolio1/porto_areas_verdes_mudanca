@@ -21,7 +21,7 @@ try:
         nav = p.chromium.launch(channel="msedge")
         pg = nav.new_context(user_agent="pw-rev", viewport={"width": 375, "height": 812}).new_page()
         erros = []; pg.on("pageerror", lambda e: erros.append(str(e)))
-        r = pg.request.post(URL + "api/contributos", multipart={"lat": "41.1488", "lng": "-8.6064", "pol": "p", "tipo": "buraco",
+        r = pg.request.post(URL + "api/contributos", multipart={"lat": "41.1488", "lng": "-8.6064", "pol": "p", "tipo": "estreito",
                             "texto": "Buraco fundo no passeio", "foto": {"name": "f.jpg", "mimeType": "image/jpeg", "buffer": b.getvalue()}})
         assert r.status == 201, r.status
         assert pg.request.get(URL + "api/contributos").json() == []  # na fila: invisível
