@@ -85,6 +85,9 @@ def ligar() -> sqlite3.Connection:
     if "rua" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
         c.execute("ALTER TABLE contributos ADD COLUMN rua TEXT")
         c.commit()
+    if "ia" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
+        c.execute("ALTER TABLE contributos ADD COLUMN ia INTEGER")  # redesenho público: NULL = não há, 0 = na fila de revisão, 1 = no mapa
+        c.commit()
     return c
 
 
@@ -149,7 +152,8 @@ def limite(c, disp: str, tipo: str, hora: int, dia: int):
 
 def publico(r: sqlite3.Row) -> dict:
     return {"id": r["id"], "criado": r["criado"], "lat": r["lat"], "lng": r["lng"], "pol": r["pol"], "tipo": r["tipo"],
-            "texto": r["texto"], "rua": r["rua"], "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg"}
+            "texto": r["texto"], "rua": r["rua"], "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
+            "ia": f"/ia-pub/{r['id']}.jpg" if r["ia"] == 1 else None}
 
 
 @asynccontextmanager
@@ -260,6 +264,8 @@ def retirar(i: int, token: str = Form(...)):
         c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
         (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
         (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
+        (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
+        c.execute("UPDATE contributos SET ia=NULL WHERE id=?", (i,))
         c.commit()
         return {"ok": True}
     finally:
@@ -277,8 +283,11 @@ def fila(req: Request):
     _admin(req)
     c = ligar()
     try:
-        return [{"id": r["id"], "texto": r["texto"], "foto": f"/api/admin/foto/{r['id']}.jpg"}
-                for r in c.execute("SELECT id, texto FROM contributos WHERE revisto=0 AND estado='publicado' ORDER BY criado")]
+        fotos = [{"id": r["id"], "alvo": "foto", "texto": r["texto"], "foto": f"/api/admin/foto/{r['id']}.jpg"}
+                 for r in c.execute("SELECT id, texto FROM contributos WHERE revisto=0 AND estado='publicado' ORDER BY criado")]
+        ias = [{"id": r["id"], "alvo": "ia", "texto": "REDESENHO IA · " + r["texto"], "foto": f"/api/admin/ia/{r['id']}.jpg"}
+               for r in c.execute("SELECT id, texto FROM contributos WHERE ia=0 AND estado='publicado' ORDER BY criado")]
+        return fotos + ias
     finally:
         c.close()
 
@@ -290,6 +299,47 @@ def admin_foto(i: int, req: Request):
     if not f.exists():
         raise HTTPException(404, "Não encontrada")
     return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/admin/ia/{i}.jpg")
+def admin_ia(i: int, req: Request):
+    _admin(req)
+    f = DADOS / "iapub" / f"{i}.jpg"
+    if not f.exists():
+        raise HTTPException(404, "Não encontrada")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/admin/ia/{i}/{acao}")
+def decidir_ia(i: int, acao: str, req: Request):
+    _admin(req)
+    if acao not in ("aprovar", "rejeitar"):
+        raise HTTPException(404, "Ação desconhecida")
+    c = ligar()
+    try:
+        if acao == "aprovar":
+            c.execute("UPDATE contributos SET ia=1 WHERE id=? AND ia=0 AND estado='publicado'", (i,))
+        else:
+            c.execute("UPDATE contributos SET ia=NULL WHERE id=? AND ia=0", (i,))
+            (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
+        c.commit()
+        return {"ok": True}
+    finally:
+        c.close()
+
+
+@app.get("/ia-pub/{i}.jpg")
+def ia_publica(i: int):
+    c = ligar()
+    try:
+        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1 AND ia=1", (i,)).fetchone():
+            raise HTTPException(404, "Não encontrada")
+    finally:
+        c.close()
+    f = DADOS / "iapub" / f"{i}.jpg"
+    if not f.exists():
+        raise HTTPException(404, "Não encontrada")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=600"})
 
 
 @app.post("/api/admin/{i}/{acao}")
@@ -305,6 +355,8 @@ def decidir(i: int, acao: str, req: Request):
             c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
             (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
             (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
+            (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
+            c.execute("UPDATE contributos SET ia=NULL WHERE id=?", (i,))
         c.commit()
         return {"ok": True}
     finally:
@@ -377,10 +429,17 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "redesenho", i, int(time.time())))
         c.commit()
         im = Image.open(io.BytesIO(png)); im.load()
-        # A imagem gerada parte do original (pode ter caras/matrículas): só o autor a vê, por URL não adivinhável; nunca entra no mapa público.
+        # A imagem gerada parte do original (pode ter caras/matrículas): o autor vê-a por URL não adivinhável; vai ao mapa só se o detector não achar nada, senão fica na fila.
         nome = f"{i}_{secrets.token_hex(8)}.jpg"
-        rotular_ia(im).save(DADOS / "ia" / nome, "JPEG", quality=88)
-        return {"url": f"/ia/{nome}", "fornecedor": forn}
+        det = privacidade.detectar(im)  # a imagem gerada parte do original: confirma que não tem caras nem matrículas
+        limpa = not det["falhou"] and det["caras"] == 0 and det["matriculas"] == 0
+        rot = rotular_ia(im)
+        rot.save(DADOS / "ia" / nome, "JPEG", quality=88)
+        (DADOS / "iapub").mkdir(exist_ok=True)
+        rot.save(DADOS / "iapub" / f"{i}.jpg", "JPEG", quality=88)
+        c.execute("UPDATE contributos SET ia=? WHERE id=?", (1 if limpa else 0, i))  # limpa → no mapa; dúvida → fila de revisão
+        c.commit()
+        return {"url": f"/ia/{nome}", "fornecedor": forn, "publicada": limpa}
     finally:
         c.close()
 

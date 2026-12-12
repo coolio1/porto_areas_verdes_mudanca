@@ -141,6 +141,39 @@ def test_redesenho_so_pelo_autor_e_com_rotulo(cli, monkeypatch):
     assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 429  # 1 por dia
 
 
+def test_redesenho_limpo_vai_logo_para_o_mapa(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    ok = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
+    assert ok["publicada"] is True
+    ls = cli.get("/api/contributos").json()
+    assert ls[0]["ia"] == f"/ia-pub/{r['id']}.jpg"
+    im = Image.open(io.BytesIO(cli.get(ls[0]["ia"]).content))
+    assert im.getpixel((im.width // 2, im.height - 3))[0] < 80  # rótulo «GERADO POR IA» também na cópia pública
+
+
+def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    monkeypatch.setattr(cli.A.privacidade, "detectar", lambda im: {"caras": 1, "matriculas": 0, "falhou": False})
+    ok = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
+    assert ok["publicada"] is False
+    assert cli.get("/api/contributos").json()[0]["ia"] is None and cli.get(f"/ia-pub/{r['id']}.jpg").status_code == 404
+    h = {"x-admin": "segredo-teste"}
+    fila = cli.get("/api/admin/fila", headers=h).json()
+    assert [(x["id"], x["alvo"]) for x in fila] == [(r["id"], "ia")] and cli.get(fila[0]["foto"], headers=h).status_code == 200
+    assert cli.post(f"/api/admin/ia/{r['id']}/aprovar").status_code == 403  # sem código
+    assert cli.post(f"/api/admin/ia/{r['id']}/aprovar", headers=h).status_code == 200
+    assert cli.get(f"/ia-pub/{r['id']}.jpg").status_code == 200 and cli.get("/api/admin/fila", headers=h).json() == []
+    # falha do detector = dúvida: fila; rejeitar apaga só o redesenho e o contributo continua
+    monkeypatch.setattr(cli.A.privacidade, "detectar", lambda im: {"caras": 0, "matriculas": 0, "falhou": True})
+    with cli.A.ligar() as c:
+        c.execute("DELETE FROM acoes"); c.commit()
+    assert cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()["publicada"] is False
+    assert cli.post(f"/api/admin/ia/{r['id']}/rejeitar", headers=h).status_code == 200
+    assert cli.get(f"/ia-pub/{r['id']}.jpg").status_code == 404 and len(cli.get("/api/contributos").json()) == 1
+
+
 def test_redesenho_tecto_mensal(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     monkeypatch.setattr(cli.A, "IA_TECTO_USD", 0.05)  # menos que o pior custo (0,068)

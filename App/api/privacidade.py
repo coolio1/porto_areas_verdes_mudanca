@@ -75,6 +75,16 @@ def _cobrir(im: Image.Image, caixa, margem: float):
     im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(r)).filter(ImageFilter.GaussianBlur(r)), box)
 
 
+def detectar(im: Image.Image) -> dict:
+    """Só detecta (não altera a imagem): {'caras', 'matriculas', 'falhou'}. Falha do detector → falhou=True (quem chama trata como dúvida)."""
+    im = im.convert("RGB")
+    im.thumbnail((LADO, LADO))
+    try:
+        return {"caras": len(_caras(im)), "matriculas": len(_matriculas(im)), "falhou": False}
+    except Exception:
+        return {"caras": 0, "matriculas": 0, "falhou": True}
+
+
 def esbater(im: Image.Image) -> tuple[Image.Image, dict]:
     im = im.convert("RGB")
     im.thumbnail((LADO, LADO))

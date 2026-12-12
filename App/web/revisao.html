@@ -12,7 +12,7 @@ button{cursor:pointer;font-weight:700}.ok{background:var(--verde);color:var(--pa
 .acoes{display:flex;gap:8px;margin-top:8px}.acoes button{flex:1}#aviso{color:var(--prob)}
 </style></head><body><main>
 <h1>Fila de revisão</h1>
-<p>Confirme que nenhuma cara nem matrícula se reconhece na imagem. Aprovar publica no mapa; rejeitar apaga a foto.</p>
+<p>Confirme que nenhuma cara nem matrícula se reconhece na imagem. Aprovar publica no mapa; rejeitar apaga a foto. Os itens «REDESENHO IA» são imagens geradas em que o filtro viu uma cara ou matrícula, ou falhou; rejeitar retira só o redesenho.</p>
 <form id="f" style="display:flex;gap:8px;margin:10px 0"><input id="t" type="password" placeholder="Código de revisor" autocomplete="off" style="flex:1"><button class="ok">Entrar</button></form>
 <p id="aviso"></p><div id="lista"></div>
 <script>
@@ -34,7 +34,7 @@ async function carregar(){
     const a=document.createElement('div');a.className='acoes';
     for(const [n,c,k] of [['Aprovar','ok','aprovar'],['Rejeitar','no','rejeitar']]){
       const b=document.createElement('button');b.className=c;b.textContent=n;
-      b.onclick=async()=>{b.disabled=true;await fetch(API+'api/admin/'+it.id+'/'+k,{method:'POST',headers:H()});d.remove()};
+      b.onclick=async()=>{b.disabled=true;await fetch(API+'api/admin/'+(it.alvo==='ia'?'ia/':'')+it.id+'/'+k,{method:'POST',headers:H()});d.remove()};
       a.append(b)}
     d.append(im,tx,a);$('lista').append(d)}
 }
