@@ -1,6 +1,6 @@
 # App — sugestões de melhoria da via pública (Porto)
 
-Estado (2026-12-08): MVP a funcionar em localhost (API + PWA + redesenho IA real com MAI/NB2; filtro de caras (YuNet) ligado + fila de revisão). Entrevista de arranque fechada. Decisões e estudos: memória `project_app_sugestoes_arranque.md` (**ler antes de mexer**).
+Estado (2026-12-08): MVP a funcionar em localhost (API + PWA + redesenho IA real com MAI/NB2; filtro de caras (YuNet) ligado + fila de revisão). Entrevista de arranque fechada. Decisões e estudos: nota Obsidian `Claude\Porto Verde.md`, secção «App de sugestões» (**ler antes de mexer**).
 
 - **PWA** no site Porto Verde (não app de loja); código-fonte em `App/`, publicado em `sugerir/` (evita colisão `App/` vs `app/` no Windows); repositório do Porto Verde. Nome: «Porto Verde». Só o concelho do Porto (CAOP 1312) no arranque.
 - Pedido = foto + local (GPS ou pino) + voz ou texto + tipo (sugerido pela IA, 1 toque) + problema/ideia. Anónimo, limite por dispositivo.
