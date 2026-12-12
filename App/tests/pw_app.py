@@ -35,7 +35,10 @@ try:
             pg.get_by_text("Confirmar local").click()
             pg.fill("textarea", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
             pg.get_by_text("Continuar").click()
-            pg.get_by_role("button", name="Ideia", exact=True).click(); pg.get_by_role("button", name="Árvores", exact=True).click()
+            assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # «Problema» liga ao ReportaPorto
+            pg.get_by_role("button", name="Ideia", exact=True).click()
+            assert pg.locator(".avisocmp").count() == 0  # «Ideia» não tem o aviso
+            pg.get_by_role("button", name="Árvores", exact=True).click()
             pg.get_by_text("Enviar para o mapa").click()
             pg.wait_for_selector("text=Contributo enviado", timeout=15000)
             assert "Guarde este código" in pg.inner_text("body")
