@@ -1,6 +1,8 @@
 import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from carto import aplicar_chave
 from nav import get_nav
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'acessibilidade'))
+from acessibilidade_gee import getS2col
 import ee
 import requests
 import os
@@ -26,31 +28,15 @@ municipiosPorto = municipios.filterBounds(porto)
 
 BANDS = ['B3', 'B4', 'B8', 'B11', 'SCL']
 
-def getS2col(start, end):
-    """Retorna colecao processada (sem reduzir)."""
-    s2 = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-        .filterBounds(porto).filterDate(start, end)
-        .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 30))
-        .select(BANDS))
-    def process(img):
-        scl = img.select('SCL')
-        clear = scl.eq(4).Or(scl.eq(5)).Or(scl.eq(6)).Or(scl.eq(2)).Or(scl.eq(11))
-        ndvi = img.normalizedDifference(['B8', 'B4']).rename('ndvi')
-        ndbi = img.normalizedDifference(['B11', 'B8']).rename('ndbi')
-        nir_green = img.select('B8').divide(img.select('B3').max(1)).rename('nir_green')
-        green = img.select('B3').rename('green')
-        return ndvi.addBands(ndbi).addBands(nir_green).addBands(green).updateMask(clear)
-    return s2.map(process)
-
 def getComposite(years):
     """Composito multi-sazonal: mediana verao + NDVI primavera + NDVI min."""
     all_col = ee.ImageCollection([])
     spring_col = ee.ImageCollection([])
 
     for year in years:
-        full = getS2col(f'{year}-05-01', f'{year}-10-31')
+        full = getS2col(f'{year}-05-01', f'{year}-10-31', porto)
         all_col = all_col.merge(full)
-        spring = getS2col(f'{year}-05-15', f'{year}-06-30')
+        spring = getS2col(f'{year}-05-15', f'{year}-06-30', porto)
         spring_col = spring_col.merge(spring)
 
     median = all_col.median().clip(porto)
