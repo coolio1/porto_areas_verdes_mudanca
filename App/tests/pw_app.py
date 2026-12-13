@@ -91,8 +91,9 @@ try:
         la, lo = pg.evaluate("S.loc")
         assert abs(la - 41.1497) < 0.001 and abs(lo + 8.6258) < 0.001, f"EXIF mal lido: {la},{lo}"
         # ficha da rua
-        pg.evaluate("CONTR=[{id:1,t:'arvores',la:41.15,lo:-8.6,a:2,d:'Hoje',texto:'Mais sombra',rua:\"Rua D'Exemplo\",foto:'x.jpg',ia:null}];S.ruaSel=CONTR[0].rua;ir('rua')")
+        pg.evaluate("CONTR=[{id:1,t:'arvores',la:41.15,lo:-8.6,a:2,d:'Hoje',texto:'Mais sombra',rua:\"Rua D'Exemplo\",freg:'Bonfim',foto:'x.jpg',ia:null}];S.ruaSel=CONTR[0].rua;ir('rua')")
         txt = pg.inner_text("body"); assert "1 contributo" in txt and "Mais sombra" in txt and "Imprimir" in txt
+        kit = pg.input_value("#kit"); assert "freguesia de Bonfim" in kit and "Mais sombra" in kit and "Rua D'Exemplo" in kit, kit
         ctx.close(); print("exif e rua ok")
         b.close()
     print("erros JS:", erros)

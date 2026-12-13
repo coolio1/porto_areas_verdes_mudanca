@@ -39,16 +39,30 @@ TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 
 
-def dentro_do_porto(lat: float, lng: float) -> bool:
-    """Ponto no polígono do concelho (CAOP 2025, dtmn 1312, simplificado a ~20 m)."""
+def _dentro(anel: list, lat: float, lng: float) -> bool:
     dentro = False
-    j = len(PORTO) - 1
-    for i in range(len(PORTO)):
-        xi, yi = PORTO[i]; xj, yj = PORTO[j]
+    j = len(anel) - 1
+    for i in range(len(anel)):
+        xi, yi = anel[i]; xj, yj = anel[j]
         if (yi > lat) != (yj > lat) and lng < (xj - xi) * (lat - yi) / (yj - yi) + xi:
             dentro = not dentro
         j = i
     return dentro
+
+
+def dentro_do_porto(lat: float, lng: float) -> bool:
+    """Ponto no polígono do concelho (CAOP 2025, dtmn 1312, simplificado a ~20 m)."""
+    return _dentro(PORTO, lat, lng)
+
+
+FREGUESIAS = json.loads((AQUI / "freguesias.json").read_text(encoding="utf-8"))  # CAOP 2025, 7 freguesias, ~20 m
+
+
+def freguesia_de(lat: float, lng: float) -> str | None:
+    for f in FREGUESIAS:
+        if any(_dentro(anel, lat, lng) for anel in f["p"]):
+            return f["n"]
+    return None
 
 
 def segredo() -> bytes:
@@ -157,7 +171,7 @@ def limite(c, disp: str, tipo: str, hora: int, dia: int):
 
 def publico(r: sqlite3.Row) -> dict:
     return {"id": r["id"], "criado": r["criado"], "lat": r["lat"], "lng": r["lng"], "pol": r["pol"], "tipo": r["tipo"],
-            "texto": r["texto"], "rua": r["rua"], "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
+            "texto": r["texto"], "rua": r["rua"], "freg": freguesia_de(r["lat"], r["lng"]), "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
             "ia": f"/ia-pub/{r['id']}.jpg" if r["ia"] == 1 else None}
 
 

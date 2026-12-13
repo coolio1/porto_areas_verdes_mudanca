@@ -317,3 +317,10 @@ def test_cors_so_para_o_site(cli):
     assert ok.headers.get("access-control-allow-origin") == "https://portoverde.pt"
     mau = cli.options("/api/contributos", headers={"Origin": "https://outro.exemplo", "Access-Control-Request-Method": "POST"})
     assert "access-control-allow-origin" not in mau.headers
+
+
+def test_freguesia_do_ponto():
+    from api.app import freguesia_de
+    assert freguesia_de(41.1520, -8.6760).startswith("União das freguesias de Aldoar")  # Foz
+    assert freguesia_de(41.1488, -8.6064) == "União das freguesias de Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória"
+    assert freguesia_de(38.7, -9.1) is None
