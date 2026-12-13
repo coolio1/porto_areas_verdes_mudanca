@@ -6,7 +6,7 @@ COMUM = (" Photorealistic, same weather as the original, no new buildings, nothi
          "New trees only under open sky, never under roofs, canopies or balconies; shadows only from visible objects. "
          "Do not add new people except those explicitly requested; never remove existing people. "
          "Parked cars may be removed only where the change requires it. "
-         "No logos, no brand liveries; the only allowed text is the road word BUS. "
+         "No logos, no brand liveries and no text or letters anywhere, except the road word BUS when the request explicitly asks for a bus lane. "
          "Make the change clearly visible and bold, as a finished, well-designed street, not a timid tweak.")
 TIPOS = {
     "arvores": "Plant a row of large mature street trees (12-15 m, trunks 40 cm, full green crowns reaching above the second-floor windows), one every 8-10 m along the nearest kerb, in flush tree pits with grilles, replacing the parked cars on that side. Show them in full leaf even if the photo is in autumn or winter. The trees are the dominant new element. No hedges, shrubs or ground planting strips.",
@@ -29,6 +29,25 @@ TIPOS = {
     "trepadeiras": "Plant climbing jasmine and wisteria rising from small pits at the base of the facades, covering the lower two floors partly, leaving windows and doors clear. Do not add or paint any road marking or text, and no bus lane.",
     "pavimento-granito": "Replace the asphalt patches and broken surface with neatly laid granite setts and flush granite kerbs, no potholes. Do not add or paint any road marking or text, and no bus lane.",
     "luzes-pedonais": "Add slim warm-white lamp posts at human height, 4-5 m, every 15 m along the footway, in dark metal, lamps off in daylight. Do not add or paint any road marking or text, and no bus lane.",
+    "ilha-refugio": "Insert a planted pedestrian refuge island in the middle of the road at the existing crossing, with a low kerb and a tree. No text or letters anywhere and no bus lane.",
+    "redutor-vel": "Add three flat-top speed cushions in granite across the road with yellow edge paint, evenly spaced. No text or letters anywhere and no bus lane.",
+    "portal-zona30": "Narrow the road entrance with planted build-outs on both sides and a raised granite threshold, one lane in each direction. No text or letters anywhere and no bus lane.",
+    "rua-pedonal": "Remove all cars and turn the street into a pedestrian granite promenade with trees in planters and benches, keep the existing people only. No text or letters anywhere and no bus lane.",
+    "rua-escolar": "In front of the school gate, close the road to cars, extend the footway with a wide granite forecourt, bollards at the street ends, benches and trees, no text on the ground. No text or letters anywhere and no bus lane.",
+    "recreio-chao": "Paint colourful hopscotch, a small racing track and geometric shapes on the pavement, flat painted shapes only, no letters or numbers. No text or letters anywhere and no bus lane.",
+    "mesas-jogo": "Place two stone chess and draughts tables with stools on the widest footway, with a tree above. No text or letters anywhere and no bus lane.",
+    "fachada-verde": "Cover the blank side wall with a green wall of ferns and climbers in a regular grid, up to the roofline, windows untouched. No text or letters anywhere and no bus lane.",
+    "piso-permeavel": "Replace the paving with granite setts with wide grass-filled joints and a few planted strips, remove the asphalt. No text or letters anywhere and no bus lane.",
+    "corrimao-declive": "Add a continuous steel handrail along the steep footway and a small resting bench every 20 m, existing steps kept. No text or letters anywhere and no bus lane.",
+    "escada-rampa": "Add a gentle granite ramp with a handrail beside the existing steps, matching the existing stone. No text or letters anywhere and no bus lane.",
+    "nebulizador": "Install a slim steel arch with a fine water mist spraying over the footway, with small puddles and wet paving, no text. No text or letters anywhere and no bus lane.",
+    "paragem-eletrico": "Build a granite tram stop platform with a slim canopy beside the existing tracks, no text, no vehicles added. No text or letters anywhere and no bus lane.",
+    "via-relvada": "Replace the asphalt between the existing tram tracks with short green grass, rails unchanged. No text or letters anywhere and no bus lane.",
+    "ribeira-aberta": "Open the culverted stream as a shallow stone-lined channel with native planting along the street edge, with a footbridge. No text or letters anywhere and no bus lane.",
+    "mercado-rua": "Place six simple market stalls with canvas awnings in plain colours along the street, with crates of produce, no signs, no new people. No text or letters anywhere and no bus lane.",
+    "arcada-cobertura": "Add a continuous slim steel and glass canopy along the facades over the footway, keeping the shop fronts visible. No text or letters anywhere and no bus lane.",
+    "cordas-luzes": "String warm festoon lights between buildings above the street at 5 m, lit, evening mood kept. No text or letters anywhere and no bus lane.",
+    "pintura-chao": "Paint a large abstract geometric mural in bold colours across the road surface, with no letters or numbers. No text or letters anywhere and no bus lane.",
     "passadeira": "Raised table in granite setts across the whole junction or crossing point, build-outs with trees and low planting, sightlines open, painted zebra on top.",
 }
 # ids da App → chaves dos prompts
@@ -44,7 +63,26 @@ ID = {"arvores": "arvores", "ciclovia": "ciclovia", "bus": "corredor-bus", "larg
       "floreiras": "vasos-floreiras",
       "trepadeiras": "trepadeiras",
       "granito": "pavimento-granito",
-      "luzes": "luzes-pedonais"}
+      "luzes": "luzes-pedonais",
+      "ilha": "ilha-refugio",
+      "almofadas": "redutor-vel",
+      "zonacalma": "portal-zona30",
+      "pedonal": "rua-pedonal",
+      "escolar": "rua-escolar",
+      "recreio": "recreio-chao",
+      "mesasjogo": "mesas-jogo",
+      "empena": "fachada-verde",
+      "permeavel": "piso-permeavel",
+      "corrimao": "corrimao-declive",
+      "escadarampa": "escada-rampa",
+      "nebulizador": "nebulizador",
+      "eletrico": "paragem-eletrico",
+      "viarelvada": "via-relvada",
+      "ribeira": "ribeira-aberta",
+      "mercado": "mercado-rua",
+      "arcada": "arcada-cobertura",
+      "luzesuspensas": "cordas-luzes",
+      "mural": "pintura-chao"}
 NIVEL = {"lig": " Keep the change modest: what a council could build this year.",
          "amb": " Be ambitious: the street as it could look after a full redesign in 15 years."}
 

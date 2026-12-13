@@ -47,6 +47,11 @@ try:
             assert pg.locator("#lista button").count() >= 6 and pg.locator("#pac button").count() == 3, "catálogo não aparece"
             pg.fill("#pesq", "bicicleta"); assert pg.locator("#lista button").count() >= 2 and "Ciclovia" in pg.inner_text("#lista") or "bicicleta" in pg.inner_text("#lista").lower()
             pg.fill("#pesq", "")
+            pg.locator("#lista button[aria-label^='Ver exemplo']").first.click(); pg.wait_for_selector("#exov img")
+            assert pg.evaluate("[...document.querySelectorAll('#exov img')].every(i=>i.complete&&i.naturalWidth>0)"), "exemplo sem imagens"
+            pg.screenshot(path=str(Path(tmp) / f"{nome}_exemplo.png"))
+            pg.get_by_role("button", name="Fechar").click(); assert pg.locator("#exov").count() == 0
+            assert pg.evaluate("[...document.querySelectorAll('#lista img')].every(i=>i.complete&&i.naturalWidth>0)"), "miniaturas sem imagem"
             pg.get_by_role("button", name="Rua fresca").click(); assert "2 de 2" in pg.inner_text("#barra")
             pg.get_by_text("Gerar a imagem").click()
             pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
