@@ -14,10 +14,15 @@ TIPOS = {
     "corredor-bus": "Paint the nearest lane red-brown with one large BUS marking (exactly B-U-S, once) and a bus-lane sign, plus a boarding island stop with glass shelter and bench and one generic white city bus, no logos. The bus lane is reserved: no cars, vans or other vehicles in it, only the bus; private cars only in the remaining lanes.",
     "passeio-largo": "Rebuild a 4-5 m granite footway in place of parking, with a single strip for lamps and signs, trees and benches; wide enough for two prams; do not add people. Do not add any bus, bus lane, tram, rail, road markings or vehicle; if the space is a market, square or already pedestrian, only improve paving, trees and benches there.",
     "bancos": "Replace 2-3 parking spaces (or use the widest footway part) with a small pocket plaza: timber deck, benches facing each other, one tree under open sky, planters; keep a 2 m clear path.",
+    "menos-sinais": "Declutter the footway: remove redundant traffic signs, extra poles, bollards and tangled street furniture, leaving a single combined pole for lamp and essential signs per stretch, so the footway is clear and tidy. Keep the paving, the road and all buildings unchanged. Do not add or paint any road marking or text, and no bus lane.",
+    "sem-carros": "Remove every car parked on the footway or half on the kerb and make the footway free for walking; add low granite bollards or planters along the kerb so cars cannot park there again. Keep moving traffic and cars properly parked in the road. Do not add or paint any road marking or text, and no bus lane.",
+    "esplanada": "Turn part of the nearest parking or kerb space into a lively cafe terrace: 3-4 small tables with chairs, parasols without any text or logo, planters, on a timber deck at footway level, keeping a 2 m clear walking path. Add a few seated customers. Do not add or paint any road marking or text, and no bus lane.",
+    "jardim-chuva": "Replace the nearest strip of parking or paving with a planted rain garden: a shallow swale of native grasses and shrubs with granite edging, and next to it a small stone drinking fountain; keep a 2 m clear walking path. Do not add or paint any road marking or text, and no bus lane.",
     "passadeira": "Raised table in granite setts across the whole junction or crossing point, build-outs with trees and low planting, sightlines open, painted zebra on top.",
 }
 # ids da App → chaves dos prompts
-ID = {"arvores": "arvores", "ciclovia": "ciclovia", "bus": "corredor-bus", "largo": "passeio-largo", "bancos": "bancos", "passadeira": "passadeira"}
+ID = {"arvores": "arvores", "ciclovia": "ciclovia", "bus": "corredor-bus", "largo": "passeio-largo", "bancos": "bancos", "passadeira": "passadeira",
+      "sinais": "menos-sinais", "carros": "sem-carros", "esplanada": "esplanada", "chuva": "jardim-chuva"}
 NIVEL = {"lig": " Keep the change modest: what a council could build this year.",
          "amb": " Be ambitious: the street as it could look after a full redesign in 15 years."}
 

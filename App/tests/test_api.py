@@ -181,6 +181,13 @@ def test_defeito_ia_metricas_e_exportacao(cli, monkeypatch):
     assert cli.get("/api/admin/exportacao?mes=xx", headers=adm).status_code == 422
 
 
+def test_novas_intervencoes_no_prompt(cli, monkeypatch):
+    chamadas = _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    ok = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "chuva,esplanada"})
+    assert ok.status_code == 200 and "rain garden" in chamadas[0] and "cafe terrace" in chamadas[0]
+
+
 def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     r = enviar(cli).json()

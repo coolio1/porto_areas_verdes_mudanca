@@ -35,7 +35,7 @@ IA_PRIVADAS_DIAS = 7
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
-         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi"}}
+         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi", "sinais", "carros", "esplanada", "chuva"}}
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 
 
