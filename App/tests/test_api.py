@@ -19,6 +19,7 @@ def cli(tmp_path, monkeypatch):
     monkeypatch.setenv("PV_FILTRO_CARAS", "0")
     monkeypatch.setenv("ADMIN_TOKEN", "segredo-teste")
     monkeypatch.setenv("PV_GEOCOD", "0")
+    monkeypatch.setenv("PV_AVALIACAO", "0")  # sem rede nem custo nos testes; os testes da avaliação trocam avaliacao.avaliar
     for m in [m for m in sys.modules if m == "api.app" or m == "api"]:
         del sys.modules[m]
     from api import app as A
@@ -324,3 +325,24 @@ def test_freguesia_do_ponto():
     assert freguesia_de(41.1520, -8.6760).startswith("União das freguesias de Aldoar")  # Foz
     assert freguesia_de(41.1488, -8.6064) == "União das freguesias de Cedofeita, Santo Ildefonso, Sé, Miragaia, São Nicolau e Vitória"
     assert freguesia_de(38.7, -9.1) is None
+
+
+def test_redesenho_com_defeitos_repete_uma_vez_e_vai_para_a_fila(cli, monkeypatch):
+    from api import avaliacao
+    _ia_ok(monkeypatch, cli)
+    chamadas = []
+    monkeypatch.setattr(avaliacao, "avaliar", lambda a, d, p: chamadas.append(p) or {"ok": False, "problemas": ["Carros em cima do passeio"], "evitar": "no cars on pavements"})
+    r = enviar(cli).json()
+    out = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
+    assert len(chamadas) == 2 and out["publicada"] is False and out["defeitos"] == ["Carros em cima do passeio"]
+    assert not cli.get("/api/contributos").json() or cli.get("/api/contributos").json()[0]["ia"] is None
+
+
+def test_redesenho_passa_na_segunda_tentativa_e_vai_ao_mapa(cli, monkeypatch):
+    from api import avaliacao
+    _ia_ok(monkeypatch, cli)
+    res = iter([{"ok": False, "problemas": ["Texto inventado"], "evitar": "no text"}, {"ok": True, "problemas": [], "evitar": ""}])
+    monkeypatch.setattr(avaliacao, "avaliar", lambda a, d, p: next(res))
+    r = enviar(cli).json()
+    out = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
+    assert out["publicada"] is True and out["defeitos"] == []

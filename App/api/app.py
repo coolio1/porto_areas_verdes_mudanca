@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from api import geocod, ia, privacidade, prompts_ia
+from api import avaliacao, geocod, ia, privacidade, prompts_ia
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -102,6 +102,9 @@ def ligar() -> sqlite3.Connection:
         c.commit()
     if "ia" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
         c.execute("ALTER TABLE contributos ADD COLUMN ia INTEGER")  # redesenho público: NULL = não há, 0 = na fila de revisão, 1 = no mapa
+        c.commit()
+    if "aviso" not in [r[1] for r in c.execute("PRAGMA table_info(contributos)")]:
+        c.execute("ALTER TABLE contributos ADD COLUMN aviso TEXT")  # defeitos que a avaliação automática viu no redesenho
         c.commit()
     return c
 
@@ -331,7 +334,7 @@ def metricas(req: Request):
             "por_tipo": {r[0]: r[1] for r in c.execute("SELECT tipo, COUNT(*) FROM contributos WHERE estado='publicado' GROUP BY tipo")},
             "na_fila_revisao": q("SELECT COUNT(*) FROM contributos WHERE revisto=0 OR ia=0"),
             "apoios": q("SELECT COALESCE(SUM(apoios),0) FROM contributos WHERE estado='publicado'"),
-            "redesenhos_30_dias": q("SELECT COUNT(*) FROM ia_gasto WHERE quando>?", d30),
+            "redesenhos_30_dias": q("SELECT COUNT(*) FROM ia_gasto WHERE forn!='aval' AND quando>?", d30),
             "redesenhos_no_mapa": q("SELECT COUNT(*) FROM contributos WHERE ia=1"),
             "defeitos_ia_assinalados": q("SELECT COUNT(*) FROM denuncias WHERE motivo LIKE 'IA:%'"),
             "denuncias": q("SELECT COUNT(*) FROM denuncias WHERE motivo NOT LIKE 'IA:%'"),
@@ -367,8 +370,8 @@ def fila(req: Request):
     try:
         fotos = [{"id": r["id"], "alvo": "foto", "texto": r["texto"], "foto": f"/api/admin/foto/{r['id']}.jpg"}
                  for r in c.execute("SELECT id, texto FROM contributos WHERE revisto=0 AND estado='publicado' ORDER BY criado")]
-        ias = [{"id": r["id"], "alvo": "ia", "texto": "REDESENHO IA · " + r["texto"], "foto": f"/api/admin/ia/{r['id']}.jpg"}
-               for r in c.execute("SELECT id, texto FROM contributos WHERE ia=0 AND estado='publicado' ORDER BY criado")]
+        ias = [{"id": r["id"], "alvo": "ia", "texto": "REDESENHO IA" + (" · DEFEITOS: " + r["aviso"] if r["aviso"] else "") + " · " + r["texto"], "foto": f"/api/admin/ia/{r['id']}.jpg"}
+               for r in c.execute("SELECT id, texto, aviso FROM contributos WHERE ia=0 AND estado='publicado' ORDER BY criado")]
         return fotos + ias
     finally:
         c.close()
@@ -495,6 +498,11 @@ def _para_fornecedor(orig: bytes) -> bytes:
         raise HTTPException(503, "Não foi possível preparar a imagem com segurança. Tente mais tarde.")
 
 
+def avaliar_redesenho(antes: bytes, im: Image.Image, pedido: str) -> dict:
+    b = io.BytesIO(); im2 = im.convert("RGB"); im2.thumbnail((1280, 1280)); im2.save(b, "JPEG", quality=85)
+    return avaliacao.avaliar(antes, b.getvalue(), pedido)
+
+
 @app.post("/api/contributos/{i}/redesenho")
 def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(""), nivel: str = Form("lig"), livre: str = Form("")):
     lista = [x for x in focos.split(",") if x]
@@ -516,26 +524,46 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
         try:
             enviada = _para_fornecedor((DADOS / "orig" / r["orig"]).read_bytes())
-            png, forn, custo = ia.gerar(enviada, prompts_ia.montar(lista, nivel, livre))
+            prompt = prompts_ia.montar(lista, nivel, livre)
+            pedido = ", ".join(prompts_ia.ID[x] for x in lista) + ((" " + livre) if livre else "")
+            av = {"ok": None, "problemas": [], "evitar": ""}
+            for tentativa in (1, 2):
+                try:
+                    png, forn, custo = ia.gerar(enviada, prompt + (f" Avoid these defects seen in a previous attempt: {av['evitar']}" if tentativa == 2 else ""))
+                except ia.IAIndisponivel:
+                    if tentativa == 1:
+                        raise
+                    break  # a 2.ª tentativa falhou: fica a 1.ª (com os seus defeitos, vai para a fila)
+                c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))
+                c.commit()
+                im = Image.open(io.BytesIO(png)); im.load()
+                det = privacidade.detectar(im)  # a imagem gerada parte do original: confirma que não tem caras nem matrículas
+                limpa = not det["falhou"] and det["caras"] == 0 and det["matriculas"] == 0
+                if not limpa:
+                    break  # vai para a fila de revisão; não se envia a mais ninguém
+                av = avaliar_redesenho(enviada, im, pedido)
+                c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), avaliacao.CUSTO, "aval", i))
+                c.commit()
+                if av["ok"] is not False or gasto_mes(c) + ia.CUSTO["mai"] + avaliacao.CUSTO > IA_TECTO_USD:
+                    break
         except ia.IAIndisponivel:
             raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")
-        c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "redesenho", i, int(time.time())))
         c.commit()
-        im = Image.open(io.BytesIO(png)); im.load()
-        # A imagem gerada parte do original (pode ter caras/matrículas): o autor vê-a por URL não adivinhável; vai ao mapa só se o detector não achar nada, senão fica na fila.
+        # A imagem gerada parte do original (pode ter caras/matrículas): o autor vê-a por URL não adivinhável; vai ao mapa só se o detector não achar nada
+        # e a avaliação não apontar defeitos; senão fica na fila de revisão (com o motivo).
         chave = secrets.token_hex(8)
         nome = f"{i}_{chave}.jpg"
         (DADOS / "ia" / f"{i}_{chave}_antes.jpg").write_bytes(enviada)  # «antes» com caras e matrículas cobertas, só para o cartão do autor
-        det = privacidade.detectar(im)  # a imagem gerada parte do original: confirma que não tem caras nem matrículas
-        limpa = not det["falhou"] and det["caras"] == 0 and det["matriculas"] == 0
         rot = rotular_ia(im)
         rot.save(DADOS / "ia" / nome, "JPEG", quality=88)
         (DADOS / "iapub").mkdir(exist_ok=True)
         rot.save(DADOS / "iapub" / f"{i}.jpg", "JPEG", quality=88)
-        c.execute("UPDATE contributos SET ia=? WHERE id=?", (1 if limpa else 0, i))  # limpa → no mapa; dúvida → fila de revisão
+        aviso = "; ".join(av["problemas"]) if av["ok"] is False else None
+        publica = limpa and av["ok"] is not False
+        c.execute("UPDATE contributos SET ia=?, aviso=? WHERE id=?", (1 if publica else 0, aviso, i))  # limpa e sem defeitos → no mapa; dúvida → fila de revisão
         c.commit()
-        return {"url": f"/ia/{nome}", "antes": f"/ia/{i}_{chave}_antes.jpg", "fornecedor": forn, "publicada": limpa}
+        return {"url": f"/ia/{nome}", "antes": f"/ia/{i}_{chave}_antes.jpg", "fornecedor": forn, "publicada": publica, "defeitos": av["problemas"] if av["ok"] is False else []}
     finally:
         c.close()
 
