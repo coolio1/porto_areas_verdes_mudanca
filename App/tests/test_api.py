@@ -174,6 +174,34 @@ def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch
     assert cli.get(f"/ia-pub/{r['id']}.jpg").status_code == 404 and len(cli.get("/api/contributos").json()) == 1
 
 
+def test_fornecedor_nunca_recebe_o_original_nem_com_o_detector_avariado(cli, monkeypatch):
+    recebido = []
+
+    def falso(foto, prompt):
+        recebido.append(foto)
+        b = io.BytesIO(); Image.new("RGB", (900, 600), (30, 140, 60)).save(b, "PNG")
+        return b.getvalue(), "mai", 0.02
+    monkeypatch.setattr(cli.A.ia, "gerar", falso)
+    monkeypatch.setattr(cli.A.ia, "configurado", lambda: True)
+    r = enviar(cli).json()
+    base = f"/api/contributos/{r['id']}/redesenho"
+    chamadas = []
+    monkeypatch.setattr(cli.A.privacidade, "_caras", lambda im: chamadas.append("caras") or [(10, 10, 80, 80)])
+    ok = cli.post(base, data={"token": r["token"], "focos": "arvores"})
+    assert ok.status_code == 200 and chamadas and Image.open(io.BytesIO(recebido[0])).size[0] <= 1280
+    assert recebido[0] != (cli.A.DADOS / "orig" / f"{r['id']}.jpg").read_bytes()  # não é o original
+    def avaria(im): raise RuntimeError("detector avariado")
+    monkeypatch.setattr(cli.A.privacidade, "_caras", avaria)
+    with cli.A.ligar() as c:
+        c.execute("DELETE FROM acoes"); c.commit()
+    n = len(recebido)
+    assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 503 and len(recebido) == n  # nada vai ao fornecedor
+
+
+def test_outra_ideia_grava(cli):
+    assert enviar(cli, pol="i", tipo="outroi").status_code == 201
+
+
 def test_redesenho_tecto_mensal(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     monkeypatch.setattr(cli.A, "IA_TECTO_USD", 0.05)  # menos que o pior custo (0,068)

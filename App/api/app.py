@@ -34,7 +34,7 @@ ADMIN_TOKEN = __import__("os").environ.get("ADMIN_TOKEN", "")  # sem ele, os pon
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
-         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira"}}
+         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi"}}
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 
 
@@ -402,6 +402,17 @@ def config():
     return {"redesenho": ia.configurado()}
 
 
+def _para_fornecedor(orig: bytes) -> bytes:
+    """O fornecedor de imagem é um terceiro (Microsoft ou Google via OpenRouter): nunca recebe o original, só a cópia com caras e matrículas cobertas.
+    Se o detector falhar, não se envia nada."""
+    try:
+        im = Image.open(io.BytesIO(orig)); im.load()
+        b = io.BytesIO(); privacidade.sanear_para_ia(im).save(b, "JPEG", quality=90)
+        return b.getvalue()
+    except Exception:
+        raise HTTPException(503, "Não foi possível preparar a imagem com segurança. Tente mais tarde.")
+
+
 @app.post("/api/contributos/{i}/redesenho")
 def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(...), nivel: str = Form("lig"), livre: str = Form("")):
     lista = [x for x in focos.split(",") if x]
@@ -422,7 +433,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
         try:
-            png, forn, custo = ia.gerar((DADOS / "orig" / r["orig"]).read_bytes(), prompts_ia.montar(lista, nivel, livre))
+            png, forn, custo = ia.gerar(_para_fornecedor((DADOS / "orig" / r["orig"]).read_bytes()), prompts_ia.montar(lista, nivel, livre))
         except ia.IAIndisponivel:
             raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")
         c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))

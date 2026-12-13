@@ -85,6 +85,18 @@ def detectar(im: Image.Image) -> dict:
         return {"caras": 0, "matriculas": 0, "falhou": True}
 
 
+def sanear_para_ia(im: Image.Image, lado: int = 1280) -> Image.Image:
+    """Cópia para enviar ao fornecedor de imagem (terceiros): caras e matrículas cobertas só nas caixas, resto nítido, lado maior ≤ `lado`.
+    Qualquer falha do detector levanta excepção: nunca se envia o original sem filtro."""
+    im = im.convert("RGB")
+    im.thumbnail((lado, lado))
+    for c in _caras(im):
+        _cobrir(im, c, 0.6)
+    for m in _matriculas(im):
+        _cobrir(im, m, 0.4)
+    return im
+
+
 def esbater(im: Image.Image) -> tuple[Image.Image, dict]:
     im = im.convert("RGB")
     im.thumbnail((LADO, LADO))
