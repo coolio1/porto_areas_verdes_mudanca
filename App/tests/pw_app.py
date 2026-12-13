@@ -29,15 +29,15 @@ try:
             pg.on("pageerror", lambda e: erros.append(str(e)))
             pg.goto(URL); pg.wait_for_timeout(800)
             assert "CONTRIBUTOS NO MAPA" in pg.inner_text("body"), "entrada sem contagem"
+            assert pg.evaluate("[...document.images].filter(i=>i.src.includes('exemplo/')&&i.naturalWidth>0).length") == 2, "exemplo antes/depois não carregou"
             pg.get_by_text("Sugerir agora").click()
             pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
             assert "GPS" in pg.inner_text("#gps"), "GPS não aplicado"
             pg.get_by_text("Confirmar local").click()
             pg.fill("textarea", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
             pg.get_by_text("Continuar").click()
-            assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # «Problema» liga ao ReportaPorto
-            pg.get_by_role("button", name="Ideia", exact=True).click()
-            assert pg.locator(".avisocmp").count() == 0  # «Ideia» não tem o aviso
+            assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # aviso do ReportaPorto sempre visível
+            assert pg.get_by_text("PROBLEMA OU IDEIA").count() == 0  # fluxo fundido: uma só pergunta
             pg.get_by_role("button", name="Árvores", exact=True).click()
             pg.get_by_text("Enviar para o mapa").click()
             pg.wait_for_selector("text=Contributo enviado", timeout=15000)
@@ -47,6 +47,7 @@ try:
             pg.get_by_text("Gerar a imagem").click()
             pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
             assert pg.evaluate("[...document.images].some(i=>i.alt.startsWith('Redesenho')&&i.naturalWidth>0)"), "imagem do redesenho não carregou"
+            assert pg.get_by_text("Partilhar antes e depois").count() == 1 and pg.get_by_text("Ver antes").count() == 1
             pg.screenshot(path=str(Path(tmp) / f"{nome}_redesenho.png"))
             pg.get_by_text("Ver no mapa").click(); pg.wait_for_timeout(1200)
             assert "IDEIA" in pg.inner_text("body") or "Árvores" in pg.inner_text("body")
