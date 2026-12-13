@@ -1,3 +1,4 @@
+import json
 """Testes da API (venv_app): pytest App/tests -q"""
 import io, os, sqlite3, sys, time
 from pathlib import Path
@@ -159,6 +160,24 @@ def test_redesenho_devolve_antes_saneado_e_texto_de_200(cli, monkeypatch):
     assert ("a" * 200) in chamadas[0] and ("a" * 201) not in chamadas[0]
     assert ok["antes"].startswith(f"/ia/{r['id']}_") and ok["antes"].endswith("_antes.jpg")
     assert cli.get(ok["antes"]).status_code == 200
+
+
+def test_defeito_ia_metricas_e_exportacao(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"})
+    assert cli.get("/api/contributos").json()[0]["ia"]
+    assert cli.post(f"/api/contributos/{r['id']}/defeito-ia", data={"token": "errado"}).status_code == 403
+    assert cli.post(f"/api/contributos/{r['id']}/defeito-ia", data={"token": r["token"], "motivo": "mão estranha"}).status_code == 200
+    assert cli.get("/api/contributos").json()[0]["ia"] is None  # saiu do mapa
+    adm = {"x-admin": cli.A.ADMIN_TOKEN}
+    assert cli.get("/api/admin/metricas").status_code == 403
+    m = cli.get("/api/admin/metricas", headers=adm).json()
+    assert m["defeitos_ia_assinalados"] == 1 and m["redesenhos_30_dias"] == 1 and m["na_fila_revisao"] >= 1
+    e = cli.get("/api/admin/exportacao", headers=adm).json()
+    assert e["licenca"] == "CC BY 4.0" and "token" not in json.dumps(e) and len(e["contributos"]) == 1
+    assert cli.get("/api/admin/exportacao?mes=2001-01", headers=adm).json()["contributos"] == []
+    assert cli.get("/api/admin/exportacao?mes=xx", headers=adm).status_code == 422
 
 
 def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch):

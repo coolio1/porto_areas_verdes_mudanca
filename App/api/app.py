@@ -283,6 +283,69 @@ def _admin(req: Request):
         raise HTTPException(403, "Sem acesso")
 
 
+@app.post("/api/contributos/{i}/defeito-ia")
+def defeito_ia(i: int, req: Request, token: str = Form(...), motivo: str = Form("")):
+    """O autor assinala um defeito no redesenho: sai do mapa e vai para a fila de revisão (a regeneração é outro redesenho, com o limite diário)."""
+    c = ligar()
+    try:
+        r = c.execute("SELECT token_hash, ia FROM contributos WHERE id=?", (i,)).fetchone()
+        if not r or not hmac.compare_digest(r["token_hash"], hashlib.sha256(token.encode()).hexdigest()):
+            raise HTTPException(403, "Código inválido")
+        disp = dispositivo(req)
+        limite(c, disp, "defeito", 5, 10)
+        if r["ia"] is None:
+            raise HTTPException(404, "Sem redesenho")
+        c.execute("UPDATE contributos SET ia=0 WHERE id=?", (i,))
+        c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "defeito", i, int(time.time())))
+        c.execute("INSERT INTO denuncias(contributo,motivo,quando) VALUES(?,?,?)", (i, ("IA: " + motivo)[:120], int(time.time())))
+        c.commit()
+        return {"ok": True}
+    finally:
+        c.close()
+
+
+@app.get("/api/admin/metricas")
+def metricas(req: Request):
+    _admin(req)
+    c = ligar()
+    try:
+        q = lambda sql, *a: c.execute(sql, a).fetchone()[0]
+        d30 = int(time.time()) - 30 * 86400
+        return {
+            "contributos": q("SELECT COUNT(*) FROM contributos WHERE estado='publicado'"),
+            "ultimos_30_dias": q("SELECT COUNT(*) FROM contributos WHERE criado>?", d30),
+            "por_tipo": {r[0]: r[1] for r in c.execute("SELECT tipo, COUNT(*) FROM contributos WHERE estado='publicado' GROUP BY tipo")},
+            "na_fila_revisao": q("SELECT COUNT(*) FROM contributos WHERE revisto=0 OR ia=0"),
+            "apoios": q("SELECT COALESCE(SUM(apoios),0) FROM contributos WHERE estado='publicado'"),
+            "redesenhos_30_dias": q("SELECT COUNT(*) FROM ia_gasto WHERE quando>?", d30),
+            "redesenhos_no_mapa": q("SELECT COUNT(*) FROM contributos WHERE ia=1"),
+            "defeitos_ia_assinalados": q("SELECT COUNT(*) FROM denuncias WHERE motivo LIKE 'IA:%'"),
+            "denuncias": q("SELECT COUNT(*) FROM denuncias WHERE motivo NOT LIKE 'IA:%'"),
+            "gasto_ia_mes_usd": round(gasto_mes(c), 3),
+        }
+    finally:
+        c.close()
+
+
+@app.get("/api/admin/exportacao")
+def exportacao(req: Request, mes: str = ""):
+    """Dados abertos do mês (AAAA-MM; vazio = tudo), CC BY 4.0, sem fotos originais nem códigos."""
+    _admin(req)
+    c = ligar()
+    try:
+        sql, a = "SELECT * FROM contributos WHERE estado='publicado' AND revisto=1", []
+        if mes:
+            try:
+                ini = datetime.strptime(mes, "%Y-%m").replace(tzinfo=timezone.utc)
+            except ValueError:
+                raise HTTPException(422, "Mês inválido (AAAA-MM)")
+            fim = ini.replace(year=ini.year + (ini.month == 12), month=ini.month % 12 + 1)
+            sql += " AND criado>=? AND criado<?"; a += [int(ini.timestamp()), int(fim.timestamp())]
+        return {"licenca": "CC BY 4.0", "fonte": "Porto Verde", "contributos": [publico(r) for r in c.execute(sql + " ORDER BY id", a)]}
+    finally:
+        c.close()
+
+
 @app.get("/api/admin/fila")
 def fila(req: Request):
     _admin(req)
