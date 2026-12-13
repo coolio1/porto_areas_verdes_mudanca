@@ -35,7 +35,7 @@ IA_PRIVADAS_DIAS = 7
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
-         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi", "sinais", "carros", "esplanada", "chuva"}}
+         "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi", "sinais", "carros", "esplanada", "chuva", "pergola", "alcorques", "pilaretes", "rebaixamento", "bicicletas", "abrigo", "velas", "floreiras", "trepadeiras", "granito", "luzes"}}
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 
 
@@ -482,9 +482,9 @@ def _para_fornecedor(orig: bytes) -> bytes:
 
 
 @app.post("/api/contributos/{i}/redesenho")
-def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(...), nivel: str = Form("lig"), livre: str = Form("")):
+def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(""), nivel: str = Form("lig"), livre: str = Form("")):
     lista = [x for x in focos.split(",") if x]
-    if not 1 <= len(lista) <= 2 or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
+    if len(lista) > 2 or (not lista and len(livre.strip()) < 3) or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
         raise HTTPException(422, "Escolha 1 ou 2 melhorias")
     livre = "".join(ch for ch in " ".join(livre.split()) if ch.isprintable() and ch not in '"{}<>')[:200]
     c = ligar()

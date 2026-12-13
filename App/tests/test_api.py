@@ -188,6 +188,15 @@ def test_novas_intervencoes_no_prompt(cli, monkeypatch):
     assert ok.status_code == 200 and "rain garden" in chamadas[0] and "cafe terrace" in chamadas[0]
 
 
+def test_redesenho_so_com_texto_livre(cli, monkeypatch):
+    chamadas = _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    base = f"/api/contributos/{r['id']}/redesenho"
+    assert cli.post(base, data={"token": r["token"], "focos": "", "livre": "  "}).status_code == 422
+    assert cli.post(base, data={"token": r["token"], "livre": "pôr mais verde"}).status_code == 200
+    assert "pôr mais verde" in chamadas[0]
+
+
 def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     r = enviar(cli).json()

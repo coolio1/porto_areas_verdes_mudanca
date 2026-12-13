@@ -44,6 +44,10 @@ try:
             assert "Guarde este código" in pg.inner_text("body")
             # redesenho (fornecedor simulado): oferta → escolher → gerar → antes/depois com rótulo de IA
             pg.get_by_text("Escolher e ver").click()
+            assert pg.locator("#lista button").count() >= 6 and pg.locator("#pac button").count() == 3, "catálogo não aparece"
+            pg.fill("#pesq", "bicicleta"); assert pg.locator("#lista button").count() >= 2 and "Ciclovia" in pg.inner_text("#lista") or "bicicleta" in pg.inner_text("#lista").lower()
+            pg.fill("#pesq", "")
+            pg.get_by_role("button", name="Rua fresca").click(); assert "2 de 2" in pg.inner_text("#barra")
             pg.get_by_text("Gerar a imagem").click()
             pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
             assert pg.evaluate("[...document.images].some(i=>i.alt.startsWith('Redesenho')&&i.naturalWidth>0)"), "imagem do redesenho não carregou"
