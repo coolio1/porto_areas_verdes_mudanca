@@ -8,7 +8,7 @@
 Raiz = site Jekyll/GitHub Pages; detalhe em `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 - **`mapa_unico/` = página única dos mapas (5 temas em separadores)**. Páginas antigas = redirects (`mapa_unico/gerar_stubs.py`): `mapa/` (Sentinel-2 2016-2025), `ndvi_historico/` (Landsat 1947-2024), `interiores/` (verde privado), `1947/` (classificação ortofoto), `animacao/`, `atropelamentos/` (dashboard + DB), `acessibilidade/` (pipeline 2SFCA + conversão).
 - `layers/`, `layers_historico/`: layers partilhados na raiz. `docs/`: planos e specs (fora do Jekyll).
-- `App/` = PWA de sugestões de melhoria da via pública (em arranque, 2026-12-07); regras em `App/CLAUDE.md`.
+- `App/` = PWA de sugestões de melhoria da via pública ; regras em `App/CLAUDE.md`.
 - `assets/js/moldura.js` (menu, abas da Mobilidade, rodapé: única fonte), `nav.py` (atalho que devolve a etiqueta `<script>`), `assets/css/porto-verde.css`, `check_leaflet_init.py`.
 
 ## Estilo único do site (2026-12-03, pedido do utilizador)
@@ -63,7 +63,7 @@ Raiz = site Jekyll/GitHub Pages; detalhe em `Obsidian\Claude\Porto Verde\docs\es
 - Lições técnicas antigas (OBIA 1947, Overpass): fim de `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 
 ## Modelo dos subagentes (pedido do utilizador: poupar custo)
-- `model` explícito em cada chamada (herança = Sonnet). Nunca Haiku para citar autores, anos ou referências; lote de Haiku com erros → repetir em `sonnet`. Tarefas por modelo: memory/feedback_modelo_subagentes.md.
+- Nunca Haiku para citar autores, anos ou referências; lote de Haiku com erros → repetir em `sonnet`. Tarefas por modelo: memory/feedback_modelo_subagentes.md.
 
 ## Jekyll
 Skill `/jekyll` (config, `exclude` casa por prefixo → `"pasta/*"`, abrir o URL real antes de dar por publicada).
