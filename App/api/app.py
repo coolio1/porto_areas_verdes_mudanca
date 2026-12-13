@@ -497,7 +497,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         if not ia.configurado():
             raise HTTPException(503, "Redesenho indisponível")
         disp = dispositivo(req)
-        limite(c, disp, "redesenho", 1, 1)  # 1 por dispositivo e dia
+        limite(c, disp, "redesenho", 2, 2)  # 2 por dispositivo e dia (a segunda é «outra visão»)
         if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
         try:

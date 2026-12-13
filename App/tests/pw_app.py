@@ -71,6 +71,20 @@ try:
         pg.get_by_text("Confirmar local").click(); pg.wait_for_timeout(300)
         assert "Falta o local" in pg.inner_text("#gps") and pg.locator("textarea").count() == 0, "avançou sem local"
         ctx.close(); print("sem GPS ok")
+        # GPS lido do EXIF da foto da galeria (no aparelho), sem geolocalização do browser
+        from PIL import Image as _I
+        ex = _I.Exif(); ex[0x8825] = {1: "N", 2: (41.0, 8.0, 59.04), 3: "W", 4: (8.0, 37.0, 33.0)}
+        eg = Path(tmp) / "gps.jpg"; _I.new("RGB", (200, 150), (90, 120, 100)).save(eg, exif=ex)
+        ctx = b.new_context(user_agent="pw-teste-exif", viewport={"width": 375, "height": 812})
+        pg = ctx.new_page(); pg.on("pageerror", lambda e: erros.append(str(e))); pg.goto(URL); pg.wait_for_timeout(800)
+        pg.get_by_text("Sugerir agora").click()
+        pg.set_input_files("#gal", str(eg)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(1000)
+        la, lo = pg.evaluate("S.loc")
+        assert abs(la - 41.1497) < 0.001 and abs(lo + 8.6258) < 0.001, f"EXIF mal lido: {la},{lo}"
+        # ficha da rua
+        pg.evaluate("CONTR=[{id:1,t:'arvores',la:41.15,lo:-8.6,a:2,d:'Hoje',texto:'Mais sombra',rua:\"Rua D'Exemplo\",foto:'x.jpg',ia:null}];S.ruaSel=CONTR[0].rua;ir('rua')")
+        txt = pg.inner_text("body"); assert "1 contributo" in txt and "Mais sombra" in txt and "Imprimir" in txt
+        ctx.close(); print("exif e rua ok")
         b.close()
     print("erros JS:", erros)
     assert not erros

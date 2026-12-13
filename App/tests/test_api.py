@@ -139,7 +139,8 @@ def test_redesenho_so_pelo_autor_e_com_rotulo(cli, monkeypatch):
     assert "mature street trees" in chamadas[0] and "pocket plaza" in chamadas[0] and "{" not in chamadas[0] and "ambitious" in chamadas[0]
     im = Image.open(io.BytesIO(cli.get(ok.json()["url"]).content))
     assert im.height <= 1024 and im.getpixel((im.width // 2, im.height - 3))[0] < 80  # barra escura do rótulo no fundo
-    assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 429  # 1 por dia
+    assert cli.post(base, data={"token": r["token"], "focos": "ciclovia"}).status_code == 200  # «outra visão»
+    assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 429  # 2 por dia
 
 
 def test_redesenho_limpo_vai_logo_para_o_mapa(cli, monkeypatch):
