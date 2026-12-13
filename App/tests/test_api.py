@@ -225,7 +225,7 @@ def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch
 def test_fornecedor_nunca_recebe_o_original_nem_com_o_detector_avariado(cli, monkeypatch):
     recebido = []
 
-    def falso(foto, prompt):
+    def falso(foto, prompt, primeiro="mai"):
         recebido.append(foto)
         b = io.BytesIO(); Image.new("RGB", (900, 600), (30, 140, 60)).save(b, "PNG")
         return b.getvalue(), "mai", 0.02
