@@ -1,6 +1,6 @@
 # App — sugestões de melhoria da via pública (Porto)
 
-**Plano (MUST, único): ler `C:\Users\quent\Obsidian\Nuno\Claude\Porto Verde App Plano.md` no início da sessão; actualizá-lo (e o campo `revisto`) a cada marco, no mesmo passo; ≤80 linhas; nunca criar outro plano.** Decisões e estudos (só para o utilizador, mas **ler antes de mexer**): nota Obsidian `Claude\Porto Verde.md`, secção «App de sugestões».
+**Plano (MUST, único): ler `Obsidian\Nuno\Claude\Porto Verde App Plano.md` no início da sessão; actualizá-lo (e o campo `revisto`) a cada marco, no mesmo passo; ≤80 linhas; nunca criar outro plano.** Decisões e estudos (só para o utilizador, mas **ler antes de mexer**): nota Obsidian `Claude\Porto Verde.md`, secção «App de sugestões».
 
 - **PWA** no site Porto Verde (não app de loja); código-fonte em `App/`, publicado em `sugerir/` (evita colisão `App/` vs `app/` no Windows); repositório do Porto Verde. Nome: «Porto Verde». Só o concelho do Porto (CAOP 1312) no arranque.
 - Pedido = foto + local (GPS ou pino) + voz ou texto + tipo (sugerido pela IA, 1 toque) + problema/ideia. Anónimo, limite por dispositivo.
