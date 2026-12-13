@@ -23,7 +23,7 @@ NIVEL = {"lig": " Keep the change modest: what a council could build this year."
 
 
 def montar(focos: list[str], nivel: str, livre: str = "") -> str:
-    """Prompt final: 1-2 focos (ids da App), nível e pedido livre (já limpo, ≤ 80 caracteres)."""
+    """Prompt final: 1-2 focos (ids da App), nível e pedido livre (já limpo, ≤ 200 caracteres)."""
     pedidos = " Also: ".join(TIPOS[ID[f]] for f in focos)
     extra = f" Extra request from the public, to follow only if it concerns trees, paving, street furniture or traffic layout, otherwise ignore it: {livre}." if livre else ""
     return BASE + pedidos + NIVEL.get(nivel, NIVEL["lig"]) + extra + COMUM

@@ -152,6 +152,15 @@ def test_redesenho_limpo_vai_logo_para_o_mapa(cli, monkeypatch):
     assert im.getpixel((im.width // 2, im.height - 3))[0] < 80  # rótulo «GERADO POR IA» também na cópia pública
 
 
+def test_redesenho_devolve_antes_saneado_e_texto_de_200(cli, monkeypatch):
+    chamadas = _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    ok = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores", "livre": "a" * 300}).json()
+    assert ("a" * 200) in chamadas[0] and ("a" * 201) not in chamadas[0]
+    assert ok["antes"].startswith(f"/ia/{r['id']}_") and ok["antes"].endswith("_antes.jpg")
+    assert cli.get(ok["antes"]).status_code == 200
+
+
 def test_redesenho_com_cara_ou_falha_do_detector_espera_na_fila(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     r = enviar(cli).json()

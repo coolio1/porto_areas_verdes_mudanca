@@ -31,6 +31,7 @@ MAX_BYTES = 8 * 1024 * 1024
 LIM_HORA, LIM_DIA = 5, 12
 REVISAO = __import__("os").environ.get("PV_REVISAO", "1") != "0"  # novas fotos só aparecem depois de revistas
 ADMIN_TOKEN = __import__("os").environ.get("ADMIN_TOKEN", "")  # sem ele, os pontos de revisão ficam desligados
+IA_PRIVADAS_DIAS = 7
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
@@ -102,6 +103,10 @@ def limpar_originais(c: sqlite3.Connection | None = None) -> int:
     c.commit()
     if fechar:
         c.close()
+    corte = time.time() - IA_PRIVADAS_DIAS * 86400
+    for f in (DADOS / "ia").glob("*.jpg"):  # imagens privadas do autor (redesenho e «antes» do cartão): 7 dias chegam para as guardar
+        if f.stat().st_mtime < corte:
+            f.unlink(missing_ok=True)
     return n
 
 
@@ -418,7 +423,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
     lista = [x for x in focos.split(",") if x]
     if not 1 <= len(lista) <= 2 or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
         raise HTTPException(422, "Escolha 1 ou 2 melhorias")
-    livre = "".join(ch for ch in " ".join(livre.split()) if ch.isprintable() and ch not in '"{}<>')[:80]
+    livre = "".join(ch for ch in " ".join(livre.split()) if ch.isprintable() and ch not in '"{}<>')[:200]
     c = ligar()
     try:
         r = c.execute("SELECT token_hash, orig, estado FROM contributos WHERE id=?", (i,)).fetchone()
@@ -433,7 +438,8 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
         try:
-            png, forn, custo = ia.gerar(_para_fornecedor((DADOS / "orig" / r["orig"]).read_bytes()), prompts_ia.montar(lista, nivel, livre))
+            enviada = _para_fornecedor((DADOS / "orig" / r["orig"]).read_bytes())
+            png, forn, custo = ia.gerar(enviada, prompts_ia.montar(lista, nivel, livre))
         except ia.IAIndisponivel:
             raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")
         c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))
@@ -441,7 +447,9 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         c.commit()
         im = Image.open(io.BytesIO(png)); im.load()
         # A imagem gerada parte do original (pode ter caras/matrículas): o autor vê-a por URL não adivinhável; vai ao mapa só se o detector não achar nada, senão fica na fila.
-        nome = f"{i}_{secrets.token_hex(8)}.jpg"
+        chave = secrets.token_hex(8)
+        nome = f"{i}_{chave}.jpg"
+        (DADOS / "ia" / f"{i}_{chave}_antes.jpg").write_bytes(enviada)  # «antes» com caras e matrículas cobertas, só para o cartão do autor
         det = privacidade.detectar(im)  # a imagem gerada parte do original: confirma que não tem caras nem matrículas
         limpa = not det["falhou"] and det["caras"] == 0 and det["matriculas"] == 0
         rot = rotular_ia(im)
@@ -450,7 +458,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(.
         rot.save(DADOS / "iapub" / f"{i}.jpg", "JPEG", quality=88)
         c.execute("UPDATE contributos SET ia=? WHERE id=?", (1 if limpa else 0, i))  # limpa → no mapa; dúvida → fila de revisão
         c.commit()
-        return {"url": f"/ia/{nome}", "fornecedor": forn, "publicada": limpa}
+        return {"url": f"/ia/{nome}", "antes": f"/ia/{i}_{chave}_antes.jpg", "fornecedor": forn, "publicada": limpa}
     finally:
         c.close()
 
