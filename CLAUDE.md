@@ -1,5 +1,7 @@
 # GEE Porto — Espaços Verdes e Uso do Solo
 
+**Plano (MUST, único): ler `C:\Users\quent\Obsidian\Nuno\Claude\Porto Verde Plano.md` no início da sessão; actualizá-lo (e o campo `revisto`) a cada marco, no mesmo passo; ≤80 linhas; nunca criar outro plano.**
+
 ## Credenciais
 - Chaves só no `.env` global: `GEE_PROJECT` (nunca hardcoded; asset paths em f-strings), `CARTO_BASEMAPS_KEY`, `DGT_USER`, `DGT_PASS`; `load_dotenv` em `GEE/server.py` e em cada gerador. Sem `.env` no projecto (se existir, sobrepõe).
 - `CARTO_BASEMAPS_KEY`: sem chave, os mosaicos CARTO saem com marca de água «API KEY REQUIRED». `carto.py` (`aplicar_chave`/`com_chave`) junta `?key=` aos URLs `basemaps.cartocdn.com`; **todo o gerador de mapa (também os novos) chama `aplicar_chave(html)` antes de gravar**.
