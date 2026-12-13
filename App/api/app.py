@@ -529,7 +529,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
             av = {"ok": None, "problemas": [], "evitar": ""}
             for tentativa in (1, 2):
                 try:
-                    png, forn, custo = ia.gerar(enviada, prompt + (f" Avoid these defects seen in a previous attempt: {av['evitar']}" if tentativa == 2 else ""))
+                    png, forn, custo = ia.gerar(enviada, prompt + (f" Avoid these defects seen in a previous attempt: {av['evitar']}" if tentativa == 2 else ""), "nb2" if tentativa == 2 else "mai")
                 except ia.IAIndisponivel:
                     if tentativa == 1:
                         raise
@@ -544,7 +544,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
                 av = avaliar_redesenho(enviada, im, pedido)
                 c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), avaliacao.CUSTO, "aval", i))
                 c.commit()
-                if av["ok"] is not False or gasto_mes(c) + ia.CUSTO["mai"] + avaliacao.CUSTO > IA_TECTO_USD:
+                if av["ok"] is not False or gasto_mes(c) + ia.CUSTO["nb2"] + avaliacao.CUSTO > IA_TECTO_USD:
                     break
         except ia.IAIndisponivel:
             raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")

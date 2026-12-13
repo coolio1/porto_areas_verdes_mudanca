@@ -118,9 +118,11 @@ def test_retencao_apaga_originais_antigos(cli):
 # ---- redesenho com IA (fornecedores simulados) ----
 def _ia_ok(monkeypatch, cli, custo=0.02):
     chamadas = []
+    cli.primeiros = []
 
-    def falso(foto, prompt):
+    def falso(foto, prompt, primeiro="mai"):
         chamadas.append(prompt)
+        cli.primeiros.append(primeiro)
         b = io.BytesIO(); Image.new("RGB", (900, 600), (30, 140, 60)).save(b, "PNG")
         return b.getvalue(), "mai", custo
     monkeypatch.setattr(cli.A.ia, "gerar", falso)
@@ -334,6 +336,7 @@ def test_redesenho_com_defeitos_repete_uma_vez_e_vai_para_a_fila(cli, monkeypatc
     monkeypatch.setattr(avaliacao, "avaliar", lambda a, d, p: chamadas.append(p) or {"ok": False, "problemas": ["Carros em cima do passeio"], "evitar": "no cars on pavements"})
     r = enviar(cli).json()
     out = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
+    assert cli.primeiros == ["mai", "nb2"]  # a repetição usa o outro modelo
     assert len(chamadas) == 2 and out["publicada"] is False and out["defeitos"] == ["Carros em cima do passeio"]
     assert not cli.get("/api/contributos").json() or cli.get("/api/contributos").json()[0]["ia"] is None
 

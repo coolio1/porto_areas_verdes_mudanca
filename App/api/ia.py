@@ -56,17 +56,17 @@ def _nb2(foto: bytes, prompt: str) -> bytes:
     return base64.b64decode(imgs[0]["image_url"]["url"].split(",", 1)[1])
 
 
-def gerar(foto: bytes, prompt: str) -> tuple[bytes, str, float]:
+def gerar(foto: bytes, prompt: str, primeiro: str = "mai") -> tuple[bytes, str, float]:
+    """`primeiro`: fornecedor a tentar antes (a repetição depois de uma avaliação reprovada usa o outro modelo, «nb2»)."""
     if os.environ.get("PV_IA_FALSO"):
         return _falso(), "falso", 0.0
-    if os.environ.get("AZURE_MAI_KEY"):
-        try:
-            return _mai(foto, prompt), "mai", CUSTO["mai"]
-        except Exception:
-            pass
-    if os.environ.get("OPENROUTER_API_KEY"):
-        try:
-            return _nb2(foto, prompt), "nb2", CUSTO["nb2"]
-        except Exception:
-            pass
+    ordem = ["nb2", "mai"] if primeiro == "nb2" else ["mai", "nb2"]
+    chaves = {"mai": "AZURE_MAI_KEY", "nb2": "OPENROUTER_API_KEY"}
+    fun = {"mai": _mai, "nb2": _nb2}
+    for f in ordem:
+        if os.environ.get(chaves[f]):
+            try:
+                return fun[f](foto, prompt), f, CUSTO[f]
+            except Exception:
+                pass
     raise IAIndisponivel("sem fornecedor disponível")
