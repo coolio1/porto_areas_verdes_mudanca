@@ -30,7 +30,7 @@ try:
             pg.goto(URL); pg.wait_for_timeout(800)
             assert "CONTRIBUTOS NO MAPA" in pg.inner_text("body"), "entrada sem contagem"
             assert pg.evaluate("[...document.querySelectorAll('#cort img')].filter(i=>i.naturalWidth>0).length") == 2, "cortina antes/depois não carregou"
-            pg.get_by_text("Tirar foto da minha rua").click()
+            pg.get_by_role("button", name="Tirar fotografia").click()
             pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
             assert "GPS" in pg.inner_text("#gps"), "GPS não aplicado"
             pg.get_by_text("Confirmar local").click()
@@ -75,7 +75,7 @@ try:
         # sem GPS e sem tocar no mapa: "Confirmar local" não avança (o pino por defeito não conta)
         ctx = b.new_context(user_agent="pw-teste-semgps", viewport={"width": 375, "height": 812})
         pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(800)
-        pg.get_by_text("Tirar foto da minha rua").click()
+        pg.get_by_role("button", name="Tirar fotografia").click()
         pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
         pg.get_by_text("Confirmar local").click(); pg.wait_for_timeout(300)
         assert "Falta o local" in pg.inner_text("#gps") and pg.locator("textarea").count() == 0, "avançou sem local"
@@ -86,7 +86,7 @@ try:
         eg = Path(tmp) / "gps.jpg"; _I.new("RGB", (200, 150), (90, 120, 100)).save(eg, exif=ex)
         ctx = b.new_context(user_agent="pw-teste-exif", viewport={"width": 375, "height": 812})
         pg = ctx.new_page(); pg.on("pageerror", lambda e: erros.append(str(e))); pg.goto(URL); pg.wait_for_timeout(800)
-        pg.get_by_text("Tirar foto da minha rua").click()
+        pg.get_by_role("button", name="Tirar fotografia").click()
         pg.set_input_files("#gal", str(eg)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(1000)
         la, lo = pg.evaluate("S.loc")
         assert abs(la - 41.1497) < 0.001 and abs(lo + 8.6258) < 0.001, f"EXIF mal lido: {la},{lo}"
