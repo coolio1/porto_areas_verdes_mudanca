@@ -25,3 +25,10 @@ def test_pwa_sem_chave_nem_caminho_pessoal():
 def test_mosaicos_com_chave_carto():
     html = (APP / "web/index.html").read_text(encoding="utf-8")
     assert html.count("basemaps.cartocdn.com") == html.count("png?key=")
+
+
+def test_amp_da_pwa_igual_ao_da_api():
+    import re
+    html = (APP / "web/index.html").read_text(encoding="utf-8")
+    m = re.search(r"/\*AMP\*/const AMP=(.*?);/\*FIM_AMP\*/", html, re.S)
+    assert m and json.loads(m.group(1)) == json.loads((APP / "api/amp.json").read_text(encoding="utf-8"))

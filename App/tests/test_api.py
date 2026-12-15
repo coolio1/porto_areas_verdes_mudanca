@@ -63,9 +63,10 @@ def test_foto_publica_sem_exif_e_pequena(cli):
     assert max(im.size) <= 800 and not im.getexif()
 
 
-def test_fora_do_porto(cli):
+def test_area_metropolitana(cli):
     assert enviar(cli, lat="41.1579", lng="-8.6291").status_code == 201  # Foz, dentro
-    assert enviar(cli, lat="41.2000", lng="-8.5000").status_code == 422  # Maia/Gondomar
+    assert enviar(cli, lat="41.2000", lng="-8.5000").status_code == 201  # Maia/Gondomar: dentro da AMP
+    assert enviar(cli, lat="41.5500", lng="-8.4200").status_code == 422  # Braga, fora da AMP
     assert enviar(cli, lat="38.7", lng="-9.1").status_code == 422        # Lisboa
 
 
@@ -349,3 +350,11 @@ def test_redesenho_passa_na_segunda_tentativa_e_vai_ao_mapa(cli, monkeypatch):
     r = enviar(cli).json()
     out = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).json()
     assert out["publicada"] is True and out["defeitos"] == []
+
+
+def test_concelho_do_ponto():
+    from api.app import concelho_de
+    assert concelho_de(41.1579, -8.6291) == "Porto"
+    assert concelho_de(41.1333, -8.6100) == "Vila Nova de Gaia"
+    assert concelho_de(41.1850, -8.7000) == "Matosinhos"
+    assert concelho_de(38.7, -9.1) is None

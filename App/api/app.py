@@ -55,6 +55,17 @@ def dentro_do_porto(lat: float, lng: float) -> bool:
     return _dentro(PORTO, lat, lng)
 
 
+AMP = json.loads((AQUI / "amp.json").read_text(encoding="utf-8"))  # CAOP 2025, 17 concelhos da Área Metropolitana do Porto, ~30 m
+
+
+def concelho_de(lat: float, lng: float) -> str | None:
+    """Nome do concelho da AMP onde cai o ponto, ou None se estiver fora da Área Metropolitana."""
+    for c in AMP:
+        if any(_dentro(anel, lat, lng) for anel in c["p"]):
+            return c["n"]
+    return None
+
+
 FREGUESIAS = json.loads((AQUI / "freguesias.json").read_text(encoding="utf-8"))  # CAOP 2025, 7 freguesias, ~20 m
 
 
@@ -174,7 +185,7 @@ def limite(c, disp: str, tipo: str, hora: int, dia: int):
 
 def publico(r: sqlite3.Row) -> dict:
     return {"id": r["id"], "criado": r["criado"], "lat": r["lat"], "lng": r["lng"], "pol": r["pol"], "tipo": r["tipo"],
-            "texto": r["texto"], "rua": r["rua"], "freg": freguesia_de(r["lat"], r["lng"]), "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
+            "texto": r["texto"], "rua": r["rua"], "freg": freguesia_de(r["lat"], r["lng"]), "conc": concelho_de(r["lat"], r["lng"]), "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
             "ia": f"/ia-pub/{r['id']}.jpg" if r["ia"] == 1 else None}
 
 
@@ -215,8 +226,8 @@ async def criar(req: Request, foto: UploadFile = File(...), lat: float = Form(..
     texto = " ".join(texto.split())
     if not 3 <= len(texto) <= 500:
         raise HTTPException(422, "O texto deve ter entre 3 e 500 caracteres")
-    if not dentro_do_porto(lat, lng):
-        raise HTTPException(422, "Só aceitamos contributos dentro do concelho do Porto")
+    if not concelho_de(lat, lng):
+        raise HTTPException(422, "Só aceitamos contributos dentro da Área Metropolitana do Porto")
     dados = await foto.read(MAX_BYTES + 1)
     if len(dados) > MAX_BYTES:
         raise HTTPException(413, "Foto demasiado grande (máximo 8 MB)")
