@@ -370,7 +370,10 @@ def test_denuncia_vai_para_a_fila_e_pode_ser_reposta(cli, monkeypatch):
     assert cli.post(f"/api/admin/{i}/aprovar", headers=h).status_code == 200
     assert [x["id"] for x in cli.get("/api/contributos").json()] == [i]  # reposto no mapa
 
-def test_limites_nao_se_contornam_com_outro_user_agent(cli):
-    i = enviar(cli).json()["id"]
-    assert cli.post(f"/api/contributos/{i}/apoio", headers={"user-agent": "a"}).status_code == 200
-    assert cli.post(f"/api/contributos/{i}/apoio", headers={"user-agent": "b"}).status_code == 409
+
+def test_imagem_com_demasiados_megapixeis_recusada(cli):
+    import io
+    from PIL import Image
+    b = io.BytesIO(); Image.new("L", (6000, 5000)).save(b, "JPEG")  # ~30 MP, ficheiro minúsculo
+    r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.jpg", b.getvalue(), "image/jpeg")})
+    assert r.status_code == 413

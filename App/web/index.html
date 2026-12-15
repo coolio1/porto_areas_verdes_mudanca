@@ -209,7 +209,7 @@ function PROB(){return TIPOS.filter(t=>t.k==='p'&&!t.old).map(t=>`<button class=
 function verMapa(){S.sel=CONTR.findIndex(x=>x.id===S.ultimo);if(S.sel<0)S.sel=null;S.tela='mapa';draw()}
 async function guardar(b){b.disabled=true;try{const r=await fetch(S.iaUrl);const bl=await r.blob();const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download='porto-verde-redesenho.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){window.open(S.iaUrl,'_blank')}b.disabled=false}
 async function retirarMeu(b){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque outra vez para retirar tudo';return}const tk=TOK()[S.ultimo];if(!tk)return;b.disabled=true;const fd=new FormData();fd.append('token',tk);try{const r=await fetch(API+`api/contributos/${S.ultimo}/retirar`,{method:'POST',body:fd});if(r.ok){b.textContent='✓ Contributo retirado';S.ultimo=null;S.iaUrl=null;S.file=null;setTimeout(()=>ir('entrada'),900);return}}catch(e){}b.disabled=false;b.dataset.c='';b.textContent='Não foi possível retirar. Tente outra vez.'}
-async function enviarSo(){if(await enviar(true))ir('enviado')}
+async function enviarSo(){if(S.aEnviar)return;if(await enviar(true))ir('enviado')}
 const DES={sombra:{t:'Mais sombra',s:'Árvores e copas',def:'arvores',op:['arvores','pergola','velas'],c:'verde'},pe:{t:'Mais espaço a pé',s:'Passeios largos',def:'largo',op:['largo','carros','pedonal','sinais'],c:'andar'},bici:{t:'Bicicleta e autocarro',s:'Ciclovia, faixa bus',def:'ciclovia',op:['ciclovia','bus','bicicletas'],c:'mobil'},parar:{t:'Sítio para parar',s:'Bancos, jardim',def:'bancos',op:['bancos','chuva','mesasjogo'],c:'estar'},vida:{t:'Mais vida',s:'Esplanadas, feira',def:'esplanada',op:['esplanada','mercado','luzesuspensas'],c:'estar'},atravessar:{t:'Atravessar em segurança',s:'Passadeiras, menos carros',def:'passadeira',op:['passadeira','ilha','almofadas','rebaixamento'],c:'andar'}};
 function focoDes(){S.foco=(S.des||[]).map(d=>(S.pick||{})[d]||DES[d].def)}
 function des(d){S.des=S.des||[];const i=S.des.indexOf(d);if(i>=0)S.des.splice(i,1);else{S.des.push(d);if(S.des.length>2)S.des.shift()}focoDes();tudo()}
@@ -233,7 +233,7 @@ return `Assunto: sugestões de cidadãos, ${rua}
 
 Exmos. Senhores,
 
-Sobre a rua «${rua}» (${fregTxt(L)}, concelho ${S.concSel||'do Porto'}), foram registados ${L.length} contributo${L.length===1?'':'s'} de cidadãos no mapa público Porto Verde (portoverde.pt/sugerir), com ${ap} apoio${ap===1?'':'s'}.
+Sobre a rua «${rua}» (${fregTxt(L)}), foram registados ${L.length} contributo${L.length===1?'':'s'} de cidadãos no mapa público Porto Verde (portoverde.pt/sugerir), com ${ap} apoio${ap===1?'':'s'}.
 
 `+L.map(c=>'- '+TP[c.t].n+(c.texto?': '+c.texto:'')+' ('+c.a+' apoio'+(c.a===1?'':'s')+')').join('\n')+`\n\nPedimos que analisem estas sugestões. As fotografias estão desfocadas e as imagens geradas por IA são só ilustrações, não projectos. Os contributos são públicos, licença CC BY 4.0.
 
