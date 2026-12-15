@@ -30,20 +30,13 @@ try:
             pg.goto(URL); pg.wait_for_timeout(800)
             assert "CONTRIBUTOS NO MAPA" in pg.inner_text("body"), "entrada sem contagem"
             assert pg.evaluate("[...document.querySelectorAll('#cort img')].filter(i=>i.naturalWidth>0).length") == 2, "cortina antes/depois não carregou"
-            pg.get_by_role("button", name="Tirar fotografia").click()
             pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
             assert "GPS" in pg.inner_text("#gps"), "GPS não aplicado"
             pg.get_by_text("Confirmar local").click()
-            pg.fill("textarea", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
-            pg.get_by_text("Continuar").click()
+            pg.wait_for_selector("#pac")
             assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # aviso do ReportaPorto sempre visível
-            assert pg.get_by_text("PROBLEMA OU IDEIA").count() == 0  # fluxo fundido: uma só pergunta
-            pg.get_by_role("button", name="Árvores", exact=True).click()
-            pg.get_by_text("Enviar para o mapa").click()
-            pg.wait_for_selector("text=Contributo enviado", timeout=15000)
-            assert "Guarde este código" in pg.inner_text("body")
-            # redesenho (fornecedor simulado): oferta → escolher → gerar → antes/depois com rótulo de IA
-            pg.get_by_text("Escolher e ver").click()
+            assert pg.get_by_text("PROBLEMA OU IDEIA").count() == 0 and pg.locator("textarea").count() == 0  # fluxo fundido: uma só escolha
+            assert "Guarde este código" not in pg.inner_text("body")
             assert pg.locator("#lista button").count() >= 6 and pg.locator("#pac button").count() == 3, "catálogo não aparece"
             pg.fill("#pesq", "bicicleta"); assert pg.locator("#lista button").count() >= 2 and "Ciclovia" in pg.inner_text("#lista") or "bicicleta" in pg.inner_text("#lista").lower()
             pg.fill("#pesq", "")
@@ -53,10 +46,13 @@ try:
             pg.get_by_role("button", name="Fechar").click(); assert pg.locator("#exov").count() == 0
             assert pg.evaluate("[...document.querySelectorAll('#lista img')].every(i=>i.complete&&i.naturalWidth>0)"), "miniaturas sem imagem"
             pg.get_by_role("button", name="Rua fresca").click(); assert "2 de 2" in pg.inner_text("#barra")
-            pg.get_by_text("Gerar a imagem").click()
+            pg.fill("#livre", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
+            pg.get_by_text("Gerar e enviar").click()
             pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
             assert pg.evaluate("[...document.images].some(i=>i.alt.startsWith('Redesenho')&&i.naturalWidth>0)"), "imagem do redesenho não carregou"
-            assert pg.get_by_text("Partilhar antes e depois").count() == 1 and pg.locator("#cartao").count() == 1
+            assert pg.get_by_text("Partilhar antes e depois").count() == 1 and pg.locator("#cartao").count() == 1 and "Guarde este código" not in pg.inner_text("body")
+            pg.get_by_role("button", name="Antes", exact=True).click(); assert pg.evaluate("document.querySelector('#cartao img').alt") == "A sua fotografia"
+            pg.get_by_role("button", name="Depois", exact=True).click()
             pg.screenshot(path=str(Path(tmp) / f"{nome}_redesenho.png"))
             pg.get_by_text("Ver no mapa").click(); pg.wait_for_timeout(1200)
             assert "IDEIA" in pg.inner_text("body") or "Árvores" in pg.inner_text("body")
@@ -75,7 +71,6 @@ try:
         # sem GPS e sem tocar no mapa: "Confirmar local" não avança (o pino por defeito não conta)
         ctx = b.new_context(user_agent="pw-teste-semgps", viewport={"width": 375, "height": 812})
         pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(800)
-        pg.get_by_role("button", name="Tirar fotografia").click()
         pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
         pg.get_by_text("Confirmar local").click(); pg.wait_for_timeout(300)
         assert "Falta o local" in pg.inner_text("#gps") and pg.locator("textarea").count() == 0, "avançou sem local"
@@ -86,7 +81,6 @@ try:
         eg = Path(tmp) / "gps.jpg"; _I.new("RGB", (200, 150), (90, 120, 100)).save(eg, exif=ex)
         ctx = b.new_context(user_agent="pw-teste-exif", viewport={"width": 375, "height": 812})
         pg = ctx.new_page(); pg.on("pageerror", lambda e: erros.append(str(e))); pg.goto(URL); pg.wait_for_timeout(800)
-        pg.get_by_role("button", name="Tirar fotografia").click()
         pg.set_input_files("#gal", str(eg)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(1000)
         la, lo = pg.evaluate("S.loc")
         assert abs(la - 41.1497) < 0.001 and abs(lo + 8.6258) < 0.001, f"EXIF mal lido: {la},{lo}"
