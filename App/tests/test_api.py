@@ -389,3 +389,24 @@ def test_imagem_com_demasiados_megapixeis_recusada(cli):
     b = io.BytesIO(); Image.new("L", (6000, 5000)).save(b, "JPEG")  # ~30 MP, ficheiro minúsculo
     r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.jpg", b.getvalue(), "image/jpeg")})
     assert r.status_code == 413
+
+
+def test_redesenho_com_texto_livre_vai_sempre_a_revisao(cli, monkeypatch):
+    # revisão de segurança 2026-12-15: o campo livre do público não chega ao mapa sem ninguém ver
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    ok = cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores", "livre": "mais verde"}).json()
+    assert ok["publicada"] is False
+    assert cli.get("/api/contributos").json()[0]["ia"] in (None, "")
+
+
+def test_denuncia_nao_privada_so_oculta_com_3_ip_diferentes(cli, monkeypatch):
+    i = enviar(cli).json()["id"]
+    ips = iter(["a" * 24, "b" * 24, "c" * 24])
+    monkeypatch.setattr(cli.A, "dispositivo_ip", lambda req: next(ips))
+    monkeypatch.setattr(cli.A, "dispositivo", lambda req: "d" + str(id(req)))
+    for n in (1, 2):
+        assert cli.post(f"/api/contributos/{i}/denuncia", data={"motivo": "Conteúdo ofensivo"}).status_code == 200
+        assert len(cli.get("/api/contributos").json()) == 1, f"escondido com {n} denúncia(s)"
+    assert cli.post(f"/api/contributos/{i}/denuncia", data={"motivo": "Conteúdo ofensivo"}).status_code == 200
+    assert cli.get("/api/contributos").json() == []

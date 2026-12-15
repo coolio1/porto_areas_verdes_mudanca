@@ -297,8 +297,12 @@ def denunciar(i: int, req: Request, motivo: str = Form(...)):
         if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
             raise HTTPException(404, "Não encontrado")  # só se denuncia o que já está no mapa
         c.execute("INSERT INTO denuncias(contributo,motivo,quando) VALUES(?,?,?)", (i, motivo[:120], int(time.time())))
-        c.execute("UPDATE contributos SET estado='oculto' WHERE id=? AND estado='publicado'", (i,))  # oculta já; a revisão decide
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "denuncia", i, int(time.time())))
+        # Pessoa/matrícula (privacidade): oculta já. Outros motivos: só a partir de 3 IP diferentes, para um só
+        # pedido anónimo não esconder o mapa (revisão de segurança 2026-12-15); a revisão decide sempre.
+        distintos = c.execute("SELECT COUNT(DISTINCT disp) FROM acoes WHERE tipo='denuncia' AND alvo=?", (i,)).fetchone()[0]
+        if motivo.startswith("Aparece uma pessoa") or distintos >= 3:
+            c.execute("UPDATE contributos SET estado='oculto' WHERE id=? AND estado='publicado'", (i,))
         c.commit()
         return {"ok": True}
     finally:
@@ -605,7 +609,9 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         rot.save(DADOS / "iapub" / f"{i}.jpg", "JPEG", quality=88)
         aviso = "; ".join(av["problemas"]) if av["ok"] is False else None
         anteriores = c.execute("SELECT COUNT(*) FROM acoes WHERE tipo='redesenho' AND alvo=?", (i,)).fetchone()[0]
-        publica = limpa and av["ok"] is not False and anteriores <= 1  # «outra visão» com outro foco: o tipo/texto do mapa já não bate certo, vai à revisão
+        # «outra visão» com outro foco: o tipo/texto do mapa já não bate certo, vai à revisão. Texto livre do público
+        # também: vai sempre à revisão (revisão de segurança 2026-12-15: um insulto no campo livre ia ao mapa sem ninguém ver)
+        publica = limpa and av["ok"] is not False and anteriores <= 1 and not livre
         c.execute("UPDATE contributos SET ia=?, aviso=? WHERE id=?", (1 if publica else 0, aviso, i))  # limpa e sem defeitos → no mapa; dúvida → fila de revisão
         c.commit()
         feito = True
