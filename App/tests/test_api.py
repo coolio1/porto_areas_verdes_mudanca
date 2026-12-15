@@ -369,3 +369,8 @@ def test_denuncia_vai_para_a_fila_e_pode_ser_reposta(cli, monkeypatch):
     assert [(x["id"], x["alvo"]) for x in fila if x["texto"].startswith("DENUNCIADO")] == [(i, "foto")]
     assert cli.post(f"/api/admin/{i}/aprovar", headers=h).status_code == 200
     assert [x["id"] for x in cli.get("/api/contributos").json()] == [i]  # reposto no mapa
+
+def test_limites_nao_se_contornam_com_outro_user_agent(cli):
+    i = enviar(cli).json()["id"]
+    assert cli.post(f"/api/contributos/{i}/apoio", headers={"user-agent": "a"}).status_code == 200
+    assert cli.post(f"/api/contributos/{i}/apoio", headers={"user-agent": "b"}).status_code == 409

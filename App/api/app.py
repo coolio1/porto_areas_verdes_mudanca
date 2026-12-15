@@ -91,6 +91,13 @@ def dispositivo(req: Request) -> str:
     return hmac.new(segredo(), msg, hashlib.sha256).hexdigest()[:24]
 
 
+def dispositivo_ip(req: Request) -> str:
+    """Só IP (sem User-Agent, que se muda à vontade): para limites que não podem contornar-se com outro cabeçalho."""
+    ip = req.client.host if req.client else "?"
+    dia = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return hmac.new(segredo(), f"ip|{dia}|{ip}".encode(), hashlib.sha256).hexdigest()[:24]
+
+
 def ligar() -> sqlite3.Connection:
     c = sqlite3.connect(DADOS / "app.db")
     c.row_factory = sqlite3.Row
@@ -256,7 +263,7 @@ async def criar(req: Request, foto: UploadFile = File(...), lat: float = Form(..
 def apoiar(i: int, req: Request):
     c = ligar()
     try:
-        disp = dispositivo(req)
+        disp = dispositivo_ip(req)
         if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
             raise HTTPException(404, "Não encontrado")
         if c.execute("SELECT 1 FROM acoes WHERE disp=? AND tipo='apoio' AND alvo=?", (disp, i)).fetchone():
@@ -274,8 +281,10 @@ def apoiar(i: int, req: Request):
 def denunciar(i: int, req: Request, motivo: str = Form(...)):
     c = ligar()
     try:
-        disp = dispositivo(req)
-        limite(c, disp, "denuncia", 10, 30)
+        disp = dispositivo_ip(req)
+        limite(c, disp, "denuncia", 5, 10)
+        if c.execute("SELECT 1 FROM acoes WHERE disp=? AND tipo='denuncia' AND alvo=?", (disp, i)).fetchone():
+            return {"ok": True}  # já denunciou hoje: não conta duas vezes
         if not c.execute("SELECT 1 FROM contributos WHERE id=?", (i,)).fetchone():
             raise HTTPException(404, "Não encontrado")
         c.execute("INSERT INTO denuncias(contributo,motivo,quando) VALUES(?,?,?)", (i, motivo[:120], int(time.time())))
@@ -298,6 +307,8 @@ def retirar(i: int, token: str = Form(...)):
         (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
         (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
         (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
+        for f in (DADOS / "ia").glob(f"{i}_*"):
+            f.unlink(missing_ok=True)
         c.execute("UPDATE contributos SET ia=NULL WHERE id=?", (i,))
         c.commit()
         return {"ok": True}
@@ -412,7 +423,7 @@ def admin_ia(i: int, req: Request):
 def decidir_ia(i: int, acao: str, req: Request):
     _admin(req)
     if acao not in ("aprovar", "rejeitar"):
-        raise HTTPException(404, "Ação desconhecida")
+        raise HTTPException(404, "Acção desconhecida")
     c = ligar()
     try:
         if acao == "aprovar":
@@ -444,7 +455,7 @@ def ia_publica(i: int):
 def decidir(i: int, acao: str, req: Request):
     _admin(req)
     if acao not in ("aprovar", "rejeitar"):
-        raise HTTPException(404, "Ação desconhecida")
+        raise HTTPException(404, "Acção desconhecida")
     c = ligar()
     try:
         if acao == "aprovar":
@@ -454,6 +465,8 @@ def decidir(i: int, acao: str, req: Request):
             (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
             (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
             (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
+            for f in (DADOS / "ia").glob(f"{i}_*"):
+                f.unlink(missing_ok=True)
             c.execute("UPDATE contributos SET ia=NULL WHERE id=?", (i,))
         c.commit()
         return {"ok": True}
@@ -531,7 +544,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
             raise HTTPException(410, "A foto original já foi apagada; o redesenho tem de ser pedido nos primeiros dias")
         if not ia.configurado():
             raise HTTPException(503, "Redesenho indisponível")
-        disp = dispositivo(req)
+        disp = dispositivo_ip(req)
         limite(c, disp, "redesenho", 2, 2)  # 2 por dispositivo e dia (a segunda é «outra visão»)
         if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
@@ -573,7 +586,8 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         (DADOS / "iapub").mkdir(exist_ok=True)
         rot.save(DADOS / "iapub" / f"{i}.jpg", "JPEG", quality=88)
         aviso = "; ".join(av["problemas"]) if av["ok"] is False else None
-        publica = limpa and av["ok"] is not False
+        anteriores = c.execute("SELECT COUNT(*) FROM acoes WHERE tipo='redesenho' AND alvo=?", (i,)).fetchone()[0]
+        publica = limpa and av["ok"] is not False and anteriores <= 1  # «outra visão» com outro foco: o tipo/texto do mapa já não bate certo, vai à revisão
         c.execute("UPDATE contributos SET ia=?, aviso=? WHERE id=?", (1 if publica else 0, aviso, i))  # limpa e sem defeitos → no mapa; dúvida → fila de revisão
         c.commit()
         return {"url": f"/ia/{nome}", "antes": f"/ia/{i}_{chave}_antes.jpg", "fornecedor": forn, "publicada": publica, "defeitos": av["problemas"] if av["ok"] is False else []}

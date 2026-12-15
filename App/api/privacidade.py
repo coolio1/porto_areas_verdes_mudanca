@@ -7,6 +7,7 @@ Política (defesa em profundidade; nenhum detector tem 100 % de recall):
  3. a imagem toda é reduzida a 640 px e levemente suavizada: caras e matrículas pequenas ou longe ficam ilegíveis;
  4. se um detector falhar: desfoque total (nunca publica sem filtro).
 """
+import threading
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -18,6 +19,9 @@ LADO = 640
 MODELO = Path(__file__).resolve().parent / "modelos" / "face_detection_yunet_2023mar.onnx"
 PADRAO = re.compile(r"^[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}$")
 LIMIAR = 0.45
+
+
+_TRINCO = threading.Lock()
 
 
 @lru_cache(maxsize=1)
@@ -40,9 +44,10 @@ def _caras(im: Image.Image) -> list[tuple[int, int, int, int]]:
     esc = 1280 / max(im.size)
     g = im.resize((round(im.width * esc), round(im.height * esc)), Image.LANCZOS)
     arr = np.asarray(g)[:, :, ::-1].copy()  # BGR
-    det = _yunet()
-    det.setInputSize((g.width, g.height))
-    _, faces = det.detect(arr)
+    with _TRINCO:  # a instância do YuNet não é segura entre threads
+        det = _yunet()
+        det.setInputSize((g.width, g.height))
+        _, faces = det.detect(arr)
     out = []
     for f in (faces if faces is not None else []):
         x, y, w, h = f[:4] / esc
