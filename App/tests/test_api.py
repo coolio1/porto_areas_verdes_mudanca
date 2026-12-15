@@ -358,3 +358,14 @@ def test_concelho_do_ponto():
     assert concelho_de(41.1333, -8.6100) == "Vila Nova de Gaia"
     assert concelho_de(41.1850, -8.7000) == "Matosinhos"
     assert concelho_de(38.7, -9.1) is None
+
+
+def test_denuncia_vai_para_a_fila_e_pode_ser_reposta(cli, monkeypatch):
+    monkeypatch.setattr(cli.A, "ADMIN_TOKEN", "segredo-teste")
+    i = enviar(cli).json()["id"]
+    assert cli.post(f"/api/contributos/{i}/denuncia", data={"motivo": "Aparece uma pessoa"}).status_code == 200
+    h = {"x-admin": "segredo-teste"}
+    fila = cli.get("/api/admin/fila", headers=h).json()
+    assert [(x["id"], x["alvo"]) for x in fila if x["texto"].startswith("DENUNCIADO")] == [(i, "foto")]
+    assert cli.post(f"/api/admin/{i}/aprovar", headers=h).status_code == 200
+    assert [x["id"] for x in cli.get("/api/contributos").json()] == [i]  # reposto no mapa

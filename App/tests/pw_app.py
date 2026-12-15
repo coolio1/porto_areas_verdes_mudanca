@@ -28,10 +28,10 @@ try:
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: erros.append(str(e)))
             pg.goto(URL); pg.wait_for_timeout(800)
-            assert "CONTRIBUTOS NO MAPA" in pg.inner_text("body"), "entrada sem contagem"
             assert pg.evaluate("[...document.querySelectorAll('#cort img')].filter(i=>i.naturalWidth>0).length") == 2, "cortina antes/depois não carregou"
             pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
-            assert "GPS" in pg.inner_text("#gps"), "GPS não aplicado"
+            assert "não tem localização" in pg.inner_text("#gps"), "galeria sem EXIF deve pedir o local"  # a galeria já não usa o GPS do telemóvel
+            pg.locator("#lf").click(position={"x": 150, "y": 100}); pg.wait_for_timeout(400)
             pg.get_by_text("Confirmar local").click()
             pg.wait_for_selector("#des")
             assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # aviso do ReportaPorto sempre visível

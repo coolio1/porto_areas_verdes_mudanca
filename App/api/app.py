@@ -383,7 +383,9 @@ def fila(req: Request):
                  for r in c.execute("SELECT id, texto FROM contributos WHERE revisto=0 AND estado='publicado' ORDER BY criado")]
         ias = [{"id": r["id"], "alvo": "ia", "texto": "REDESENHO IA" + (" · DEFEITOS: " + r["aviso"] if r["aviso"] else "") + " · " + r["texto"], "foto": f"/api/admin/ia/{r['id']}.jpg"}
                for r in c.execute("SELECT id, texto, aviso FROM contributos WHERE ia=0 AND estado='publicado' ORDER BY criado")]
-        return fotos + ias
+        denuncias = [{"id": r["id"], "alvo": "foto", "texto": "DENUNCIADO · " + r["texto"], "foto": f"/api/admin/foto/{r['id']}.jpg"}
+                     for r in c.execute("SELECT id, texto FROM contributos WHERE estado='oculto' ORDER BY criado")]
+        return fotos + ias + denuncias
     finally:
         c.close()
 
@@ -446,7 +448,7 @@ def decidir(i: int, acao: str, req: Request):
     c = ligar()
     try:
         if acao == "aprovar":
-            c.execute("UPDATE contributos SET revisto=1 WHERE id=? AND estado='publicado'", (i,))
+            c.execute("UPDATE contributos SET revisto=1, estado='publicado' WHERE id=? AND estado IN('publicado', 'oculto')", (i,))
         else:
             c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
             (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
