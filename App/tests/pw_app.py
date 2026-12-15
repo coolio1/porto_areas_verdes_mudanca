@@ -33,11 +33,11 @@ try:
             pg.set_input_files("#gal", str(foto)); pg.wait_for_selector("#lf"); pg.wait_for_timeout(800)
             assert "GPS" in pg.inner_text("#gps"), "GPS não aplicado"
             pg.get_by_text("Confirmar local").click()
-            pg.wait_for_selector("#pac")
+            pg.wait_for_selector("#des")
             assert pg.locator(".avisocmp a[href*='reportaporto.cm-porto.pt']").count() == 1  # aviso do ReportaPorto sempre visível
             assert pg.get_by_text("PROBLEMA OU IDEIA").count() == 0 and pg.locator("textarea").count() == 0  # fluxo fundido: uma só escolha
             assert "Guarde este código" not in pg.inner_text("body")
-            assert pg.locator("#lista button").count() >= 6 and pg.locator("#pac button").count() == 3, "catálogo não aparece"
+            assert pg.locator("#des > div > div").count() == 6, "faltam os seis desejos"; pg.get_by_text("VER TODAS AS IDEIAS").click(); assert pg.locator("#lista button").count() >= 6, "catálogo não aparece"
             pg.fill("#pesq", "bicicleta"); assert pg.locator("#lista button").count() >= 2 and "Ciclovia" in pg.inner_text("#lista") or "bicicleta" in pg.inner_text("#lista").lower()
             pg.fill("#pesq", "")
             pg.locator("#lista button[aria-label^='Ver exemplo']").first.click(); pg.wait_for_selector("#exov img")
@@ -45,7 +45,7 @@ try:
             pg.screenshot(path=str(Path(tmp) / f"{nome}_exemplo.png"))
             pg.get_by_role("button", name="Fechar").click(); assert pg.locator("#exov").count() == 0
             assert pg.evaluate("[...document.querySelectorAll('#lista img')].every(i=>i.complete&&i.naturalWidth>0)"), "miniaturas sem imagem"
-            pg.get_by_role("button", name="Rua fresca").click(); assert "2 de 2" in pg.inner_text("#barra")
+            pg.get_by_role("button", name="Mais sombra").click(); pg.get_by_role("button", name="Mais vida").click(); assert "2 de 2" in pg.inner_text("#barra") and "Pérgola" in pg.inner_text("#afina"), "afinar não aparece"
             pg.fill("#livre", "Passeio estreito junto à paragem, não passa uma cadeira de rodas")
             pg.get_by_text("Gerar e enviar").click()
             pg.wait_for_selector("text=GERADO POR IA", timeout=20000); pg.wait_for_timeout(500)
