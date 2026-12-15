@@ -147,6 +147,18 @@ def test_redesenho_so_pelo_autor_e_com_rotulo(cli, monkeypatch):
     assert cli.post(base, data={"token": r["token"], "focos": "arvores"}).status_code == 429  # 2 por dia
 
 
+def test_recuperar_ultimo_redesenho_so_o_autor(cli, monkeypatch):
+    _ia_ok(monkeypatch, cli)
+    r = enviar(cli).json()
+    base = f"/api/contributos/{r['id']}/redesenho"
+    assert cli.get(base, headers={"x-token": r["token"]}).status_code == 404  # ainda não há
+    ok = cli.post(base, data={"token": r["token"], "focos": "arvores"}).json()
+    assert cli.get(base, headers={"x-token": "errado"}).status_code == 403
+    assert cli.get(base).status_code == 403
+    rec = cli.get(base, headers={"x-token": r["token"]}).json()
+    assert rec["url"] == ok["url"] and rec["antes"] == ok["antes"] and rec["publicada"] is True
+
+
 def test_redesenho_limpo_vai_logo_para_o_mapa(cli, monkeypatch):
     _ia_ok(monkeypatch, cli)
     r = enviar(cli).json()

@@ -30,13 +30,19 @@ def _yunet():
     return cv2.FaceDetectorYN.create(str(MODELO), "", (320, 320), LIMIAR, 0.3, 5000)
 
 
-@lru_cache(maxsize=1)
+_OCR = None
+
+
 def _ocr():
-    try:
-        from rapidocr_onnxruntime import RapidOCR
-        return RapidOCR()
-    except Exception:
-        return None
+    """OCR das matrículas; a falha não fica em cache (tenta de novo no pedido seguinte)."""
+    global _OCR
+    if _OCR is None:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            _OCR = RapidOCR()
+        except Exception:
+            return None
+    return _OCR
 
 
 def _caras(im: Image.Image) -> list[tuple[int, int, int, int]]:
@@ -55,9 +61,12 @@ def _caras(im: Image.Image) -> list[tuple[int, int, int, int]]:
     return out
 
 
-def _matriculas(im: Image.Image) -> list[tuple[int, int, int, int]]:
+def _matriculas(im: Image.Image, exigir: bool = False) -> list[tuple[int, int, int, int]]:
+    """`exigir=True`: sem OCR levanta erro (quem envia a imagem a terceiros não pode seguir sem ver as matrículas)."""
     ocr = _ocr()
     if ocr is None:
+        if exigir:
+            raise RuntimeError("OCR indisponível")
         return []
     esc = 1280 / max(im.size)
     g = im.resize((round(im.width * esc), round(im.height * esc)), Image.LANCZOS)
@@ -85,7 +94,7 @@ def detectar(im: Image.Image) -> dict:
     im = im.convert("RGB")
     im.thumbnail((LADO, LADO))
     try:
-        return {"caras": len(_caras(im)), "matriculas": len(_matriculas(im)), "falhou": False}
+        return {"caras": len(_caras(im)), "matriculas": len(_matriculas(im, True)), "falhou": False}
     except Exception:
         return {"caras": 0, "matriculas": 0, "falhou": True}
 
@@ -97,7 +106,7 @@ def sanear_para_ia(im: Image.Image, lado: int = 1280) -> Image.Image:
     im.thumbnail((lado, lado))
     for c in _caras(im):
         _cobrir(im, c, 0.6)
-    for m in _matriculas(im):
+    for m in _matriculas(im, True):
         _cobrir(im, m, 0.4)
     return im
 

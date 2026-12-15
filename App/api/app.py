@@ -294,8 +294,8 @@ def denunciar(i: int, req: Request, motivo: str = Form(...)):
         limite(c, disp, "denuncia", 5, 10)
         if c.execute("SELECT 1 FROM acoes WHERE disp=? AND tipo='denuncia' AND alvo=?", (disp, i)).fetchone():
             return {"ok": True}  # já denunciou hoje: não conta duas vezes
-        if not c.execute("SELECT 1 FROM contributos WHERE id=?", (i,)).fetchone():
-            raise HTTPException(404, "Não encontrado")
+        if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
+            raise HTTPException(404, "Não encontrado")  # só se denuncia o que já está no mapa
         c.execute("INSERT INTO denuncias(contributo,motivo,quando) VALUES(?,?,?)", (i, motivo[:120], int(time.time())))
         c.execute("UPDATE contributos SET estado='oculto' WHERE id=? AND estado='publicado'", (i,))  # oculta já; a revisão decide
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "denuncia", i, int(time.time())))
@@ -512,7 +512,10 @@ def rotular_ia(im: Image.Image) -> Image.Image:
     try:
         fonte = ImageFont.truetype("arial.ttf", int(h * .6))
     except Exception:
-        fonte = ImageFont.load_default()
+        try:
+            fonte = ImageFont.truetype("DejaVuSans.ttf", int(h * .6))  # Linux (VPS)
+        except Exception:
+            fonte = ImageFont.load_default(size=int(h * .6))
     d.text((10, im.height - h + h * .18), "GERADO POR IA · Porto Verde · ilustração, não projecto", fill=(250, 250, 247), font=fonte)
     return im
 
@@ -555,6 +558,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         if not ia.configurado():
             raise HTTPException(503, "Redesenho indisponível")
         disp = dispositivo(req); ip = dispositivo_ip(req)
+        c.execute("BEGIN IMMEDIATE")  # contagem e reserva numa só transacção: pedidos simultâneos não passam todos o limite
         limite(c, disp, "redesenho", 2, 2)  # 2 por dispositivo e dia (a segunda é «outra visão»)
         limite(c, ip, "redesenho_ip", 20, 20)  # tecto por IP, largo para redes partilhadas
         if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
@@ -612,6 +616,25 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         raise
     finally:
         c.close()
+
+
+@app.get("/api/contributos/{i}/redesenho")
+def ultimo_redesenho(i: int, req: Request):
+    """Devolve o último redesenho ao autor (cabeçalho x-token): recupera o resultado se a ligação caiu a meio da geração."""
+    tk = req.headers.get("x-token", "")
+    c = ligar()
+    try:
+        r = c.execute("SELECT token_hash, ia, aviso FROM contributos WHERE id=? AND estado='publicado'", (i,)).fetchone()
+        if not r or not tk or not hmac.compare_digest(r["token_hash"], hashlib.sha256(tk.encode()).hexdigest()):
+            raise HTTPException(403, "Só quem enviou pode ver o redesenho")
+    finally:
+        c.close()
+    fs = [f for f in (DADOS / "ia").glob(f"{i}_*.jpg") if not f.name.endswith("_antes.jpg")]
+    if not fs:
+        raise HTTPException(404, "Ainda não há redesenho")
+    f = max(fs, key=lambda x: x.stat().st_mtime)
+    return {"url": f"/ia/{f.name}", "antes": f"/ia/{f.stem}_antes.jpg", "publicada": r["ia"] == 1,
+            "defeitos": [x for x in (r["aviso"] or "").split("; ") if x]}
 
 
 @app.get("/ia/{nome}")
