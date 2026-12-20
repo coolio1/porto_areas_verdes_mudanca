@@ -55,6 +55,18 @@ layout: default
       {%- endfor %}
     </div>
     {%- endif %}
+    {%- assign vizinhos_ = site.espacos | where: "concelho", page.concelho | where_exp: "e", "e.url != page.url" | sort: "titulo" -%}
+    {%- if vizinhos_.size > 0 %}
+    <nav class="ver-tambem" aria-label="Outros espaços verdes">
+      <h2>Outros espaços verdes em {{ page.concelho | escape }}</h2>
+      <ul>
+        {%- for e in vizinhos_ limit: 8 %}
+        <li><a href="{{ e.url | relative_url }}">{{ e.titulo | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+      <p><a href="{{ '/50espacos/' | relative_url }}">Todos os espaços da campanha</a> · <a href="{{ '/mapa_unico/mapa_unico.html' | relative_url }}">Mapa do verde do Porto</a></p>
+    </nav>
+    {%- endif %}
   </article>
 </div>
 {%- if page.fotos.size > 0 %}

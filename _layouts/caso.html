@@ -97,5 +97,17 @@ layout: default
       </section>
       {%- endif %}
     </div>
+    {%- assign parecidos_ = site.casos | where: "tipo", page.tipo | where_exp: "c", "c.url != page.url" | sort: "ano" | reverse -%}
+    {%- if parecidos_.size > 0 %}
+    <nav class="ver-tambem" aria-label="Casos parecidos">
+      <h2>Casos parecidos</h2>
+      <ul>
+        {%- for c in parecidos_ limit: 6 %}
+        <li><a href="{{ c.url | relative_url }}">{{ c.titulo | escape }}</a> <span>({{ c.ano }})</span></li>
+        {%- endfor %}
+      </ul>
+      <p><a href="{{ '/casos/' | relative_url }}">Mapa de horrores e sucessos</a> · <a href="{{ '/casos/lista/' | relative_url }}">Lista completa</a></p>
+    </nav>
+    {%- endif %}
   </article>
 </div>

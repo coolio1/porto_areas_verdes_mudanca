@@ -233,3 +233,9 @@
 .folha .tit .ligacoes a { padding: 8px 11px; border: 1px solid #10212C; border-left-width: 0; background: #FAFAF7; color: #10212C; text-decoration: none; white-space: nowrap; }
 .folha .tit .ligacoes a:first-child { border-left-width: 1px; }
 .folha .tit .ligacoes a[aria-current="page"] { background: #10212C; color: #FAFAF7; }
+
+.ver-tambem { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid rgba(16,33,44,.18); font-size: 15px; }
+.ver-tambem h2 { font-size: 17px; margin: 0 0 8px; }
+.ver-tambem ul { margin: 0 0 12px; padding-left: 20px; }
+.ver-tambem li span { color: #4a5a63; }
+.ver-tambem p { margin: 0; font-size: 13px; }
