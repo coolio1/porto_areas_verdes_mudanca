@@ -237,7 +237,7 @@ Nota de coerência: árvores mais solo/relva em 2024–25 somam 1 471 ha (35,5 
 ## Mapas interativos
 
 - **[Mapa histórico (1985–2024)]({{ site.baseurl }}/mapa_unico/mapa_unico.html#tema=historico)** — alternância entre épocas, vegetação por píxel, zonas de perda e ganho
-- **[Mapa detalhado (2016–2025)]({{ site.baseurl }}/mapa.html)** — classificação árvores/solo/edificado a 10 m
+- **[Mapa detalhado (2016–2025)]({{ site.baseurl }}/mapa_unico/mapa_unico.html#tema=hoje)** — classificação árvores/solo/edificado a 10 m
 
 ---
 
