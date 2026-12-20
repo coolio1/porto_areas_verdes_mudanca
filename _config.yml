@@ -1,5 +1,5 @@
-title: "Porto Verde — Monitorizar o Ambiente com Dados de Satelite"
-description: "Artigos sobre GIS, ambiente e detecao remota em Portugal, usando Google Earth Engine."
+title: "Porto Verde — Espaços verdes do Porto"
+description: "Mapas, árvores e dados abertos sobre os espaços verdes do Porto: acessibilidade, história desde 1947, casos e a campanha dos 50 espaços."
 url: "https://portoverde.pt"
 baseurl: ""
 lang: pt
@@ -20,6 +20,39 @@ collections:
 defaults:
   - scope:
       path: ""
+      type: "pages"
+    values:
+      image: /assets/images/partilha-porto-verde.jpg
+  - scope:
+      path: "mapa/mapa.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "ndvi_historico/ndvi_historico.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "interiores/interiores_quarteiroes.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "1947/orto_1947.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "acessibilidade/acessibilidade_verde.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "acessibilidade/conversao_verde.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "sugerir/revisao.html"
+    values:
+      sitemap: false
+  - scope:
+      path: ""
       type: "posts"
     values:
       layout: "post"
@@ -29,6 +62,7 @@ defaults:
     values:
       layout: "espaco"
       wide: true
+      image: /assets/images/partilha-porto-verde.jpg
   - scope:
       path: ""
       type: "casos"
@@ -36,6 +70,7 @@ defaults:
       layout: "caso"
       wide: true
       fontes: "Imprensa, actas e arquivos citados em cada caso"
+      image: /assets/images/partilha-porto-verde.jpg
   - scope:
       path: "50espacos"
     values:
@@ -49,6 +84,7 @@ plugins:
   - jekyll-feed
 
 exclude:
+  - "*.tpl.html"
   - "*.py"
   - "*.pyc"
   - "__pycache__/"
