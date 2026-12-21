@@ -98,3 +98,11 @@ def test_stcp_so_junta_dias_que_a_recolha_propria_nao_tem(pasta_csv, tmp_path):
     assert sorted(df.veiculo) == ["b", "v"]                          # o dia 9 vem só da recolha própria
     assert df.set_index("veiculo").derivada.to_dict() == {"b": True, "v": False}
     assert len(dados.carregar(propria)) == 1                         # sem pacote, tudo como antes
+
+
+def test_dia_sem_recolha_nao_parte_a_leitura(pasta_csv, tmp_path):
+    pasta = pasta_csv("posicoes_2026-11-09.csv", [L("a", "2026-11-09T10:00:00Z", "2026-11-09T10:00:30Z")])
+    cab = "recebido_utc,observado_utc,veiculo,lon,lat,velocidade,direccao,linha,sentido,viagem\n"
+    (pasta / "posicoes_2026-11-10.csv").write_text(cab, encoding="utf-8")   # dia só com o cabeçalho
+    df = dados.carregar(pasta)
+    assert list(df.veiculo) == ["a"] and str(df.kmh.dtype) == "float64"

@@ -62,7 +62,8 @@ def carregar(pasta: Path, pasta_stcp: Path | None = None) -> pd.DataFrame:
     """
     partes = [pd.read_csv(f, dtype={"linha": str, "viagem": str, "veiculo": str})
               for f in sorted(Path(pasta).glob("posicoes_*.csv*"))]
-    df = pd.concat(partes, ignore_index=True)
+    # dias sem recolha (só o cabeçalho) deixam as colunas numéricas como texto e partem o concat (5–17 Dez 2026)
+    df = pd.concat([p for p in partes if len(p)], ignore_index=True)
     df = df.drop_duplicates(["veiculo", "observado_utc"])
     df["obs"] = pd.to_datetime(df.observado_utc, utc=True)
     atraso = (pd.to_datetime(df.recebido_utc, utc=True) - df.obs).dt.total_seconds()
