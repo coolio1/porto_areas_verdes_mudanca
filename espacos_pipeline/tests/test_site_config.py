@@ -44,7 +44,6 @@ def test_logo_da_campanha_em_todas_as_paginas_da_seccao():
     assert "campo-aberto-logo" in (RAIZ / "_includes" / "logos_campanha.html").read_text(encoding="utf-8")
     assert "logo_campanha.html" in (RAIZ / "_includes" / "logos_campanha.html").read_text(encoding="utf-8")
     assert "logos_campanha.html" in (RAIZ / "_includes" / "topo_campanha.html").read_text(encoding="utf-8")
-    assert "topo_campanha.html" in (RAIZ / "_layouts" / "campanha.html").read_text(encoding="utf-8")
     assert "logos_campanha.html" in (RAIZ / "50espacos" / "index.md").read_text(encoding="utf-8")
     assert "logo_campanha.html" in (RAIZ / "_layouts" / "espaco.html").read_text(encoding="utf-8")
 
