@@ -13,10 +13,36 @@ estado_actual: por verificar
 fotos: [{"src": "/50espacos/media/quinta-do-monte/01.jpg"}, {"src": "/50espacos/media/quinta-do-monte/02.jpg"}, {"src": "/50espacos/media/quinta-do-monte/03.jpg"}, {"src": "/50espacos/media/quinta-do-monte/04.jpg"}, {"src": "/50espacos/media/quinta-do-monte/05.jpg"}, {"src": "/50espacos/media/quinta-do-monte/06.jpg"}, {"src": "/50espacos/media/quinta-do-monte/delimitacao.jpg"}]
 fontes: ["Ficha de 2006–2008", "Compilação 2014–2016 (PDF de 2018)", "Webnode da campanha", "Lista de Abril de 2009"]
 ---
-A Quinta do Monte situa-se na Foz Velha, freguesia da Foz do Douro (coordenadas 41,15; -8,67), entre a Travessa Alegre e uma rua com o nome de um padre local, perto da Capela de Nossa Senhora da Conceição. Tem cerca de 1,6 ha e é um jardim com árvores centenárias, algumas das quais estavam a morrer, e diversas árvores de grande porte e espécies nobres (castanheiros, áceres, tílias e várias palmeiras Phoenix canariensis). É apontada como o único espaço verde da Foz Velha, zona histórica classificada, que ainda não foi destruído; nos seus jardins nidificam papagaios e periquitos e, ao que parece, um falcão e um gaio, sem outras espécies de relevância faunística para além dos passeriformes comuns.
+A Quinta do Monte, também conhecida por Quinta do Nassau, é uma quinta privada de cerca de 1,6 ha na Foz Velha, freguesia da Foz do Douro, no Porto. Tem um palacete, uma capela e um jardim com árvores centenárias. Em 2006–2008 era o único espaço verde da Foz Velha ainda não destruído, mas a casa estava ao abandono e a quinta tinha sido alvo de projectos de construção.
 
-É uma quinta do século XVIII, com origens bastante anteriores, ligada aos Beneditinos e ao Castelo da Foz, pertencente ao couto de S. João Baptista da Foz do Douro, do Mosteiro Beneditino de Santo Tirso. Conhecem-se os foreiros desde 1600 e poucos. Entre os finais do século XVIII e princípios do XIX foi residência no Porto de um príncipe estrangeiro; os herdeiros queixaram-se depois dos danos dos bombardeamentos de 1833–34, durante o Cerco do Porto. Foi residência de uma família ligada ao comércio do vinho em meados do século XIX e passou por várias mãos até ser vendida. Segundo um descendente do anterior proprietário, existe um túnel até à Igreja de S. João da Foz. A importância patrimonial do conjunto arquitectónico é muito grande, mas tem sido votado ao abandono.
+## Onde fica
 
-Em 2002 o IPPAR abriu o processo de classificação da Foz Velha (despacho de 20 de Agosto de 2002), que abrangia a quinta e outra contígua; a própria proprietária pediu ao IPPAR a inclusão da quinta na área a proteger. Havia pedidos de licenciamento e, a 25 de Novembro de 2002, o IPPAR deu parecer favorável, com condicionantes, a um projecto de edifícios na quinta. A Campo Aberto escreveu ao IPPAR, à proprietária e aos vereadores do Urbanismo e do Ambiente da Câmara, propôs a 3 de Dezembro integrar a quinta na Carta Verde do PDM então em revisão e sugeriu uma visita guiada pública, já que os proprietários não permitiam o acesso.
+A quinta ocupa cerca de metade de um quarteirão no alto da Foz Velha, limitado pela Travessa Alegre, pela Rua de Montebelo e pela Rua Padre Luís Cabral, a antiga Rua Central. Fica perto da Capela de Nossa Senhora da Conceição, na Rua Diogo Botelho. Um estudo publicado em 2023 sobre o traçado da Foz Velha destaca este quarteirão, no meio do núcleo antigo, pelos terrenos grandes e pela pouca construção. O mesmo estudo descreve a quinta como um conjunto de palacete, capela e dependências rodeados de jardins que formam um parque, e mostra que já aparece com este nome na planta topográfica do Porto de 1892.
 
-A quinta é privada e alvo de especulação imobiliária: já existiram projectos de urbanização total, travados pela intervenção da Junta de Freguesia da Foz do Douro, e há suspeitas de que o mesmo projecto ou outro esteja a ser preparado. No PDM do Porto está classificada como «área de frente urbana contínua em consolidação» (50%) e «área verde de utilização pública», onde se inclui a casa senhorial (50%), na carta de qualificação do solo, e como «área classificada ou em vias de classificação» e zona de protecção ZEP/ZAP na carta de condicionantes; não está em Reserva Agrícola Nacional nem Reserva Ecológica Nacional. As ameaças são a pressão urbanística, o abate de árvores e o abandono do palacete. Sugeriu-se o uso para turismo rural e espaço verde público, com a participação da Câmara Municipal do Porto, do IPPAR e da Junta de Freguesia da Foz do Douro.
+## O que lá existe
+
+O jardim tem árvores de grande porte e de espécies nobres: castanheiros, áceres, tílias e várias palmeiras-das-canárias (*Phoenix canariensis*). Em 2006–2008 algumas das árvores centenárias estavam a morrer. Nos jardins nidificavam papagaios e periquitos e havia sinais de um falcão e de um gaio; de resto, só passeriformes comuns.
+
+## História
+
+A quinta é do século XVIII, mas tem origens mais antigas, ligadas aos Beneditinos e ao Castelo da Foz. Pertencia ao couto de São João Baptista da Foz do Douro, do Mosteiro Beneditino de Santo Tirso, e conhecem-se os foreiros desde o início do século XVII. Entre o fim do século XVIII e o início do XIX pertenceu a um príncipe da casa de Nassau, que ali tinha residência no Porto. Os herdeiros queixaram-se dos estragos dos bombardeamentos de 1833–34, durante o Cerco do Porto. Em meados do século XIX foi residência da família de um barão e passou depois por várias mãos até ser vendida. Segundo um descendente de um antigo proprietário, um túnel liga a quinta à Igreja de São João da Foz. Em 2006–2008 o conjunto arquitectónico, de grande valor, estava ao abandono.
+
+## Estatuto e protecção
+
+Em Agosto de 2002 o IPPAR, então o instituto do património, abriu o processo de classificação da Foz Velha. Segundo a planta do processo, a área abrangia a Quinta do Monte e uma quinta vizinha. Nesse ano chegou também ao IPPAR um pedido para incluir a quinta na zona a proteger. Havia, porém, pedidos de licenciamento para as duas quintas, e em Novembro de 2002 o IPPAR deu parecer favorável, com condicionantes, a um projecto de edifícios na Quinta do Monte. A Campo Aberto escreveu ao IPPAR e aos vereadores do Urbanismo e do Ambiente da Câmara do Porto. Defendeu que a casa e o jardim formam um todo e propôs que a quinta entrasse na Carta Verde do PDM, então em revisão. Pediu ainda uma visita guiada aberta ao público, porque os donos não deixavam entrar.
+
+Em 2013 a Foz Velha foi classificada como conjunto de interesse público (Portaria n.º 323/2013).
+
+No PDM de 2006, metade da quinta estava como «área de frente urbana contínua em consolidação» e a outra metade, com a casa senhorial, como «área verde de utilização pública». Na carta de condicionantes aparecia como área classificada ou em vias de classificação e zona de protecção. Não estava em Reserva Agrícola Nacional nem em Reserva Ecológica Nacional.
+
+## Ameaças e o que se propõe
+
+As ameaças são a pressão imobiliária, o abate de árvores e o abandono do palacete. Já houve projectos para urbanizar a quinta toda, travados pela Junta de Freguesia da Foz do Douro. Em 2006–2008 suspeitava-se de que um novo projecto estivesse a ser preparado. A proposta é recuperar a quinta para turismo e para espaço verde público, preservando o património natural e histórico, com a Câmara do Porto, a Junta de Freguesia e o organismo do património.
+
+## Fontes consultadas
+
+- Ficha do espaço n.º 1591, campanha 50 Espaços Verdes (2006–2008)
+- Lista de espaços da campanha no sítio da Campo Aberto (c. 2017–2020)
+- Cartas da Campo Aberto sobre a Quinta do Monte (24 de Setembro de 2002), ao IPPAR (15 de Outubro e 2 de Dezembro de 2002) e à Câmara Municipal do Porto (3 de Dezembro de 2002)
+- [Análisis urbano de la Foz do Douro: la división del territorio de Foz Velha como estudio de caso, De Arte n.º 22 (2023)](https://dialnet.unirioja.es/descarga/articulo/9217172.pdf)
+- [Tribunal determinou «embargo total» da obra em Montebelo na Foz Velha do Porto, RTP](https://www.rtp.pt/noticias/cultura/tribunal-determinou-embargo-total-da-obra-em-montebelo-na-foz-velha-do-porto_n1091847)

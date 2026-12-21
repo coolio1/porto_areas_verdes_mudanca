@@ -2,14 +2,43 @@
 slug: rio-ferreira
 fontes_usadas: [ficha-2006-2008, pdf-2014-2016-camada-oficial, pdf-2014-2016-camada-campo-aberto, pdf-2014-2016-camada-cidadaos, pdf-2014-2016-camada-ultima-hora]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-O Rio Ferreira, com cerca de 21 ha segundo a ficha de candidatura, é o principal afluente do Rio Sousa. Nasce em Paços de Ferreira, atravessa Paredes, Valongo e Gondomar (Jovim, São Pedro da Cova e Foz do Sousa) e desagua no Sousa, em Foz do Sousa. É um rio de meandros, que corre num vale encaixado entre as Serras de Santa Justa, Pias e Castiçal, com gargantas apertadas e os «Saltos do Ferreira». A bacia tem 184 km² e cerca de 200 mil habitantes.
+O Rio Ferreira é o principal afluente do Rio Sousa. Nasce em Paços de Ferreira, passa por Paredes e Valongo e, já em Gondomar (Jovim, São Pedro da Cova e Foz do Sousa), desagua no Sousa, em Foz do Sousa; o troço proposto tem cerca de 21 ha, segundo a ficha de candidatura. Corre num vale encaixado entre as serras de Santa Justa, Pias e Castiçal, com margens ainda pouco construídas, e faz parte da Rede Natura 2000 e, desde 2017, do Parque das Serras do Porto. A água continua em mau estado, sobretudo por causa da poluição que chega dos concelhos a montante.
 
-Perto da foz as margens são pouco urbanizadas, com campos agrícolas e troços de galeria ripícola de amieiros, salgueiros e freixos, e nas margens mais escarpadas dominam pinheiros e eucaliptos. Neste vale, no Parque Paleozóico de Valongo, vivem fetos raros, como a Culcita macrocarpa, a Trichomanes speciosum e a Lycopodiella cernua; o Sítio Valongo da Rede Natura 2000 é dos mais importantes para a salamandra-lusitânica. Há plantas carnívoras, como as orvalhinhas e o pinheiro-baboso, lontras, texugos, morcegos nos fojos e 58 espécies de aves. Com o fecho de fábricas a montante voltaram os barbos e o guarda-rios.
+## O que lá existe
 
-A região do Vale do Sousa liga-se à nobreza medieval portuguesa e às ordens religiosas, e a Serra de Santa Justa guarda os mais importantes vestígios romanos de exploração de ouro no Norte do país, no distrito mineiro Dúrico-Beirão. Ao longo do rio há moinhos e azenhas abandonados. Os terrenos das margens, públicos e privados, estão em Reserva Agrícola Nacional e Reserva Ecológica Nacional e integram o Sítio Valongo, com 649 ha em Gondomar.
+É um rio de meandros. Ao cortar as cristas de quartzito das serras de Santa Justa e Pias abriu gargantas apertadas, os chamados «Saltos do Ferreira». A bacia tem 184 km² e cerca de 200 mil habitantes.
 
-O rio já foi classificado como «extremamente poluído», por falta de saneamento, e sofre com a indústria, a pressão urbanística, as invasoras (eucalipto, acácias) e o abandono do património. Em 2009 foi assinado um protocolo para a sua recuperação, e o projecto «Corrente Rio Ferreira» fez o levantamento dos proprietários marginais e das ligações ilegais ao saneamento; segundo a Câmara, os níveis de poluição desceram. A Associação de Protecção dos Rios Sousa e Ferreira, fundada em 2010, faz caminhadas, plantações e acções de formação, mas alertou em 2014 para o provável aumento da poluição enquanto o saneamento não estiver concluído. Em 2017 as Serras de Santa Justa, Pias, Castiçal, Santa Iria, Flores e Banjas, com cerca de 6000 ha, foram classificadas como Paisagem Protegida Regional, gerida pela Associação de Municípios Parque das Serras do Porto.
+Perto da foz há campos agrícolas e troços de galeria ripícola (a mata que acompanha o rio) de amieiros, salgueiros-negros, freixos e choupos; nas encostas mais íngremes dominam pinheiros e eucaliptos. No vale, já no Parque Paleozóico de Valongo, vivem fetos raros como a Culcita macrocarpa, o Trichomanes speciosum e a Lycopodiella cernua, e o narciso Narcissus cyclamineus, um endemismo ibérico ameaçado. Há plantas carnívoras, como as orvalhinhas, a pinguícula e o pinheiro-baboso. O Sítio Valongo é também um dos lugares mais importantes para a salamandra-lusitânica.
 
-Sugere-se valorizar o património construído (moinhos, azenhas, pontes), eliminar as invasoras e repor espécies autóctones, dinamizar a agricultura, promover o desporto e a educação ambiental, despoluir o rio e criar praias fluviais.
+Na fauna contam-se lontras, texugos, morcegos-de-ferradura que se abrigam nos fojos e nas minas, e 58 espécies de aves. Depois do fecho de algumas fábricas a montante voltaram os barbos, e o guarda-rios começou a reaparecer, vindo do Sousa.
+
+## História
+
+A região do Vale do Sousa liga-se à nobreza medieval portuguesa e às ordens religiosas. A Serra de Santa Justa guarda os mais importantes vestígios romanos de exploração de ouro no Norte do país, no distrito mineiro Dúrico-Beirão. Ao longo do rio há muitos moinhos e azenhas; em 2006–2008 estavam quase todos abandonados.
+
+## Estatuto e protecção
+
+As margens são de terrenos públicos e privados, em Reserva Agrícola Nacional e Reserva Ecológica Nacional. O vale faz parte do Sítio Valongo da Rede Natura 2000, reconhecido pela Comissão Europeia em 7 de Dezembro de 2004: tem 2553 ha, dos quais 649 ha em Gondomar. Segundo o plano das linhas de água de Gondomar (2021), o Ferreira está em toda a sua extensão designado como zona de protecção de espécies aquáticas de interesse económico.
+
+Em 15 de Março de 2017 foi publicado no Diário da República o aviso que classifica as serras de Santa Justa, Pias, Castiçal, Santa Iria, Flores e Banjas, com cerca de 6000 ha, como Paisagem Protegida Regional. O Parque das Serras do Porto é gerido pela associação de municípios de Gondomar, Paredes e Valongo, criada em 18 de Abril de 2016. Em Gondomar abrange três uniões de freguesias: Fânzeres e São Pedro da Cova; Foz do Sousa e Covelo; Medas e Melres.
+
+## Poluição e o que se fez
+
+No plano de bacia do Douro de 1999, o Ferreira foi classificado como «extremamente poluído», sobretudo por falta de saneamento. Em 22 de Abril de 2009, as câmaras de Gondomar, Paços de Ferreira e Valongo e a empresa Águas de Gondomar assinaram um protocolo para recuperar e despoluir o rio. No projecto «Corrente Rio Ferreira» fez-se, em 2010, o levantamento de todos os proprietários das margens em Gondomar e das ligações ilegais ao saneamento. Em 2015 a Câmara afirmava que a poluição tinha descido com as novas redes de esgotos. A monitorização da água é feita pela Agência Portuguesa do Ambiente, e a limpeza das margens e do leito é coordenada pela Câmara com a União de Freguesias de Foz do Sousa e Covelo.
+
+O diagnóstico do plano das linhas de água de Gondomar, de 2021, mostra que o problema continua. Para os planos de gestão da bacia, o Ferreira e o Sousa formam uma só massa de água, classificada como «medíocre», por pressões da indústria, das cidades, da agricultura e da pecuária. A poluição do Ferreira vem sobretudo dos concelhos que atravessa antes de chegar a Gondomar. No troço de Gondomar, o rio tem uma única estação de tratamento de águas residuais, a ETAR do Ferreira. As margens têm muros e pouca vegetação baixa, e pequenos açudes, como o da Ferreirinha, já travam a passagem de alguns peixes. A Ribeira de Silveirinhos chega ao Ferreira com a água cor de laranja, por causa de um depósito de ferro.
+
+A Associação de Protecção dos Rios Sousa e Ferreira, fundada em 2010, organiza caminhadas e plantações. Em 2014 avisava que os rios continuariam poluídos enquanto o saneamento não estivesse completo.
+
+## O que se propõe
+
+Recuperar moinhos, azenhas e pontes; retirar eucaliptos e acácias e plantar espécies autóctones; manter a agricultura nas margens; promover o desporto, o lazer e a educação ambiental; acabar com as descargas no rio e criar praias fluviais. Segundo o mesmo diagnóstico de 2021, Gondomar pode tornar-se, com as medidas certas, um troço onde a água melhora.
+
+## Fontes consultadas
+
+- Ficha de candidatura do Rio Ferreira (2006–2008)
+- Compilação «50 Espaços Verdes» (2014–2016), com as informações da Câmara Municipal de Gondomar (2015 e 2016) e as notas de actualização de 2014 e 2017
+- [Câmara Municipal de Gondomar, Plano Estratégico para as Linhas de Água de Gondomar, Relatório 1: Caracterização e diagnóstico (2021)](https://www.cm-gondomar.pt/wp-content/uploads/2021/03/Relatorio-Diagnostico-PELAG-final_1.02.2021.pdf)

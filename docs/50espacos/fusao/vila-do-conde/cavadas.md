@@ -2,14 +2,39 @@
 slug: cavadas
 fontes_usadas: [ficha-2006-2008, pdf-2014-2016-camada-oficial, pdf-2014-2016-camada-cidadaos]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-Cavadas é um troço do Rio Ave, em Macieira da Maia, com cerca de 1000 ha, onde se junta uma floresta ribeirinha bem conservada, de salgueiros e amieiros, com campos de milho, um açude, moinhos de água e uma ponte medieval. Nas vertentes, tanto do lado de Macieira como do de Bagunte, há floresta mista de eucalipto, pinheiro-bravo e alguns carvalhos, e campos agrícolas em socalcos do lado de Bagunte. Registaram-se cinco espécies de morcegos, entre elas o morcego-negro (Barbastella barbastellus), uma das mais raras da Europa, associada a bosques maduros autóctones, e várias aves.
+Cavadas é um troço do Rio Ave em Macieira da Maia, no concelho de Vila do Conde, com cerca de 1000 ha, entre esta freguesia e Bagunte, na margem oposta. Junta uma floresta ribeirinha bem conservada, campos agrícolas, um açude, azenhas e a Ponte D. Zameiro, uma travessia medieval de pedra. Em 2006–2008 foi ali detectado o morcego-negro, uma das espécies de morcego mais raras da Europa. A ponte foi recuperada e é hoje só para peões; segundo um estudo da Universidade do Porto, em 2023 não tinha protecção legal, e em 2014 o rio continuava poluído.
 
-A Ponte D. Zameiro, do século XI, tem 130 m de comprimento e oito arcos de volta perfeita, e a designação consta das Inquirições de 1220. Manteve o essencial da traça românica, apesar de remodelações, e é o ponto de passagem do Rio Ave no Caminho Português de Santiago, na antiga Via Vetera que ia do Porto à Galiza. Esteve desactivada e em ruína desde 2004; foi entretanto reconstruída e é só para peões, o que tornou o local mais agradável para passear e para piqueniques. Há ainda um moinho, duas azenhas e a fachada de uma casa senhorial a preservar.
+## O que lá existe
 
-Segundo o estudo da rede de parques metropolitanos (2009), a ponte e as azenhas estavam em vias de classificação desde um despacho de abertura de 13 de Novembro de 1996. O estudo tem por romana a origem presumível da travessia, na via entre o Porto, a Maia e Rates, e dá como provável uma reconstrução medieval no século XII, documentada num testamento de 1185. Regista a derrocada de um arco em Março de 2001, um restauro concluído em Outubro de 2003, criticado por ter «mascarado» o monumento, a desactivação da ponte em 2004 e um concurso público de recuperação das Estradas de Portugal, a 24 de Outubro de 2007, com orçamento de 660 000 euros e prazo de 150 dias. Refere ainda uma azenha da margem esquerda de 1825 e, entre os morcegos detectados por ultra-sons, o Pipistrellus pygmaeus, o P. kuhli, o Nyctalus leisleri, o Eptesicus serotinus e o Barbastella barbastellus.
+Junto ao rio há uma floresta de choupos, carvalhos, salgueiros e amieiros, campos de milho, um açude e moinhos de água. Nas vertentes, tanto do lado de Macieira como do de Bagunte, há floresta mista de eucalipto, pinheiro-bravo e alguns carvalhos; do lado de Bagunte os campos agrícolas são em socalcos.
 
-Cavadas está em domínio público hídrico e em parte em Reserva Agrícola Nacional e Reserva Ecológica Nacional; segundo a Câmara de Vila do Conde, em 2014, a propriedade pública é insignificante e quase tudo é privado, em RAN, REN e zonas de construção diversa. As ameaças são a poluição da água, sobretudo depois da ponte, em Vilarinho, e dos solos, o abate de árvores, os lixos, o abandono e as espécies invasoras, em especial eucaliptos e as acácias «austrálias» e mimosas, cuja disseminação se agravou. A Câmara e a Junta de Freguesia de Macieira da Maia fazem algumas limpezas de vegetação. Quanto à propriedade, o estudo de 2009, citando a Campo Aberto (2008), dá os terrenos como propriedade pública, em parte em RAN e REN e em domínio público hídrico.
+Investigadores do CIBIO, da Universidade do Porto, registaram com um detector de ultra-sons cinco espécies de morcegos: Pipistrellus pygmaeus, P. kuhli, Nyctalus leisleri, Eptesicus serotinus e o morcego-negro (Barbastella barbastellus), espécie rara associada a bosques maduros de árvores autóctones. Há também várias espécies de aves.
 
-Sugere-se criar um centro de interpretação ambiental, despoluir o rio e as margens, valorizar o património, fazer um parque público e de merendas, definir percursos pedonais e criar condições para os desportos náuticos e a pesca desportiva; em 2014 nenhuma destas intervenções estava feita ou prevista.
+## A Ponte D. Zameiro
+
+A ponte é de cantaria de granito, ligeiramente curva, com oito arcos de tamanhos diferentes, a maioria de volta perfeita e dois apontados. Segundo o estudo da Universidade do Porto (2023), o tabuleiro mede cerca de 140 m entre as guardas, tem quase 4 m de largura, é lajeado de granito e eleva-se cerca de 5 m sobre a corrente no arco maior. Seis talhamares protegem-na do lado de montante.
+
+Um estudo arqueológico de 1968 datou a construção do reinado de D. Afonso Henriques, e a ponte recebeu um legado de um bispo do Porto falecido em 1185. A obra mostra várias campanhas de reparação ao longo dos séculos. Era uma das três grandes pontes de pedra sobre o Ave na época moderna e servia o caminho do Porto para Barcelos e Viana. A ficha da campanha (2006–2008) liga-a à antiga Via Vetera, do Porto à Galiza, e refere-a como o ponto de passagem do Rio Ave no Caminho Português de Santiago. Segundo o estudo de 2023, o nome D. Zameiro só se generalizou no século XX; antes era a «ponte do Ave».
+
+As cheias de 2001 destruíram parte da ponte, que foi reparada em 2003. Em 2006–2008 estava desactivada e em ruína desde 2004, e em Outubro de 2007 as Estradas de Portugal abriram concurso para a recuperar, com orçamento de 660 000 euros. Foi entretanto reconstruída e, segundo cidadãos ouvidos pela Campo Aberto em 2014, é só para peões, o que tornou o local mais agradável para passear e para piqueniques. Há ainda um moinho, duas azenhas e a fachada de uma casa senhorial a preservar.
+
+## Estatuto e protecção
+
+Desde 1996 a ponte constava das listas do IPPAR como monumento em vias de classificação. Segundo o estudo da Universidade do Porto (2023), a proposta de classificação caducou em 2012 e a ponte não tem qualquer protecção legal.
+
+Cavadas está em domínio público hídrico e em parte em Reserva Agrícola Nacional e Reserva Ecológica Nacional. A ficha de 2006–2008 dava os terrenos como propriedade pública; segundo a Câmara de Vila do Conde, em 2014, a propriedade pública é insignificante e quase tudo é privado, em RAN, REN e zonas de construção diversa.
+
+## Ameaças e o que se propõe
+
+As ameaças são a poluição da água, sobretudo depois da ponte, em Vilarinho, e dos solos, o abate de árvores, os lixos, o abandono e as espécies invasoras: o eucalipto e, segundo a Câmara em 2014, as acácias «austrálias», cuja disseminação se agravou. Nesse ano a Câmara e a Junta de Freguesia de Macieira da Maia faziam algumas limpezas de vegetação.
+
+Sugere-se criar um centro de interpretação ambiental, despoluir o rio e as margens, valorizar o património, fazer um parque público e de merendas, definir percursos pedonais e criar condições para os desportos náuticos e a pesca desportiva. Em 2014 nenhuma destas intervenções estava feita ou prevista.
+
+## Fontes consultadas
+
+- Ficha da campanha 50 Espaços Verdes (2006–2008)
+- Livro da campanha 50 Espaços Verdes (2014–2016): ficha de Cavadas, com informações da Câmara Municipal de Vila do Conde (2014) e de cidadãos
+- [Vila do Conde (Macieira da Maia): Ponte de D. Zameiro, Faculdade de Letras da Universidade do Porto (2023)](https://repositorio-aberto.up.pt/handle/10216/153904)

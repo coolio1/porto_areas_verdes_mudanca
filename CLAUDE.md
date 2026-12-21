@@ -82,6 +82,6 @@ Regras, esquema e fluxo → `docs/horrores.md` (ler antes de mexer). Nunca edita
 ## 50 Espaços (`/50espacos/`)
 Campanha da Campo Aberto (111 espaços, 50 seleccionados). Regras completas, pipeline e fases: `docs/regras-50espacos.md`. Essenciais:
 - Nunca editar `_espacos/**` à mão (gerado por `espacos_pipeline/gerar.py`).
-- Só se publica texto com `revisto: true`; o utilizador revê antes.
+- Só se publica texto com `revisto: true`; o utilizador revê antes (excepção de 2026-12-21: as 111 fichas melhoradas por Opus e verificadas saíram sem leitura prévia, ver `docs/regras-50espacos.md`).
 - Sem dados pessoais: nenhum nome de pessoa singular nem contacto; instituições sim. `docs/50espacos/dossiers/` é gitignored.
 - Não existe ranking dos 50.

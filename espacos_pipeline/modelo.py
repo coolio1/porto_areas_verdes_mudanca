@@ -16,6 +16,7 @@ CONCELHOS = {
 # Caixa envolvente da AMP (graus WGS84): apanha o sinal de longitude em falta e gralhas grosseiras.
 BBOX_AMP = {"lat": (40.8, 41.5), "lon": (-8.9, -8.3)}
 
+_URL = re.compile(r"https?://[^\s)\]]+")
 _CONTACTO = re.compile(r"@|\+351|\b\d{9}\b|\b\d{3}[ .]\d{3}[ .]\d{3}\b")
 
 
@@ -65,7 +66,7 @@ def validar(e: Espaco) -> list:
         erros.append(f"{e.titulo}: coordenadas fora da AMP ({e.lat}, {e.lon})")
     if e.estado_actual not in ESTADOS:
         erros.append(f"{e.titulo}: estado_actual inválido ({e.estado_actual})")
-    if _CONTACTO.search(e.texto):
+    if _CONTACTO.search(_URL.sub(" ", e.texto)):
         erros.append(f"{e.titulo}: o texto parece conter contacto pessoal")
     return erros
 

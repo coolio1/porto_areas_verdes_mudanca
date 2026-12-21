@@ -2,8 +2,34 @@
 slug: quinta-dos-condes-paco-vitorino-ou-quinta-de-baixo
 fontes_usadas: [ficha-2006-2008]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-A Quinta dos Condes Paço Vitorino, ou Quinta de Baixo, em Vilar de Andorinho, tem cerca de 13,9 ha de quinta agrícola, hoje com um elevado grau de abandono. Tem araucária, loureiros, carvalhos, acácia, camélia e choupos, mas a imagem de satélite mostra que a vegetação arbórea se reduz a poucos exemplares; vivem aqui pegas, rolas, pardais, piscos-de-peito-ruivo, andorinhas-dos-beirais, milhafres-pretos, raposas, coelhos-bravos, ouriços-cacheiros, esquilos e aves de rapina.
+A Quinta dos Condes Paço Vitorino, também chamada Quinta de Baixo, é uma antiga quinta agrícola com cerca de 13,9 ha no centro de Vilar de Andorinho, em Vila Nova de Gaia. Tem um solar e uma capela barroca de valor reconhecido, que o Plano Director Municipal de 2009 protege. Em 2006–2008 estava num estado de abandono elevado, com a vegetação arbórea reduzida a poucos exemplares.
 
-Tem uma capela com galilé vistosa e altar barroco todo dourado, e um solar com amplo pátio, escadaria dupla e varanda de pedra suspensa de pilares. O edificado está em vias de classificação desde 1998, com despacho de abertura. A quinta é propriedade privada da família dos condes e está em Reserva Agrícola Nacional; o PDM provisório previa preservar a parte com a capela e a casa e urbanizar a área junto à Rua Mariz. O abandono e a pressão urbanística são as principais ameaças. A Junta de Freguesia de Vilar de Andorinho tem usado a quinta para actividades culturais, como a Festa da Cebola. Sugere-se um espaço de serviço público, por exemplo da Junta de Freguesia, associado a um centro cívico.
+## Onde fica
+
+As entradas fazem-se pela Rua de S. João Batista e pela Rua do Mariz, perto do centro da freguesia, nas traseiras do cemitério e da escola primária. A quinta antiga era maior: foi cortada pela estrada nacional 222 e estendia-se pela área onde hoje está o Parque Biológico de Gaia.
+
+## O que lá existe
+
+A quinta tem uma capela própria, com galilé vistosa e altar barroco todo dourado, e um solar com amplo pátio, escadaria dupla e varanda de pedra à volta, assente em pilares. Entre as árvores e plantas contam-se araucária, loureiros, carvalhos, acácia, camélia, choupos e vegetação subarbustiva. A fauna registada em 2006–2008 inclui pegas, rolas, pardais, piscos-de-peito-ruivo, pintassilgos, pombos, andorinhas-dos-beirais, alvéolas-brancas, milhafres-pretos, melros, gaios, raposas, coelhos-bravos, ouriços-cacheiros, esquilos e aves de rapina diurnas e nocturnas.
+
+Em 2006–2008, a Junta de Freguesia de Vilar de Andorinho usava a quinta para actividades culturais, como a Festa da Cebola.
+
+## Estatuto e protecção
+
+A quinta é propriedade privada da família dos condes de Vitorino das Donas e está em Reserva Agrícola Nacional. Em 2006–2008, o edificado estava em vias de classificação, com despacho de abertura de 1998 do então IPPAR. O Plano Director Municipal de Gaia, publicado em Agosto de 2009, mantém a «Quinta de Baixo (Quinta dos Condes de Paços de Vitorino)» na lista de imóveis em vias de classificação, inclui-a nos elementos de património arquitectónico com nível de protecção integral, em que as obras devem dar prioridade à conservação, e regista-a também como zona arqueológica.
+
+Antes da aprovação desse plano, a carta provisória de qualificação dos solos classificava o espaço como «Quinta em Espaço Urbano»: a parte com a capela e a casa senhorial seria preservada e a área junto à Rua do Mariz poderia ser urbanizada.
+
+## Ameaças e o que se propõe
+
+O abandono e a pressão urbanística são as principais ameaças. O espaço foi proposto à campanha 50 Espaços Verdes, mas não ficou entre os 50 seleccionados em Abril de 2009. Sugere-se integrá-lo na estrutura verde do concelho como espaço de serviço público, por exemplo usado pela Junta de Freguesia e associado a um centro cívico. A Câmara Municipal de Vila Nova de Gaia, a Junta de Freguesia e o organismo do Estado responsável pelo património seriam parceiros naturais na gestão.
+
+## Fontes consultadas
+
+- Ficha do espaço da campanha 50 Espaços Verdes (2006–2008)
+- Actualização da campanha 50 Espaços Verdes (2014–2016)
+- Lista da selecção da campanha 50 Espaços Verdes (Abril de 2009)
+- [Aviso n.º 14327/2009, Plano Director Municipal de Vila Nova de Gaia (Diário da República, 2.ª série, n.º 155, 12 de Agosto de 2009)](https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%2014327_2009.pdf)

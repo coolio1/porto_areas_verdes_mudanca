@@ -2,12 +2,37 @@
 slug: quinta-do-mosteiro
 fontes_usadas: [pdf-2014-2016-camada-2006-2008]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-A Quinta do Mosteiro, em Moreira da Maia, tem cerca de 21,2 ha e está encostada ao Mosteiro de São Salvador de Moreira, no Alto do Padrão da Maia, a cerca de 100 m da EN13. É uma grande propriedade com tradição agrícola, aliada à religiosidade do mosteiro, e alberga relvados, japoneiras, buxos, laranjeiras, canteiros floridos, lagos e um grande tanque de pedra.
+A Quinta do Mosteiro é a grande propriedade agrícola e ajardinada encostada ao Mosteiro de São Salvador de Moreira, no Alto do Padrão, freguesia de Moreira, concelho da Maia, a cerca de 100 m da EN13. Tem cerca de 21,2 ha, com relvados, japoneiras, buxos, laranjeiras, canteiros floridos, lagos e um grande tanque de pedra. A igreja e a casa do mosteiro são monumento de interesse público desde 2012, e a zona de protecção fixada em 2014 abrange a quinta. Na ficha de 2006–2008 era privada, de tradição agrícola, numa zona sob pressão imobiliária.
 
-O mosteiro foi fundado pela Ordem dos Cónegos Regrantes de Santo Agostinho e os primeiros registos têm mais de mil anos; era misto de frades e freiras até 1162, quando as freiras passaram para o Convento de São Cristóvão, em Rio Tinto. No fim do século XVI, com o mosteiro primitivo muito degradado, começou a construção da igreja actual e da casa da quinta, concluída em 1622. No século XIX a casa e a quinta separaram-se da igreja e foram vendidas; no fim desse século serviram de residência a um estadista e intelectual da «geração de 70», por onde passaram muitas figuras da vida cultural e política portuguesa, e a quinta foi imortalizada por Eça de Queirós nas Cartas de Fradique Mendes, com o nome de Quinta de Refaldes. A igreja tem fachada barroca, nave de abóbada de caixotões de granito, cabeceira revestida de azulejos, cadeiral e retábulo de talha. O conjunto da igreja e da casa está em vias de classificação desde 1995.
+## Um mosteiro com quase mil anos
 
-Segundo o estudo da rede de parques metropolitanos (2009), que cita o antigo IPPAR, em 1562 o mosteiro passou à dependência de Santa Cruz de Coimbra, em 1584 decidiu-se reconstruí-lo, a primeira pedra foi lançada em Maio de 1588, Filipe II patrocinou as obras em 1591 e a dedicação passou a S. Salvador, e a inauguração foi em 1622; as torres sineiras laterais são de 1695 e a abóbada de caixotões de granito tem 162 caixotões. A fachada tem duas ordens, toscana e jónica, com galilé de três vãos, e a obra reflecte o gosto maneirista. Segundo o mesmo estudo, a clausura mantém fontes e tanques dispersos pela horta, com um tanque alimentado por uma fonte e enquadrado por duas sebes de camélias, e em 1834, com a extinção das ordens religiosas, o mosteiro foi vendido. O estudo dá a fundação no século XI e, noutro ponto, no século XII, sem referir a mudança das freiras em 1162.
+Segundo a portaria de classificação (2012), o primeiro mosteiro foi fundado no século XI, dedicado a São Jorge, junto à via de origem romana que ligava Lisboa a Braga. Servia os peregrinos de Santiago de Compostela e teve uma grande hospedaria até meados do século XVI. Foi misto de frades e freiras até 1162, quando as freiras passaram para o Convento de São Cristóvão, em Rio Tinto. Em 1562 passou para os Cónegos Regrantes de Santo Agostinho, os «crúzios», na dependência de Santa Cruz de Coimbra.
 
-A quinta é privada. No PDM da Maia, o mosteiro é equipamento religioso e a quinta é área agrícola e agro-florestal; a Câmara define-a como jardim ou parque a propor, e a tradição agrícola justifica a Reserva Agrícola Nacional. Serve para eventos empresariais e sociais. Os riscos são o abandono da agricultura, numa propriedade tão grande, e a pressão imobiliária nas imediações. Sugere-se manter o carácter rural, com agricultura tradicional e biológica, e abri-la a visitas de grupos, em horário a definir, nos percursos pedonais urbanos do concelho.
+Com o mosteiro primitivo muito degradado, decidiu-se reconstruí-lo em 1584. A primeira pedra foi lançada em Maio de 1588, Filipe II patrocinou as obras a partir de 1591 e a inauguração foi em 1622, já com a dedicação a São Salvador. As torres sineiras são de 1695. A igreja segue o modelo maneirista do Noroeste, próximo do mosteiro de Grijó: fachada sóbria com as ordens toscana e jónica sobrepostas, galilé de três vãos, nave com abóbada de 162 caixotões de granito, capela-mor revestida de azulejos azuis e amarelos, retábulo de talha dourada e cadeiral. Segundo o estudo de 2009, na clausura havia fontes e tanques espalhados pela horta, um deles alimentado por uma fonte e enquadrado por duas sebes de camélias.
+
+## A quinta depois dos frades
+
+Em 1834, com a extinção das ordens religiosas, o mosteiro foi vendido. No século XIX a casa e a quinta separaram-se da igreja, que é hoje a igreja paroquial de Moreira. No fim desse século a casa foi residência de um estadista e intelectual da «geração de 70», por onde passaram muitas figuras da cultura e da política portuguesas, e Eça de Queirós imortalizou a quinta nas Cartas de Fradique Mendes, com o nome de Quinta de Refaldes. Na ficha de 2006–2008, a casa e a quinta pertenciam a descendentes dessa família e serviam para eventos empresariais e sociais.
+
+## Estatuto e protecção
+
+O conjunto da igreja e da casa esteve em vias de classificação desde 1995. Em 2012 foi classificado como monumento de interesse público (Portaria n.º 740-C/2012). Em 2014 o Governo fixou a zona especial de protecção (Portaria n.º 640/2014), que tem em conta o enquadramento paisagístico do conjunto e inclui a quinta.
+
+No PDM em vigor em 2006–2008, o mosteiro era equipamento religioso e a quinta área agrícola e agro-florestal; a Câmara marcava-a como jardim ou parque a propor, e a ficha da campanha defendia a sua integração na Reserva Agrícola Nacional. A 2.ª revisão do PDM da Maia, publicada em Fevereiro de 2025, inscreve a Quinta do Mosteiro no inventário do património e cria uma unidade de planeamento própria para a igreja e a casa, a concretizar num plano de pormenor de salvaguarda. Esse plano deve requalificar a paisagem dentro da zona de protecção, respeitando a divisão dos campos e o mosaico agrícola, reabilitar as linhas de água e as suas galerias ripícolas e criar uma bacia de retenção. A cerca e a necrópole do mosteiro estão inscritas como áreas arqueológicas.
+
+## Ameaças e o que se propõe
+
+Segundo a ficha de 2006–2008, numa propriedade tão grande os riscos são o abandono da agricultura e a pressão imobiliária, já evidente nas imediações. Sugere-se manter o carácter rural, com agricultura tradicional e biológica, e abrir a quinta a visitas de grupos, em horário a definir, integradas nos percursos pedonais do concelho.
+
+## Fontes consultadas
+
+- Ficha do espaço, campanha 2006–2008
+- Ficha do espaço na compilação da campanha 2014–2016
+- Rede de Parques Metropolitanos na Grande Área Metropolitana do Porto, relatório final (Fevereiro de 2009)
+- [Anúncio n.º 1520/2012, projecto de decisão de classificação (Diário da República, Janeiro de 2012)](https://files.diariodarepublica.pt/2s/2012/01/018000000/0301303013.pdf)
+- [Portaria n.º 740-C/2012, classificação como monumento de interesse público (Diário da República, 24 de Dezembro de 2012)](https://diariodarepublica.pt/dr/detalhe/portaria/740-c-2012-2213931)
+- [Portaria n.º 640/2014, zona especial de protecção (Diário da República, 1 de Agosto de 2014)](https://diariodarepublica.pt/dr/detalhe/portaria/640-2014-55042853)
+- [Aviso n.º 4731/2025/2, 2.ª revisão do PDM da Maia (Câmara Municipal da Maia, Fevereiro de 2025)](https://www.cm-maia.pt/cmmaia/uploads/writer_file/document/11919/aviso_4731_2025_2_pdm.pdf)

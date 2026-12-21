@@ -2,12 +2,35 @@
 slug: monte-de-santo-ovideo
 fontes_usadas: [pdf-2014-2016-camada-2006-2008, pdf-2014-2016-camada-oficial, webnode]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-O Monte de Santo Ovídeo, também chamado Monte Crasto, em Vairão (hoje União de Freguesias de Fornelo e Vairão), tem cerca de 30 ha e 123 m de altitude. No topo fica uma capela, com adro, a que se sobe do Largo de Santo Ovídeo e do cruzeiro por uma rampa de calçada, rodeada de sobreiros centenários; as encostas são de prado, e nas cotas mais baixas há um parque de merendas à sombra de sobreiros. A capela é um notável miradouro sobre os campos, bouças e núcleos rurais de Vairão, incluindo o Campus Agrário, a quinta do Crasto e a Tapada da Amora.
+O Monte de Santo Ovídeo, também chamado Monte Crasto, fica em Vairão, hoje União de Freguesias de Fornelo e Vairão, no concelho de Vila do Conde. Tem cerca de 30 ha e 123 m de altitude, com uma capela no topo, sobreiros centenários, prados e um parque de merendas. É lugar de culto, de passeio e de miradouro sobre os campos do sul do concelho, e guarda vestígios de um castro e de um castelo medieval. A Junta gere o monte e, segundo a Câmara, em 2014 o espaço estava cuidado.
 
-Na envolvente há campos de forragem, prados com castanheiros, carvalhal e pinhal, arboretos e eucaliptal, com sobreiro, carvalho-alvarinho e borrazeira-negra. Foram contadas 61 espécies de aves, entre elas o açor (vulnerável), o gavião, o búteo e o noitibó-cinzento, além de ouriço-cacheiro, toupeira, coelho-bravo, esquilo-vermelho, sapo-comum, rã-verde e vários répteis. Na Idade Média houve aqui o castelo do Castro Boi, que dominava o sul do concelho, e antes terá sido um castro, como indicam fragmentos de cerâmica; hoje faz-se agroturismo no local.
+## O que lá existe
 
-Segundo o estudo da rede de parques metropolitanos (2009), o cruzeiro do largo foi erguido em 1911, por disposição testamentária de uma jovem falecida em 1907, aos 17 anos. O estudo refere na envolvente um conjunto de casas de matriz rural, a Tapada da Amora e o Museu Agrícola do Entre Douro e Minho, no Campus Agrário. Descreve a Tapada da Amora em quatro zonas (área agrícola de forragem, prado com plantação recente de castanheiro, bouça e carvalhal, e arboreto), com castanheiro, carvalho-alvarinho, bidoeiro, pinheiro-bravo, sobreiro, borrazeira-negra e loureiro-cerejo, matos de tojo-arnal, queiroga e lameirinha, e a mimosa e a austrália como infestantes. A lista de 61 aves, de répteis e de anfíbios provém do Plano de Ordenamento do Campus Agrário de Vairão (2006).
+No topo fica a capela, com adro, a que se sobe do Largo de Santo Ovídeo e do cruzeiro por uma rampa íngreme de calçada, entre sobreiros centenários. As encostas são de prado e, nas cotas mais baixas, há um parque de merendas com bancos e mesas à sombra de sobreiros. A capela é um notável miradouro sobre os campos, bouças e núcleos rurais de Vairão, incluindo o Campus Agrário, a quinta do Crasto e a Tapada da Amora.
 
-O monte pertence à União de Freguesias, que o gere, e um terreno é do Estado; o resto é privado. No PDM, a capela, o adro, o largo e o cruzeiro são zona de equipamento, as encostas são Reserva Ecológica Nacional e o restante é Reserva Agrícola Nacional e zona de construção. A Junta eliminou entretanto a lixeira que havia, de entulhos de construção, e reduziu as acácias e «austrálias»; um terreno estatal abandonado foi plantado com castanheiros. Fora do monte domina o eucalipto. Realiza-se aqui a festa de Santo Ovídeo e, em Maio, uma feira dos escuteiros. Sugere-se requalificar a paisagem junto da pedreira, eliminar as exóticas, dinamizar o castro e a envolvente com agricultura biológica e manter a limpeza regular.
+Na envolvente, à volta do monte e da Tapada da Amora, há campos de forragem, prados com castanheiros, bouças e carvalhal, arboretos e eucaliptal, com sobreiro, carvalho-alvarinho, bidoeiro, pinheiro-bravo e borrazeira-negra; a mimosa e a austrália são infestantes. Até 2008 foram contadas 61 espécies de aves, entre elas o açor (vulnerável), o gavião, o búteo e o noitibó-cinzento, além de ouriço-cacheiro, toupeira, coelho-bravo, esquilo-vermelho, sapo-comum, rã-verde e vários répteis, como o sardão e a víbora-cornuda.
+
+## História
+
+Na Idade Média houve aqui o Castro Boi, um castelo que dominava militarmente quase todo o sul do concelho de Vila do Conde. Antes disso o monte foi um castro, como mostram os fragmentos de cerâmica encontrados no local. A Câmara de Vila do Conde, no seu boletim de 2007, recomendava a subida ao monte pela vista panorâmica sobre várias freguesias. Em 2006–2008 fazia-se agroturismo no local do castro.
+
+Na mesma freguesia fica o antigo Mosteiro de Vairão, documentado desde o século X, mais tarde beneditino feminino, que encerrou em Dezembro de 1891. Junto ao Largo de Santo Ovídeo há casas de arquitectura rural, ligadas a grandes propriedades agrícolas.
+
+## Estatuto e situação actual
+
+Segundo a Câmara, em 2014, o monte pertence à União de Freguesias, que o gere, e um terreno é do Estado; o resto da área é privado. No PDM, a capela, o adro, o largo e o cruzeiro são zona de equipamento, as encostas são Reserva Ecológica Nacional e o restante é Reserva Agrícola Nacional e zona de construção.
+
+Em 2006–2008 havia uma lixeira de entulhos de construção, e as acácias invasoras espalhavam-se. Segundo a Câmara, em 2014 a Junta já tinha eliminado a lixeira e reduzido as acácias «austrálias», e um terreno do Estado que estava abandonado foi plantado com castanheiros. Fora do monte, na restante área, domina o eucalipto. Nessa altura fazia-se aqui todos os anos a festa de Santo Ovídeo e, em Maio, uma feira dos escuteiros de Fornelo e Vairão.
+
+## O que se propõe
+
+Sugere-se requalificar a paisagem junto da pedreira, eliminar as espécies exóticas, dar vida ao castro e à envolvente agrícola com agricultura biológica e manter a limpeza regular. A Câmara, a Junta e o Campus Agrário de Vairão são os parceiros naturais.
+
+## Fontes consultadas
+
+- Livro da campanha 50 Espaços Verdes (2014–2016): ficha do Monte de Santo Ovídeo, com informações da Câmara Municipal de Vila do Conde (2014)
+- Página da campanha no Webnode (c. 2017–2020)
+- [Boletim Municipal de Vila do Conde, Julho–Agosto de 2007](https://www.cm-viladoconde.pt/uploads/document/file/325/38542.pdf)

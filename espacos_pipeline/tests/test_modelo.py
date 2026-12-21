@@ -55,6 +55,11 @@ def test_texto_com_contactos_falha(texto):
     assert any("contacto" in m for m in validar(_e(texto=texto)))
 
 
+def test_numeros_dentro_de_ligacoes_nao_contam_como_contacto():
+    t = "Fonte: [OSM](https://www.openstreetmap.org/way/229047969) e https://x.pt/aviso-760476805"
+    assert not any("contacto" in m for m in validar(_e(texto=t)))
+
+
 def test_coordenadas_fora_da_amp_falham():
     assert any("fora da AMP" in m for m in validar(_e(lat=41.17, lon=-8.17, origem_coord="Webnode")))
     assert any("fora da AMP" in m for m in validar(_e(lat=41.16, lon=8.57, origem_coord="Webnode")))

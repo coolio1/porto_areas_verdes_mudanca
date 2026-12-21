@@ -2,16 +2,38 @@
 slug: monte-grande-ou-de-santa-eufemia
 fontes_usadas: [ficha-2006-2008, pdf-2014-2016-camada-oficial]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-O Monte Grande, ou Monte de Santa Eufémia, é uma grande área florestal, de cerca de 313 ha, na confluência dos concelhos de Vila do Conde, Trofa e Maia, em Guilhabreu, Canidelo e São Pedro de Avioso; a parte da Trofa é a mais extensa. Tem sobreiros, plátanos e eucaliptos, várias nascentes e minas de água, e a fauna mais frequente é a dos passeriformes.
+O Monte Grande, ou Monte de Santa Eufémia, é uma grande área florestal de cerca de 313 ha onde se encontram os concelhos de Vila do Conde, Trofa e Maia, nas freguesias de Guilhabreu, Canidelo e São Pedro de Avioso; a parte da Trofa é a mais extensa. No ponto mais alto, a 246 m, fica o Santuário de Santa Eufémia, lugar de romaria há séculos e com vista larga para o mar. Na encosta da Trofa fica o Castro de Alvarelhos, Monumento Nacional. Segundo a Câmara de Vila do Conde, em 2014 a floresta era quase toda privada, sem gestão e dominada por eucalipto e acácias.
 
-É um espaço de lazer e convívio, com miradouros, parques de merendas e jogos populares e pequenos bares. A romaria a Santa Eufémia da Carriça, no 3.º domingo de Setembro, é das mais conhecidas do Norte e reúne milhares de romeiros, com as tradicionais feiras do melão, dos alhos e das louças de barro. Há o Santuário de Santa Eufémia e outros imóveis de culto, e do lado da Trofa o Castro de Alvarelhos, do período castrejo, romano e medieval, Monumento Nacional desde 1910, junto à estrada romana entre Braga e o Porto.
+## O que lá existe
 
-Segundo o estudo da rede de parques metropolitanos (2009), o ponto mais alto do Monte Grande tem 246 m, com vista para o mar, a Póvoa, Vila do Conde, Leixões, o Porto e Gaia. A linha divisória entre a Trofa e Vila do Conde passa no monte: o Santuário fica na Trofa e o Calvário em Vila do Conde, com calçada de rampas ajardinadas e 14 capelas da via sacra, e realizam-se as romarias da Santa Eufémia Pequena, no segundo domingo de Setembro, e da Grande, no terceiro. A ermida primitiva, em honra da santa mártir de Calcedónia, é tida como de finais do século XVI, um documento de 1636 delimita as terras da Maia que pagavam dízimos ao Mosteiro Beneditino de Vairão, e o santuário foi restaurado e ampliado em 1899, tomando a traça actual. No largo há sobreiros centenários, tílias, plátanos, liquidâmbares e carvalhos-americanos.
+Há sobreiros, plátanos e eucaliptos, várias nascentes e minas de água, e a fauna mais frequente é a dos passeriformes. O largo do santuário tem sobreiros centenários monumentais; na mata em volta dominam os eucaliptos e as acácias.
 
-O estudo descreve o Castro de Alvarelhos a 218 m, num contraforte da serra de Santa Eufémia sobranceiro à Ribeira da Aldeia, com zona especial de protecção fixada em 1993. Teve ocupação desde o Bronze Final, na Idade do Ferro, romana e medieval, estima-se em cerca de 800 000 m², tem três linhas de muralha detectadas e entre os achados conta uma pátera de prata com representação de Marte. No PDM da Trofa o monte aparece como conjunto edificado de valor patrimonial e área de recreio e lazer, com área de parque e área florestal de protecção.
+É um espaço de lazer e convívio, com miradouros, parques de merendas, jogos populares e pequenos bares. Segundo o estudo da rede de parques metropolitanos (2009), sobe-se ao largo pelo poente, a partir da EN 318, por um calvário de rampas ajardinadas com uma via-sacra de 14 capelas, ou pelo nascente, por um escadório. No largo há dois coretos, uma casa de cera, um cruzeiro de 1904, casas antigas de dois pisos com comércio no rés-do-chão e um espaço de feira; perto há uma pedreira em exploração. Em 2026 a Câmara de Vila do Conde fez passar por Santa Eufémia duas etapas da sua Grande Rota do Património, caminhadas gratuitas com inscrição.
 
-Na parte de Vila do Conde, os terrenos são quase todos privados e estão em Reserva Ecológica Nacional, Reserva Agrícola Nacional, zona de ocupação condicionada e zonas de construção, com zona de protecção ao castro. As florestas são privadas, sem gestão, dominadas por eucalipto e pelas acácias «austrálias». As ameaças são os incêndios, a construção clandestina, a pista de autocross e as indústrias, a abertura de acessos, a extracção de terras para as obras do metro, o abate de árvores depois dos incêndios, o lançamento de esgotos, o lixo e as invasoras; a Câmara refere ainda a rápida transformação de floresta em campos agrícolas. Numa parcela da Junta de Freguesia de Guilhabreu foi erradicada a vegetação invasora, no projecto «100 000 árvores na AMP», para plantar espécies autóctones.
+## Romaria e património
+
+A romaria a Santa Eufémia, no 3.º domingo de Setembro, é das mais conhecidas do Norte e reúne milhares de romeiros. É uma tradição secular, que atraía pescadores, lavradores e operários, com as tradicionais feiras do melão, dos alhos e das louças de barro.
+
+O Castro de Alvarelhos, na freguesia de Alvarelhos (Trofa), é Monumento Nacional desde 1910 e tem zona especial de protecção desde 1993. Ocupa um contraforte do monte, a 218 m, sobre o vale da Ribeira da Aldeia, junto à antiga via romana entre Braga e o Porto. É estudado desde 1899; conhecem-se três linhas de muralha e, entre os achados, tesouros de moedas e o fundo de uma pátera de prata com a figura de Marte. Há vestígios do Bronze Final à Idade Média, com maior expansão na época romana. Segundo a Área Metropolitana do Porto, a visita é livre, em qualquer dia, por um percurso interpretativo.
+
+## Estatuto e ameaças
+
+Segundo a Câmara de Vila do Conde, em 2014, a parte deste concelho é quase toda privada e está em Reserva Ecológica Nacional, Reserva Agrícola Nacional, zona de ocupação condicionada e zonas de construção, com a zona de protecção do castro. Em 2006–2008 a parte da Maia não estava em nenhuma reserva, e a Câmara da Trofa classificava a sua parte como área agrícola de estabilidade ecológica e manchas florestais densas a preservar.
+
+Em 2006–2008 as ameaças eram os incêndios, a construção clandestina, uma pista de autocross e várias indústrias, a abertura de acessos, a extracção de terras para as obras do metro, o abate de árvores depois dos incêndios, o lançamento de esgotos, o lixo e o eucalipto. Em 2014 a Câmara de Vila do Conde destacava os incêndios, o lixo, a expansão das acácias «austrálias» e a rápida transformação da floresta em campos agrícolas. Nessa altura, numa pequena parcela da Junta de Freguesia de Guilhabreu, a Câmara retirou a vegetação invasora, no projecto «100 000 árvores na AMP», para plantar espécies autóctones.
+
+## O que se propõe
 
 Sugere-se fazer o levantamento do património religioso e arqueológico para o proteger e reabilitar, promover mais actividades culturais e recreativas e criar um grande parque metropolitano que abranja a área verde dos três concelhos.
+
+## Fontes consultadas
+
+- Ficha da campanha 50 Espaços Verdes (2006–2008)
+- Livro da campanha 50 Espaços Verdes (2014–2016): ficha do Monte Grande ou de Santa Eufémia, com informações da Câmara Municipal de Vila do Conde (2014)
+- Rede de Parques Metropolitanos na Grande Área Metropolitana do Porto, relatório final (2009)
+- [Castro de Alvarelhos, iPorto, Área Metropolitana do Porto](https://iporto.amp.pt/en/equipamentos/castro-de-alvarelhos)
+- [Grande Rota do Património de Vila do Conde, 9.ª etapa «Da Senhora da Lapa a Santa Eufémia», Câmara de Vila do Conde (2026)](https://agenda.cm-viladoconde.pt/en/evento/f-nJNzJ3xyM9/)
+- [Grande Rota do Património de Vila do Conde, 10.ª etapa «De Santa Eufémia à Poça de Cornes», Câmara de Vila do Conde (2026)](https://agenda.cm-viladoconde.pt/en/evento/f-nKzvkC7WoJZ/)
