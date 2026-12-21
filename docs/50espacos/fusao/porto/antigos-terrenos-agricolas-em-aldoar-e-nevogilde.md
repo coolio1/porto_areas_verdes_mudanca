@@ -2,12 +2,38 @@
 slug: antigos-terrenos-agricolas-em-aldoar-e-nevogilde
 fontes_usadas: [ficha-2006-2008, selecao-2009, pdf-2014-2016-camada-campo-aberto, webnode-sem-data]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-Estes terrenos ocupam três áreas entre a Avenida da Boavista e a Praça do Império, separadas pelas ruas do Crasto e do Molhe, em Aldoar e Nevogilde (coordenadas WGS84 41,16; -8,67), com cerca de 25 a 27 ha. São terrenos agrícolas banhados pela Ribeira de Aldoar, com poucas espécies arbóreas, vegetação típica da sucessão ecológica de terrenos abandonados e alguma vegetação ripícola; há zonas sem aproveitamento agrícola e outras com pequenas hortas de agricultura de subsistência. Têm importância como espaço de relativa grande dimensão numa zona urbana muito massificada, com uma ribeira que desagua no mar e uma zona de máxima infiltração, e como corredor ecológico entre o Parque da Cidade, o Parque da Pasteleira, as zonas verdes da foz e o rio Douro.
+Os antigos terrenos agrícolas em Aldoar e Nevogilde são cerca de 25 a 27 ha de campos, hortas e mato entre a Avenida da Boavista e a Praça do Império, no Porto, hoje na União das Freguesias de Aldoar, Foz do Douro e Nevogilde. São atravessados por pequenas ribeiras e formam um corredor verde entre o Parque da Cidade, a Pasteleira e a Foz. São privados e estão destinados, há duas décadas, à abertura da Avenida Nun'Álvares e à urbanização dos terrenos à volta; em 2025 o projecto continuava em preparação, com o estudo de impacte ambiental por fazer.
 
-A propriedade é privada. No PDM do Porto, os terrenos estão largamente incluídos em «área de urbanização especial» e de «habitação de tipo unifamiliar» e, em menor escala, de «edificação isolada com prevalência para habitação colectiva»; uma ínfima parte está destinada a «área verde de utilização pública». A ameaça é a alameda falada entre a Praça do Império e a Avenida da Boavista (a alameda Nun'Álvares, num plano de urbanização com 342 mil metros quadrados de área de implantação) e a reserva do espaço para construção imobiliária; a única dinâmica local conhecida era o movimento de cidadãos em torno dessa alameda. Defende-se a intervenção da autarquia para preservar o espaço, um estudo sobre a sua importância ecológica e a sua conservação, por exemplo num parque público, com a Câmara Municipal do Porto e as Juntas de Freguesia de Aldoar e Nevogilde como parceiros.
+## O que lá existe
 
-Em 2014, a Campo Aberto notava que Aldoar e Nevogilde já integravam uma União de Freguesias com a Foz do Douro e que, numa visita de Setembro, não foram detectados terrenos agrícolas abandonados na parte propriamente de Aldoar, pelo que considerou o título algo desajustado e remeteu para o Pinhal de Aldoar. Referia também a abertura prevista da avenida designada primeiro Nun'Álvares e depois D. Pedro (objecto de uma UOPG prevista no PDM de 2005), com a urbanização dos terrenos envolventes, que ocuparia toda a área, ainda que uma pequena parte fosse destinada a parque urbano público. As iniciativas da Câmara Municipal para essa UOPG foram fortemente contestadas em Nevogilde e depois abandonadas, sendo desconhecido o ponto da situação.
+O espaço divide-se em três partes, separadas pelas ruas do Crasto e do Molhe: entre a Praça do Império e a Rua do Crasto, entre a Rua do Crasto e a Rua do Molhe, e entre a Rua do Molhe e a Avenida da Boavista. Nos anos 2006–2008 havia poucas árvores. Parte dos terrenos estava sem cultivo, coberta pela vegetação que cresce em campos abandonados, e noutra parte os moradores mantinham pequenas hortas para consumo próprio. Junto à água havia alguma vegetação de margem.
 
-Numa visita em Junho de 2014, o estado era idêntico ao anterior, com abandono mais acentuado e alguma actividade hortícola. Na opinião da Campo Aberto, o fraccionamento pelas ruas do Crasto e do Molhe não dá «unidade» suficiente a uma UOPG coerente; a urbanização e a impermeabilização que esta implica ameaçam o espaço, e a associação defende a intervenção da autarquia para evitar a construção.
+A ficha da campanha chamava Ribeira de Aldoar ao curso de água que os atravessa e desagua no mar. Os terrenos são uma zona de grande infiltração da chuva. A sua importância vinha da dimensão, rara numa zona muito construída, e da posição: ligam o Parque da Cidade ao Parque da Pasteleira, às zonas verdes da Foz e ao Douro, o que permite a passagem de animais e plantas entre estes espaços.
+
+## Estatuto e planos
+
+No PDM do Porto em vigor em 2006–2008, os terrenos estavam quase todos classificados como «área de urbanização especial» e de «habitação de tipo unifamiliar» e, em menor escala, de «edificação isolada com prevalência para habitação colectiva». Só uma parte muito pequena estava destinada a «área verde de utilização pública». Já então se falava de uma alameda entre a Praça do Império e a Avenida da Boavista, a Alameda Nun'Álvares, e a única mobilização local conhecida era o movimento de cidadãos contra ela.
+
+Em 2014, a Campo Aberto notou que, na parte que pertencia propriamente à antiga freguesia de Aldoar, não encontrou terrenos agrícolas abandonados; o espaço descrito fica, na prática, em Nevogilde (o Pinhal de Aldoar tem ficha própria). A avenida, chamada primeiro Nun'Álvares e depois D. Pedro, era objecto de uma unidade de planeamento (UOPG) prevista no PDM de 2005, e as propostas da Câmara para ela tinham sido muito contestadas em Nevogilde e depois abandonadas. Numa visita em Junho de 2014, o estado era igual ao de 2006–2008, com mais abandono e ainda alguma actividade hortícola. A associação achava que o espaço, partido pelas ruas do Crasto e do Molhe, não tinha unidade para uma UOPG coerente.
+
+## O projecto da Avenida Nun'Álvares
+
+Em Fevereiro de 2025, o executivo municipal discutiu três loteamentos que correspondem às três partes do espaço: mais de 93 000 m² entre a Praça do Império e a Rua do Crasto (até 598 fogos), mais de 29 000 m² entre a Rua do Crasto e a Rua do Molhe (até 197 fogos) e mais de 140 000 m² entre a Rua do Molhe e a Avenida da Boavista (até 870 fogos). Somados, são cerca de 26 ha, quase a mesma área que a campanha atribuía a estes terrenos. A avenida teria 1,5 km, quatro vias (duas para automóveis e duas para autocarros), ciclovias, duas praças e dois parques junto às ribeiras de Nevogilde e da Ervilha.
+
+Ao todo estão previstos 1665 fogos e cerca de 40 000 m² para comércio, serviços ou habitação. A consulta pública sobre o âmbito do estudo de impacte ambiental recebeu 1306 participações. Em Agosto de 2025, a Comissão de Coordenação e Desenvolvimento Regional do Norte (CCDR-N) considerou os passeios estreitos, previu um aumento grande do trânsito e alertou que o traçado longo e recto pode levar a velocidades mais altas. Em Outubro de 2025, o estudo de impacte ambiental ainda não estava feito.
+
+## Ameaças e o que se propõe
+
+A urbanização prevista ocupa quase toda a área e implica impermeabilizar o solo que hoje absorve a chuva, ficando para parque público só uma parte. Desde 2006–2008, a campanha defende que a Câmara intervenha para impedir a construção, que se faça um estudo sobre o valor ecológico do lugar e que este seja conservado, por exemplo como parque público, com a Câmara e as Juntas de Freguesia de Aldoar e Nevogilde (hoje uma só união de freguesias) como parceiros.
+
+## Fontes consultadas
+
+- Ficha da campanha 50 Espaços Verdes (2006–2008)
+- Lista dos espaços seleccionados pela campanha (Abril de 2009)
+- Campanha 50 Espaços Verdes: compilação de actualizações 2014–2016 (camada Campo Aberto)
+- Página da campanha no Webnode
+- [Executivo do Porto discute três loteamentos em projeto da Avenida Nun'Álvares – Diário de Notícias (Fevereiro de 2025)](https://www.dn.pt/local-geral/executivo-do-porto-discute-três-loteamentos-em-projeto-da-avenida-nunálvares)
+- [Passeios da Nun'Álvares no Porto são reduzidos e haverá mais trânsito, alerta a CCDR-N – Observador (Outubro de 2025)](https://observador.pt/2025/10/24/passeios-da-nunalvares-no-porto-sao-reduzidos-e-havera-mais-transito-alerta-a-comissao-de-coordenacao-e-desenvolvimento-regional-do-norte/)
