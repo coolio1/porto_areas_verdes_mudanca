@@ -119,13 +119,13 @@ def medida_zona(tipo: str, com_frac: float, faixas, rapida: bool = False, bus_os
         if rapida:
             return "via_rapida", "Via rápida ou acesso a ponte: corredor BUS não se aplica; ver a rampa e o acesso"
         if com_frac >= 0.5:
-            return "ja_tem", "Já tem corredor e continua lento na ponta: ver o cumprimento e os cruzamentos"
+            return "ja_tem", "Já tem corredor BUS (segundo a Câmara do Porto) e continua lento na ponta: ver se é respeitado e o que acontece nos cruzamentos"
         if bus_osm:
-            return "ja_tem", "O OpenStreetMap indica faixa BUS e continua lento na ponta: ver o cumprimento e os cruzamentos"
+            return "ja_tem", "Já tem faixa BUS (segundo o OpenStreetMap) e continua lento na ponta: ver se é respeitada e o que acontece nos cruzamentos"
         if faixas is None:
-            return "corredor_verificar", "Corredor BUS: por verificar (o OSM não diz quantas faixas tem em todo o troço)"
+            return "corredor_verificar", "Hipótese: corredor BUS, por verificar (o OpenStreetMap não diz quantas faixas tem em todo o troço)"
         if faixas >= 2:
-            return "corredor", "Corredor BUS"
+            return "corredor", "Hipótese: corredor BUS"
         return "sem_espaco", "Uma só faixa por sentido: sem espaço para corredor; ver prioridade semafórica e estacionamento"
     return {"paragem": ("paragem", "Rever a paragem (baia ou paragem fora da faixa)"),
             "rotunda": ("rotunda", "Rever a rotunda (prioridade ao autocarro)"),
@@ -263,7 +263,7 @@ def calcular(ub: pd.DataFrame, t: pd.DataFrame, info: pd.DataFrame, pasta_dados:
         c = c[(c.dias_obs >= MIN_DIAS) & (c.dias_crit >= MIN_ESTAB * c.dias_obs) & (c.n >= MIN_LEIT) & (c.nlinhas >= MIN_LINHAS)]
         rob.append(c)
     rob = pd.concat(rob, ignore_index=True)
-    antes = len(rob)
+    antes = int(rob.drop_duplicates(["troco_id", "dir"]).shape[0])      # troços-sentido críticos, antes de tirar os pares sem sentido
     contra = np.array([contra_sentido(tags.get(t.way_id[i], {}), int(d)) for i, d in zip(rob.troco_id, rob.dir)], dtype=bool)
     fraco = ((rob.ph < MIN_PH) | (rob.v < V_PISO)).to_numpy()
     rob = rob[~(contra | fraco)]
@@ -325,7 +325,7 @@ def calcular(ub: pd.DataFrame, t: pd.DataFrame, info: pd.DataFrame, pasta_dados:
                  "estacionamento": any(estaciona_na_rua(g) for g in tz), "faixa_bus_osm": bus_osm, "via_rapida": rapida,
                  "liga_corredor": bool((info.perto[ids] & (info.f_com[ids] < 0.6)).any()),
                  "com_frac": round(com_frac, 2), "tipo": tipo, "medida": cod, "medida_txt": txt,
-                 "alternativa": f"Em alternativa, mais barata: prioridade semafórica ({ni} semáforos na zona)" if tipo == "transito" and ni > 0 and cod in ("corredor", "corredor_verificar") else None,
+                 "alternativa": f"Em alternativa, mais barata: prioridade semafórica ({ni} {'semáforo' if ni == 1 else 'semáforos'} na zona)" if tipo == "transito" and ni > 0 and cod in ("corredor", "corredor_verificar") else None,
                  "linhas": list(lins.index[:8]), "n_linhas": int(len(lins)), "ph": round(float(rp.ph.mean()), 1), "n": int(rp.n.sum()),
                  "dias_crit": int(pior.dias_crit), "dias_obs": int(pior.dias_obs),
                  "conf": confianca(int(pior.dias_crit), int(pior.dias_obs), int(len(lins)), int(rp.n.sum())),
