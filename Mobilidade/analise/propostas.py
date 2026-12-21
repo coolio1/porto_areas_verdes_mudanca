@@ -121,13 +121,13 @@ def medida_zona(tipo: str, com_frac: float, faixas, rapida: bool = False, bus_os
         if com_frac >= 0.5:
             return "ja_tem", "Já tem corredor BUS (segundo a Câmara do Porto) e continua lento na ponta: ver se é respeitado e o que acontece nos cruzamentos"
         if bus_osm:
-            return "ja_tem", "Já tem faixa BUS (segundo o OpenStreetMap) e continua lento na ponta: ver se é respeitada e o que acontece nos cruzamentos"
+            return "ja_tem", "Já tem faixa BUS (segundo o OpenStreetMap; não consta dos dados da Câmara) e continua lento na ponta: ver se é respeitada e o que acontece nos cruzamentos"
         if faixas is None:
             return "corredor_verificar", "Hipótese: corredor BUS, por verificar (o OpenStreetMap não diz quantas faixas tem em todo o troço)"
         if faixas >= 2:
             return "corredor", "Hipótese: corredor BUS"
-        return "sem_espaco", "Uma só faixa por sentido: sem espaço para corredor; ver prioridade semafórica e estacionamento"
-    return {"paragem": ("paragem", "Rever a paragem (baia ou paragem fora da faixa)"),
+        return "sem_espaco", "Uma só faixa por sentido: sem espaço para corredor; ver no local a prioridade semafórica e o estacionamento, se os houver"
+    return {"paragem": ("paragem", "Rever a paragem (baía ou paragem fora da faixa)"),
             "rotunda": ("rotunda", "Rever a rotunda (prioridade ao autocarro)"),
             "semaforo": ("semaforo", "Prioridade semafórica ou avanço do autocarro no semáforo"),
             "fixo": ("fixo", "Atraso o dia todo sem causa visível nos dados: ver no local"),
