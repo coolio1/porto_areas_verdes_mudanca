@@ -2,10 +2,40 @@
 slug: casa-da-familia-robinson
 fontes_usadas: [ficha-2006-2008]
 revisto: true
+melhorado: 2026-12-21
 ---
 
-A Casa da Família Robinson é uma quinta com jardim e quintal em Ramalde (coordenadas WGS84 41,17; -8,65), no quarteirão delimitado pela Rua Felizardo de Lima, pelas traseiras da Rua do Dr. Melo Leote, pela Rua de Campos Monteiro e pelas traseiras da Rua Direita de Campinas. É uma quinta agrícola e jardim privado, com cerca de 1 ha, construída por um súbdito britânico radicado no Porto na primeira metade do século XX; algumas obras posteriores não lhe desvirtuaram o interesse e foi vendida pelos herdeiros.
+A Casa da Família Robinson é uma antiga quinta com casa, jardim e quintal em Ramalde, no Porto, com cerca de 1 ha. Foi construída na primeira metade do século XX por um súbdito britânico radicado na cidade e vendida mais tarde pelos herdeiros. Em 2006 deu entrada na Câmara do Porto um pedido de loteamento para o terreno.
 
-O jardim está danificado e integra faias, cedros, castanheiros, limoeiros e cameleiras, com uma modesta estufa, relvados e anexos agrícolas. É um espaço necessário no interior da cidade que, mantido como casa, quintal e jardim, contribui para o descongestionamento da zona e para uma sensação de tranquilidade; não há associações nem actividades de dinâmica local.
+## Onde fica
 
-A propriedade é privada. No PDM do Porto, está classificada como «área de frente urbana contínua em consolidação» e, numa pequena parte, «área verde privada a salvaguardar» (carta de qualificação do solo), e como «área de servidão aeronáutica» (carta de condicionantes); não está em RAN nem em REN. Sofre pressão urbanística: um aviso da Câmara Municipal do Porto informava que em 10/11/2006 deu entrada um pedido de licenciamento para loteamento, em apreciação e não licenciado, e havia também um painel de uma empresa de construção com alvará. No topo da Rua Felizardo de Lima existem já prédios recentes. Seria desejável manter a utilização habitacional ou outra que preserve o quintal e o jardim, que poderia ser aberto ao público, com a Câmara Municipal do Porto e a Junta de Freguesia de Ramalde como parceiros.
+A quinta ocupa o interior de um quarteirão de Ramalde (coordenadas WGS84 41,17; -8,65), limitado pela Rua Felizardo de Lima, pelas traseiras da Rua do Dr. Melo Leote, pela Rua de Campos Monteiro e pelas traseiras da Rua Direita de Campinas. No topo da Rua Felizardo de Lima já existiam, em 2006–2008, prédios recentes, e essa parte do bairro estava muito transformada por asfalto, granito e alvenaria.
+
+## O que lá existe
+
+A fotografia aérea de 2008 que acompanha a proposta mostra casas com relvados, duas piscinas e arvoredo denso e, no canto sudoeste do quarteirão, um terreno de terra nua. Algumas obras feitas depois da construção não tiraram interesse ao conjunto.
+
+O jardim estava danificado em 2006–2008, mas guardava faias, cedros, castanheiros, limoeiros e cameleiras, uma estufa modesta, relvados e anexos agrícolas. É, assim, uma mistura de jardim de casa e de pequena exploração agrícola.
+
+## Porque importa
+
+Num bairro cada vez mais denso, um quarteirão com casa, quintal e jardim ajuda a desafogar a zona envolvente e dá-lhe uma sensação de calma e de contacto com a natureza. Se o espaço for transformado, esse efeito perde-se. Não há associações nem actividades locais ligadas ao lugar.
+
+## Estatuto e protecção
+
+A propriedade é privada. No PDM do Porto em vigor em 2006–2008, a quinta estava classificada como «área de frente urbana contínua em consolidação» e, numa pequena parte, como «área verde privada a salvaguardar» (carta de qualificação do solo). Na carta de condicionantes estava em «área de servidão aeronáutica». Não estava em Reserva Agrícola Nacional (RAN) nem em Reserva Ecológica Nacional (REN).
+
+Em Julho de 2021 foi publicada a segunda revisão do PDM do Porto (Aviso n.º 12773/2021), com nova planta de ordenamento e nova planta de condicionantes. A classificação acima é a do plano anterior.
+
+## Ameaças e o que se propõe
+
+A ameaça é a pressão imobiliária. Em 2006–2008 estava afixado no local um aviso da Câmara do Porto: a 10 de Novembro de 2006 tinha dado entrada um pedido de licenciamento para loteamento, ainda em apreciação e não licenciado. Havia também um painel de uma empresa de construção com alvará. A tendência apontava para obras de construção.
+
+A proposta é manter o uso como habitação, ou outro que conserve o quintal e o jardim, que poderia abrir ao público. A Câmara Municipal do Porto e a Junta de Freguesia de Ramalde seriam bons parceiros para preservar o espaço.
+
+## Fontes consultadas
+
+- Ficha do espaço da campanha 50 Espaços Verdes (2006–2008)
+- Actualização da campanha 50 Espaços Verdes (2014–2016)
+- Fotografia aérea de delimitação do espaço (2008), arquivo da campanha
+- [Aviso n.º 12773/2021, 2.ª revisão do PDM do Porto (vLex)](https://vlex.pt/vid/aviso-n-12773-2021-870686682)
