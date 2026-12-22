@@ -23,7 +23,9 @@ def test_pwa_sem_chave_nem_caminho_pessoal():
 
 
 def test_mosaicos_com_chave_carto():
+    import re
     html = (APP / "web/index.html").read_text(encoding="utf-8")
+    html = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", html)  # a política CSP nomeia o domínio, não é um mosaico
     assert html.count("basemaps.cartocdn.com") == html.count("png?key=")
 
 
