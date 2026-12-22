@@ -11,7 +11,9 @@ def rua(lat: float, lng: float) -> str | None:
     global _ultimo
     if os.environ.get("PV_GEOCOD", "1") == "0":
         return None
-    with _lock:
+    if not _lock.acquire(timeout=2):  # fila: não prende threads do servidor à espera (rajada de envios); sem rua
+        return None
+    try:
         espera = 1.1 - (time.monotonic() - _ultimo)
         if espera > 0:
             time.sleep(espera)
@@ -23,5 +25,7 @@ def rua(lat: float, lng: float) -> str | None:
                 a = json.load(r).get("address", {})
         except Exception:
             return None
+    finally:
+        _lock.release()
     nome = a.get("road") or a.get("pedestrian") or a.get("footway") or a.get("square")
     return str(nome)[:120] if nome else None

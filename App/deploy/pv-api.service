@@ -7,7 +7,7 @@ Wants=network-online.target
 Type=simple
 User=pvapi
 WorkingDirectory=/opt/pvapi
-# Segredos e chaves (ADMIN_TOKEN, AZURE_MAI_*, OPENROUTER_API_KEY): ficheiro so legivel pelo pvapi
+# Segredos e chaves (ADMIN_TOKEN, AZURE_MAI_*, OPENROUTER_API_KEY): ficheiro so legivel pelo root (0600; o systemd le-o antes de largar privilegios)
 EnvironmentFile=/etc/pvapi.env
 Environment=APP_DADOS=/var/lib/pvapi
 ExecStart=/opt/pvapi/venv/bin/uvicorn api.app:app --host 127.0.0.1 --port 8800
@@ -15,6 +15,23 @@ Restart=always
 RestartSec=10
 # a base tem de caber com a recolha dos autocarros no mesmo VPS (1 GB)
 MemoryMax=600M
+TasksMax=64
+# endurecimento: o processo trata imagens de anonimos (Pillow, OpenCV, ONNX); se for comprometido, quase nada alcanca
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pvapi
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target

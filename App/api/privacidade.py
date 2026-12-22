@@ -17,7 +17,17 @@ from PIL import Image, ImageFilter
 
 LADO = 640
 MODELO = Path(__file__).resolve().parent / "modelos" / "face_detection_yunet_2023mar.onnx"
-PADRAO = re.compile(r"^[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}$")
+# Matrícula portuguesa XX-XX-XX em qualquer ponto do texto lido (o OCR junta ruído ou a letra «P» da faixa europeia),
+# ou qualquer bloco de 5 a 8 caracteres com letras E algarismos (matrículas estrangeiras, ex. «1234 ABC»).
+PADRAO = re.compile(r"[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}[-\s.·]?[A-Z0-9]{2}")
+PADRAO_GENERICO = re.compile(r"(?=[A-Z0-9 .·-]*[A-Z])(?=[A-Z0-9 .·-]*[0-9])[A-Z0-9][A-Z0-9 .·-]{3,10}[A-Z0-9]")
+
+
+def _parece_matricula(texto: str) -> bool:
+    t = re.sub(r"\s+", "", str(texto).upper())
+    if len(t) < 5 or len(t) > 14:
+        return False
+    return bool(PADRAO.search(t) and re.search(r"[0-9]", t) and re.search(r"[A-Z]", t)) or bool(PADRAO_GENERICO.fullmatch(t))
 LIMIAR = 0.45
 
 
@@ -73,7 +83,7 @@ def _matriculas(im: Image.Image, exigir: bool = False) -> list[tuple[int, int, i
     res, _ = ocr(np.asarray(g))
     out = []
     for caixa, texto, _c in (res or []):
-        if PADRAO.match(re.sub(r"\s+", "", str(texto).upper())):
+        if _parece_matricula(texto):
             xs = [p[0] for p in caixa]; ys = [p[1] for p in caixa]
             out.append((int(min(xs) / esc), int(min(ys) / esc), int((max(xs) - min(xs)) / esc), int((max(ys) - min(ys)) / esc)))
     return out
@@ -91,8 +101,8 @@ def _cobrir(im: Image.Image, caixa, margem: float):
 
 def detectar(im: Image.Image) -> dict:
     """Só detecta (não altera a imagem): {'caras', 'matriculas', 'falhou'}. Falha do detector → falhou=True (quem chama trata como dúvida)."""
-    im = im.convert("RGB")
-    im.thumbnail((LADO, LADO))
+    im = im.convert("RGB"); im.info.clear()
+    im.thumbnail((1024, 1024))  # a resolução da imagem publicada (antes 640: caras pequenas passavam)
     try:
         return {"caras": len(_caras(im)), "matriculas": len(_matriculas(im, True)), "falhou": False}
     except Exception:
@@ -102,7 +112,7 @@ def detectar(im: Image.Image) -> dict:
 def sanear_para_ia(im: Image.Image, lado: int = 1280) -> Image.Image:
     """Cópia para enviar ao fornecedor de imagem (terceiros): caras e matrículas cobertas só nas caixas, resto nítido, lado maior ≤ `lado`.
     Qualquer falha do detector levanta excepção: nunca se envia o original sem filtro."""
-    im = im.convert("RGB")
+    im = im.convert("RGB"); im.info.clear()
     im.thumbnail((lado, lado))
     for c in _caras(im):
         _cobrir(im, c, 0.6)
@@ -112,12 +122,12 @@ def sanear_para_ia(im: Image.Image, lado: int = 1280) -> Image.Image:
 
 
 def esbater(im: Image.Image) -> tuple[Image.Image, dict]:
-    im = im.convert("RGB")
+    im = im.convert("RGB"); im.info.clear()
     im.thumbnail((LADO, LADO))
     info = {"caras": 0, "matriculas": 0, "falhou": False}
     try:
         caras = _caras(im)
-        mats = _matriculas(im)
+        mats = _matriculas(im, True)  # sem OCR: desfoque total, nunca «sem matrículas» em silêncio
         for c in caras:
             _cobrir(im, c, 0.45)
         for m in mats:

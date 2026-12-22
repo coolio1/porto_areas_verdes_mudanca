@@ -410,3 +410,58 @@ def test_denuncia_nao_privada_so_oculta_com_3_ip_diferentes(cli, monkeypatch):
         assert len(cli.get("/api/contributos").json()) == 1, f"escondido com {n} denúncia(s)"
     assert cli.post(f"/api/contributos/{i}/denuncia", data={"motivo": "Conteúdo ofensivo"}).status_code == 200
     assert cli.get("/api/contributos").json() == []
+
+
+def test_comentario_jpeg_nao_chega_ao_mapa(cli):
+    im = Image.new("RGB", (400, 300), (120, 160, 120)); b = io.BytesIO()
+    im.save(b, "JPEG", comment=b"GPS 41.15,-8.61 Joao")
+    r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.jpg", b.getvalue(), "image/jpeg")})
+    assert r.status_code == 201
+    i = r.json()["id"]
+    assert b"Joao" not in cli.get(f"/fotos/{i}.jpg").content
+    assert b"Joao" not in (cli.A.DADOS / "orig" / f"{i}.jpg").read_bytes()
+
+
+def test_png_grande_e_formato_raro_recusados(cli):
+    b = io.BytesIO(); Image.new("RGB", (4000, 3500), (1, 2, 3)).save(b, "PNG")  # 14 MP: acima do tecto de 12 MP para não-JPEG
+    r = cli.post("/api/contributos", data=DADOS, files={"foto": ("f.png", b.getvalue(), "image/png")})
+    assert r.status_code == 413
+    t = io.BytesIO(); Image.new("RGB", (50, 50)).save(t, "TIFF")
+    assert cli.post("/api/contributos", data=DADOS, files={"foto": ("f.tif", t.getvalue(), "image/tiff")}).status_code == 415
+
+
+def test_retirar_apaga_texto_e_posicao(cli):
+    r = enviar(cli, texto="Escreva-me para o numero 912345678").json()
+    assert cli.post(f"/api/contributos/{r['id']}/retirar", data={"token": r["token"]}).status_code == 200
+    l = sqlite3.connect(cli.A.DADOS / "app.db").execute("SELECT texto, rua, lat, lng, estado FROM contributos WHERE id=?", (r["id"],)).fetchone()
+    assert l == ("", None, 0.0, 0.0, "retirado")
+
+
+def test_padrao_de_matricula_apanha_formas_com_ruido():
+    from api import privacidade as P
+    for t in ["AB-12-CD", "PAB-12-CD", "ruido AB-12-CD", "1234 ABC", "12-AB-34"]:
+        assert P._parece_matricula(t), t
+    for t in ["PORTO", "Rua de Cedofeita", "2025", "AB"]:
+        assert not P._parece_matricula(t), t
+
+
+def test_openapi_e_apoio_por_ip(cli):
+    assert cli.get("/openapi.json").status_code == 404
+    r = enviar(cli).json()
+    assert cli.post(f"/api/contributos/{r['id']}/apoio", headers={"user-agent": "A"}).status_code == 200
+    assert cli.post(f"/api/contributos/{r['id']}/apoio", headers={"user-agent": "B"}).status_code == 409  # outro User-Agent, mesmo IP
+
+
+def test_redesenho_retirado_a_meio_nao_devolve_o_limite(cli, monkeypatch):
+    monkeypatch.setattr(cli.A.ia, "configurado", lambda: True)
+    monkeypatch.setattr(cli.A.privacidade, "sanear_para_ia", lambda im, lado=1280: im.convert("RGB"))
+    r = enviar(cli).json()
+
+    def gerar(img, prompt, forn="mai"):
+        cli.post(f"/api/contributos/{r['id']}/retirar", data={"token": r["token"]})  # retirado durante a geração
+        b = io.BytesIO(); Image.new("RGB", (64, 64)).save(b, "PNG")
+        return b.getvalue(), "mai", 0.02
+    monkeypatch.setattr(cli.A.ia, "gerar", gerar)
+    assert cli.post(f"/api/contributos/{r['id']}/redesenho", data={"token": r["token"], "focos": "arvores"}).status_code == 410
+    n = sqlite3.connect(cli.A.DADOS / "app.db").execute("SELECT COUNT(*) FROM acoes WHERE tipo='redesenho'").fetchone()[0]
+    assert n == 1  # a reserva fica: o gasto já foi feito

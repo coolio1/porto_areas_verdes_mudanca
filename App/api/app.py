@@ -7,7 +7,8 @@ Imagem pública = sem EXIF e com filtro de caras/matrículas ligado por defeito 
 ficam numa fila de revisão (PV_REVISAO, ADMIN_TOKEN) até serem aprovadas).
 """
 from contextlib import asynccontextmanager
-import asyncio, hashlib, hmac, io, json, secrets, sqlite3, time
+import asyncio, hashlib, hmac, io, json, secrets, sqlite3, threading, time
+from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,6 +34,10 @@ REVISAO = __import__("os").environ.get("PV_REVISAO", "1") != "0"  # novas fotos 
 ADMIN_TOKEN = __import__("os").environ.get("ADMIN_TOKEN", "")  # sem ele, os pontos de revisão ficam desligados
 IA_PRIVADAS_DIAS = 7
 IA_TECTO_USD = float(__import__('os').environ.get('IA_TECTO_USD', '8'))  # tecto mensal do redesenho (travão)
+IA_TECTO_DIA = IA_TECTO_USD / 8  # tecto diário global: ninguém esgota o mês num dia
+CUSTO_RESERVA = 0.13  # o pior caso de um pedido (2 gerações + 2 avaliações), não o valor típico
+_SEM_IMG = threading.BoundedSemaphore(2)  # no máximo 2 imagens a tratar ao mesmo tempo (VPS de 1 GB)
+_SEM_IA = threading.BoundedSemaphore(2)  # no máximo 2 redesenhos em simultâneo (cada um prende uma thread até minutos)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
 TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
          "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi", "sinais", "carros", "esplanada", "chuva", "pergola", "alcorques", "pilaretes", "rebaixamento", "bicicletas", "abrigo", "velas", "floreiras", "trepadeiras", "granito", "luzes", "ilha", "almofadas", "zonacalma", "pedonal", "escolar", "recreio", "mesasjogo", "empena", "permeavel", "corrimao", "escadarampa", "nebulizador", "eletrico", "viarelvada", "ribeira", "mercado", "arcada", "luzesuspensas", "mural"}}
@@ -83,9 +88,21 @@ def segredo() -> bytes:
     return f.read_text().strip().encode()
 
 
+def _ip(req: Request) -> str:
+    """IP do cliente; em IPv6 agrupa-se por /64 (um atacante tem um /64 inteiro: sem isto cada endereço seria um IP novo)."""
+    ip = req.client.host if req.client else "?"
+    if ":" in ip:
+        try:
+            import ipaddress
+            ip = str(ipaddress.ip_network(f"{ip}/64", strict=False))
+        except ValueError:
+            pass
+    return ip
+
+
 def dispositivo(req: Request) -> str:
     """Identificador de limites: HMAC com segredo diário de IP+UA; não é guardado em claro nem entre dias."""
-    ip = req.client.host if req.client else "?"
+    ip = _ip(req)
     dia = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     msg = f"{dia}|{ip}|{req.headers.get('user-agent', '')}".encode()
     return hmac.new(segredo(), msg, hashlib.sha256).hexdigest()[:24]
@@ -93,7 +110,7 @@ def dispositivo(req: Request) -> str:
 
 def dispositivo_ip(req: Request) -> str:
     """Só IP (sem User-Agent, que se muda à vontade): para limites que não podem contornar-se com outro cabeçalho."""
-    ip = req.client.host if req.client else "?"
+    ip = _ip(req)
     dia = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return hmac.new(segredo(), f"ip|{dia}|{ip}".encode(), hashlib.sha256).hexdigest()[:24]
 
@@ -109,6 +126,8 @@ def ligar() -> sqlite3.Connection:
       estado TEXT NOT NULL DEFAULT 'publicado' CHECK(estado IN('publicado','oculto','retirado')),
       apoios INTEGER NOT NULL DEFAULT 0, token_hash TEXT NOT NULL, disp TEXT NOT NULL, orig TEXT);
     CREATE TABLE IF NOT EXISTS acoes(disp TEXT NOT NULL, tipo TEXT NOT NULL, alvo INTEGER, quando INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS acoes_a ON acoes(disp, tipo, quando);
+    CREATE INDEX IF NOT EXISTS acoes_b ON acoes(tipo, alvo);
     CREATE TABLE IF NOT EXISTS ia_gasto(quando INTEGER NOT NULL, usd REAL NOT NULL, forn TEXT NOT NULL, contributo INTEGER);
     CREATE TABLE IF NOT EXISTS denuncias(id INTEGER PRIMARY KEY, contributo INTEGER NOT NULL, motivo TEXT NOT NULL, quando INTEGER NOT NULL);
     """)
@@ -145,6 +164,16 @@ def limpar_originais(c: sqlite3.Connection | None = None) -> int:
     return n
 
 
+def limpar_acoes() -> None:
+    """As acções (limites) só interessam 2 dias: guardá-las para sempre cresce a tabela e deixa o IP recuperável por força bruta."""
+    c = ligar()
+    try:
+        c.execute("DELETE FROM acoes WHERE quando<?", (int(time.time()) - 2 * 86400,))
+        c.commit()
+    finally:
+        c.close()
+
+
 def copiar_seguranca(c: sqlite3.Connection | None = None, manter: int = 7) -> Path | None:
     """Uma cópia consistente da base de dados por dia em dados/copias/ (API de backup do SQLite); guarda as últimas `manter`.
     Fora do servidor, copiar dados/copias/ (e pub/) é tarefa do alojamento."""
@@ -166,16 +195,32 @@ def copiar_seguranca(c: sqlite3.Connection | None = None, manter: int = 7) -> Pa
 
 def tratar_imagem(dados: bytes) -> tuple[Image.Image, bytes]:
     """Devolve (imagem pública sem EXIF, original reencodado sem EXIF). Falha se não for uma imagem válida."""
+    if not _SEM_IMG.acquire(blocking=False):
+        raise HTTPException(503, "Servidor ocupado; tente daqui a pouco")
     try:
-        im = Image.open(io.BytesIO(dados))
-        grande = im.width * im.height > 25_000_000  # medido antes de descodificar: um JPEG pequeno pode ter dezenas de megapíxeis
+        return _tratar_imagem(dados)
+    finally:
+        _SEM_IMG.release()
+
+
+def _tratar_imagem(dados: bytes) -> tuple[Image.Image, bytes]:
+    try:
+        im = Image.open(io.BytesIO(dados), formats=["JPEG", "PNG", "WEBP"])  # só descodificadores comuns (TIFF, EPS, PSD… têm historial de falhas)
+        # medido antes de descodificar: um JPEG pequeno pode ter dezenas de megapíxeis. O JPEG reduz-se ao descodificar (draft);
+        # os outros formatos descodificam inteiros (RGBA de 25 MP = 100 MB num VPS de 1 GB), por isso o tecto é menor.
+        limite_mp = 25_000_000 if im.format == "JPEG" else 12_000_000
+        grande = im.width * im.height > limite_mp
         if not grande:
             im.draft("RGB", (2560, 2560)); im.load()
     except Exception:
-        raise HTTPException(415, "Ficheiro não é uma imagem válida")
+        raise HTTPException(415, "Ficheiro não é uma imagem válida (use JPEG, PNG ou WebP)")
     if grande:
-        raise HTTPException(413, "Imagem demasiado grande (máximo 25 megapíxeis)")
-    im = ImageOps.exif_transpose(im).convert("RGB")
+        raise HTTPException(413, "Imagem demasiado grande (JPEG até 25 megapíxeis; PNG e WebP até 12)")
+    try:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+    except Exception:
+        raise HTTPException(415, "Ficheiro não é uma imagem válida")
+    im.info.clear()  # comentário JPEG, texto PNG… sobrevivem ao reencode e iam ao mapa e aos fornecedores
     orig = io.BytesIO(); im.save(orig, "JPEG", quality=90)  # reencode: sem EXIF
     if __import__("os").environ.get("PV_FILTRO_CARAS", "1") != "0":
         pub, _info = privacidade.esbater(im)  # YuNet + OCR estrito; falha do filtro → desfoque total
@@ -193,9 +238,19 @@ def limite(c, disp: str, tipo: str, hora: int, dia: int):
         raise HTTPException(429, "Demasiados pedidos deste dispositivo; tente mais tarde")
 
 
+@lru_cache(maxsize=8192)
+def _freg(lat: float, lng: float):
+    return freguesia_de(lat, lng)
+
+
+@lru_cache(maxsize=8192)
+def _conc(lat: float, lng: float):
+    return concelho_de(lat, lng)
+
+
 def publico(r: sqlite3.Row) -> dict:
     return {"id": r["id"], "criado": r["criado"], "lat": r["lat"], "lng": r["lng"], "pol": r["pol"], "tipo": r["tipo"],
-            "texto": r["texto"], "rua": r["rua"], "freg": freguesia_de(r["lat"], r["lng"]), "conc": concelho_de(r["lat"], r["lng"]), "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
+            "texto": r["texto"], "rua": r["rua"], "freg": _freg(r["lat"], r["lng"]), "conc": _conc(r["lat"], r["lng"]), "apoios": r["apoios"], "foto": f"/fotos/{r['id']}.jpg",
             "ia": f"/ia-pub/{r['id']}.jpg" if r["ia"] == 1 else None}
 
 
@@ -204,16 +259,18 @@ async def vida(_):
     async def ciclo():  # retenção dos originais cumprida mesmo sem reinícios
         while True:
             await asyncio.sleep(6 * 3600)
-            limpar_originais()
-            copiar_seguranca()
+            await asyncio.to_thread(limpar_originais)
+            await asyncio.to_thread(copiar_seguranca)
+            await asyncio.to_thread(limpar_acoes)
     limpar_originais()
     copiar_seguranca()
+    limpar_acoes()
     tarefa = asyncio.create_task(ciclo())
     yield
     tarefa.cancel()
 
 
-app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None, lifespan=vida)
+app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None, openapi_url=None, lifespan=vida)
 # A PWA (portoverde.pt/imagina/) fala com a API noutro subdomínio: CORS só para as origens do site.
 app.add_middleware(CORSMiddleware, allow_origins=__import__("os").environ.get("PV_ORIGENS", "https://portoverde.pt,https://www.portoverde.pt").split(","),
                    allow_methods=["GET", "POST"], allow_headers=["x-admin", "x-token", "content-type"])
@@ -271,10 +328,11 @@ def apoiar(i: int, req: Request):
     c = ligar()
     try:
         disp = dispositivo(req); ip = dispositivo_ip(req)
+        c.execute("BEGIN IMMEDIATE")  # verificar e gravar numa só transacção: pedidos paralelos não passam todos
         if not c.execute("SELECT 1 FROM contributos WHERE id=? AND estado='publicado' AND revisto=1", (i,)).fetchone():
             raise HTTPException(404, "Não encontrado")
-        if c.execute("SELECT 1 FROM acoes WHERE disp=? AND tipo='apoio' AND alvo=?", (disp, i)).fetchone():
-            raise HTTPException(409, "Já apoiou")
+        if c.execute("SELECT 1 FROM acoes WHERE (disp=? AND tipo='apoio' AND alvo=?) OR (disp=? AND tipo='apoio_ip' AND alvo=?)", (disp, i, ip, i)).fetchone():
+            raise HTTPException(409, "Já apoiou")  # também por IP: outro User-Agent não dá um apoio novo
         limite(c, disp, "apoio", 60, 200)
         limite(c, ip, "apoio_ip", 120, 600)  # tecto largo por IP (redes partilhadas)
         c.execute("UPDATE contributos SET apoios=apoios+1 WHERE id=?", (i,))
@@ -300,8 +358,11 @@ def denunciar(i: int, req: Request, motivo: str = Form(...)):
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "denuncia", i, int(time.time())))
         # Pessoa/matrícula (privacidade): oculta já. Outros motivos: só a partir de 3 IP diferentes, para um só
         # pedido anónimo não esconder o mapa (revisão de segurança 2026-12-15); a revisão decide sempre.
-        distintos = c.execute("SELECT COUNT(DISTINCT disp) FROM acoes WHERE tipo='denuncia' AND alvo=?", (i,)).fetchone()[0]
-        if motivo.startswith("Aparece uma pessoa") or distintos >= 3:
+        agora = int(time.time())
+        distintos = c.execute("SELECT COUNT(DISTINCT disp) FROM acoes WHERE tipo='denuncia' AND alvo=? AND quando>?", (i, agora - 86400)).fetchone()[0]
+        # ocultação imediata por privacidade, mas com tecto por hora: sem ele, poucos IP escondiam o mapa inteiro (ids sequenciais e públicos)
+        pessoas_hora = c.execute("SELECT COUNT(*) FROM denuncias WHERE quando>? AND motivo LIKE 'Aparece uma pessoa%'", (agora - 3600,)).fetchone()[0]
+        if (motivo.startswith("Aparece uma pessoa") and pessoas_hora <= 30) or distintos >= 3:
             c.execute("UPDATE contributos SET estado='oculto' WHERE id=? AND estado='publicado'", (i,))
         c.commit()
         return {"ok": True}
@@ -316,7 +377,7 @@ def retirar(i: int, token: str = Form(...)):
         r = c.execute("SELECT token_hash FROM contributos WHERE id=?", (i,)).fetchone()
         if not r or not hmac.compare_digest(r["token_hash"], hashlib.sha256(token.encode()).hexdigest()):
             raise HTTPException(403, "Código inválido")
-        c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
+        c.execute("UPDATE contributos SET estado='retirado', orig=NULL, texto='', rua=NULL, lat=0, lng=0, aviso=NULL WHERE id=?", (i,))  # apagamento: nem texto nem local ficam
         (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
         (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
         (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
@@ -474,7 +535,7 @@ def decidir(i: int, acao: str, req: Request):
         if acao == "aprovar":
             c.execute("UPDATE contributos SET revisto=1, estado='publicado' WHERE id=? AND estado IN('publicado', 'oculto')", (i,))
         else:
-            c.execute("UPDATE contributos SET estado='retirado', orig=NULL WHERE id=?", (i,))
+            c.execute("UPDATE contributos SET estado='retirado', orig=NULL, texto='', rua=NULL, lat=0, lng=0, aviso=NULL WHERE id=?", (i,))
             (DADOS / "orig" / f"{i}.jpg").unlink(missing_ok=True)
             (DADOS / "pub" / f"{i}.jpg").unlink(missing_ok=True)
             (DADOS / "iapub" / f"{i}.jpg").unlink(missing_ok=True)
@@ -506,9 +567,13 @@ def gasto_mes(c) -> float:
     return c.execute("SELECT COALESCE(SUM(usd),0) FROM ia_gasto WHERE quando>=?", (ini,)).fetchone()[0]
 
 
+def gasto_dia(c) -> float:
+    return c.execute("SELECT COALESCE(SUM(usd),0) FROM ia_gasto WHERE quando>=?", (int(time.time()) - 86400,)).fetchone()[0]
+
+
 def rotular_ia(im: Image.Image) -> Image.Image:
     """Grava «Gerado por IA» nos píxeis (rótulo que não se perde ao partilhar a imagem)."""
-    im = im.convert("RGB")
+    im = im.convert("RGB"); im.info.clear()
     im.thumbnail((1024, 1024))
     d = ImageDraw.Draw(im, "RGBA")
     h = max(22, im.height // 28)
@@ -554,7 +619,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
     disp = ip = None; agora = 0; feito = True  # `feito=False` só depois da reserva do limite
     c = ligar()
     try:
-        r = c.execute("SELECT token_hash, orig, estado FROM contributos WHERE id=?", (i,)).fetchone()
+        r = c.execute("SELECT token_hash, orig, estado, revisto FROM contributos WHERE id=?", (i,)).fetchone()
         if not r or not hmac.compare_digest(r["token_hash"], hashlib.sha256(token.encode()).hexdigest()):
             raise HTTPException(403, "Só quem enviou pode pedir o redesenho")
         if r["estado"] != "publicado" or not r["orig"] or not (DADOS / "orig" / r["orig"]).exists():
@@ -565,11 +630,17 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         c.execute("BEGIN IMMEDIATE")  # contagem e reserva numa só transacção: pedidos simultâneos não passam todos o limite
         limite(c, disp, "redesenho", 2, 2)  # 2 por dispositivo e dia (a segunda é «outra visão»)
         limite(c, ip, "redesenho_ip", 20, 20)  # tecto por IP, largo para redes partilhadas
-        if gasto_mes(c) + max(ia.CUSTO.values()) > IA_TECTO_USD:
+        if c.execute("SELECT COUNT(*) FROM acoes WHERE tipo='redesenho' AND alvo=?", (i,)).fetchone()[0] >= 3:
+            raise HTTPException(429, "Este contributo já teve redesenhos suficientes")  # por contributo: rodar o User-Agent não dá mais
+        if gasto_mes(c) + CUSTO_RESERVA > IA_TECTO_USD:
             raise HTTPException(503, "Atingimos o limite deste mês para redesenhos. Volte no mês seguinte.")
+        if gasto_dia(c) + CUSTO_RESERVA > IA_TECTO_DIA:
+            raise HTTPException(503, "Muitos redesenhos hoje. Tente amanhã.")
         agora = int(time.time())  # reserva já: pedidos simultâneos não passam todos o limite durante os ~30 s da geração
         c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (disp, "redesenho", i, agora)); c.execute("INSERT INTO acoes VALUES(?,?,?,?)", (ip, "redesenho_ip", i, agora)); c.commit()
         feito = False
+        if not _SEM_IA.acquire(blocking=False):
+            raise HTTPException(503, "Muitos redesenhos em curso; tente daqui a pouco")
         try:
             enviada = _para_fornecedor((DADOS / "orig" / r["orig"]).read_bytes())
             prompt = prompts_ia.montar(lista, nivel, livre)
@@ -584,6 +655,7 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
                     break  # a 2.ª tentativa falhou: fica a 1.ª (com os seus defeitos, vai para a fila)
                 c.execute("INSERT INTO ia_gasto VALUES(?,?,?,?)", (int(time.time()), custo, forn, i))
                 c.commit()
+                feito = True  # já houve gasto: retirar a meio já não devolve o limite (era um contorno do tecto)
                 im = Image.open(io.BytesIO(png)); im.load()
                 det = privacidade.detectar(im)  # a imagem gerada parte do original: confirma que não tem caras nem matrículas
                 limpa = not det["falhou"] and det["caras"] == 0 and det["matriculas"] == 0
@@ -596,6 +668,8 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
                     break
         except ia.IAIndisponivel:
             raise HTTPException(502, "Não foi possível gerar a imagem agora. Tente mais tarde.")
+        finally:
+            _SEM_IA.release()
         # A imagem gerada parte do original (pode ter caras/matrículas): o autor vê-a por URL não adivinhável; vai ao mapa só se o detector não achar nada
         # e a avaliação não apontar defeitos; senão fica na fila de revisão (com o motivo).
         if (c.execute("SELECT estado FROM contributos WHERE id=?", (i,)).fetchone() or ["x"])[0] != "publicado":
@@ -611,7 +685,8 @@ def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form("
         anteriores = c.execute("SELECT COUNT(*) FROM acoes WHERE tipo='redesenho' AND alvo=?", (i,)).fetchone()[0]
         # «outra visão» com outro foco: o tipo/texto do mapa já não bate certo, vai à revisão. Texto livre do público
         # também: vai sempre à revisão (revisão de segurança 2026-12-15: um insulto no campo livre ia ao mapa sem ninguém ver)
-        publica = limpa and av["ok"] is not False and anteriores <= 1 and not livre
+        # foto ainda por rever (revisto=0): o redesenho também espera, senão aprovar a foto publicava-o sem ninguém o ver
+        publica = limpa and av["ok"] is not False and anteriores <= 1 and not livre and r["revisto"] == 1
         c.execute("UPDATE contributos SET ia=?, aviso=? WHERE id=?", (1 if publica else 0, aviso, i))  # limpa e sem defeitos → no mapa; dúvida → fila de revisão
         c.commit()
         feito = True
