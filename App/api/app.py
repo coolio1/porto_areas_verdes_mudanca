@@ -214,7 +214,7 @@ async def vida(_):
 
 
 app = FastAPI(title="Porto Verde · contributos", docs_url=None, redoc_url=None, lifespan=vida)
-# A PWA (portoverde.pt/sugerir/) fala com a API noutro subdomínio: CORS só para as origens do site.
+# A PWA (portoverde.pt/imagina/) fala com a API noutro subdomínio: CORS só para as origens do site.
 app.add_middleware(CORSMiddleware, allow_origins=__import__("os").environ.get("PV_ORIGENS", "https://portoverde.pt,https://www.portoverde.pt").split(","),
                    allow_methods=["GET", "POST"], allow_headers=["x-admin", "x-token", "content-type"])
 
@@ -656,7 +656,7 @@ def saude():
     return {"ok": True}
 
 
-# desenvolvimento: serve a PWA em /  (no VPS serve-a o Jekyll em /sugerir/)
+# desenvolvimento: serve a PWA em /  (no VPS serve-a o Jekyll em /imagina/)
 if (RAIZ.parent / "assets").exists():
     app.mount("/assets", StaticFiles(directory=RAIZ.parent / "assets"), name="assets")
 

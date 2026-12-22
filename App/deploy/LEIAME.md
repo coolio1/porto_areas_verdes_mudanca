@@ -20,4 +20,4 @@ Pré-requisitos: registo DNS `api.portoverde.pt` → IP do VPS (tipo A) já prop
 5. Arrancar: `systemctl daemon-reload && systemctl enable --now pv-api && systemctl restart caddy`.
 6. Verificar: `curl -s https://api.portoverde.pt/api/contributos` devolve JSON; cabeçalho CORS: `curl -sI -H "Origin: https://portoverde.pt" https://api.portoverde.pt/api/contributos` mostra `access-control-allow-origin`. Pedido a `/api/admin/fila` sem `x-admin` tem de recusar.
 7. Cópias: a API guarda 7 em `/var/lib/pvapi/copias/`; trazer para o PC com `python deploy/trazer_copias.py root@<ip>` (corre sozinho na Semanal, passo «Copias Porto Verde», de 7 em 7 dias) (destino por defeito `~/Dados/porto_verde_copias`, fora do OneDrive).
-8. Só depois de 6 passar: copiar `web/` para `sugerir/` no repo do site e publicar.
+8. Só depois de 6 passar: copiar `web/` para `imagina/` no repo do site e publicar.

@@ -48,7 +48,11 @@ defaults:
     values:
       sitemap: false
   - scope:
-      path: "sugerir/revisao.html"
+      path: "sugerir/index.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "imagina/revisao.html"
     values:
       sitemap: false
   - scope:
