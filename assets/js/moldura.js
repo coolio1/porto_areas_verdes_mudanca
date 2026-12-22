@@ -26,6 +26,7 @@
     ['Mobilidade/autocarros.html', 'Mobilidade'],
     ['casos/', 'Horrores e sucessos'],
     ['artigos/', 'Artigos'],
+    ['imagina/', 'Imagina'],
     ['sobre/', 'Sobre']
   ];
   var ABAS = [
