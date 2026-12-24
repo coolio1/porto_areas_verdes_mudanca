@@ -90,6 +90,7 @@ plugins:
 
 exclude:
   - "*.tpl.html"
+  - controlo.json
   - "*.py"
   - "*.pyc"
   - "__pycache__/"

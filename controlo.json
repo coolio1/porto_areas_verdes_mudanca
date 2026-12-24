@@ -1,0 +1,128 @@
+{
+  "consome": "site publicado",
+  "verificacoes": [
+    {
+      "nome": "nada privado publicado",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "test_privacidade.py"
+      ]
+    },
+    {
+      "nome": "testes do site",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "test_casos_site.py",
+        "test_inicio.py",
+        "test_moldura.py"
+      ]
+    },
+    {
+      "nome": "testes App",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "App/tests"
+      ]
+    },
+    {
+      "nome": "testes Mobilidade",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "Mobilidade/tests"
+      ]
+    },
+    {
+      "nome": "testes arvores_atlas",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "arvores_atlas/tests"
+      ]
+    },
+    {
+      "nome": "testes casos_pipeline",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "casos_pipeline/tests"
+      ]
+    },
+    {
+      "nome": "testes espacos_pipeline",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "espacos_pipeline/tests"
+      ]
+    },
+    {
+      "nome": "testes mapa_unico",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "mapa_unico/tests"
+      ]
+    },
+    {
+      "nome": "testes regra_303030",
+      "comando": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "regra_303030/tests"
+      ]
+    }
+  ],
+  "protegidos": [
+    "test_privacidade.py",
+    "test_inicio.py"
+  ]
+}
