@@ -1,6 +1,6 @@
 # App — sugestões de melhoria da via pública (Porto)
 
-**Plano (MUST, único): ler `Obsidian\Nuno\Claude\Porto Verde App Plano.md` no início da sessão; actualizá-lo (e o campo `revisto`) a cada marco, no mesmo passo; ≤80 linhas; nunca criar outro plano.** Decisões e estudos (só para o utilizador, mas **ler antes de mexer**): nota Obsidian `Claude\Porto Verde.md`, secção «App de sugestões».
+**Plano (MUST, único): ler `Obsidian\Nuno\Claude\Porto Verde\Porto Verde App Plano.md` no início da sessão; actualizá-lo (e o campo `revisto`) a cada marco, no mesmo passo; ≤80 linhas; nunca criar outro plano.** Decisões e estudos (só para o utilizador, mas **ler antes de mexer**): nota Obsidian `Claude\Porto Verde.md`, secção «App de sugestões».
 
 - **PWA** no site Porto Verde (não app de loja); código-fonte em `App/`, publicado em `imagina/` (antes `sugerir/`, que redirecciona; evita colisão `App/` vs `app/` no Windows); repositório do Porto Verde. Nome: «Porto Verde». Área: os 17 concelhos da Área Metropolitana do Porto (CAOP 2025; `api/amp.json`, cópia em `web/index.html` fixada por `test_estrutura`; decisão do utilizador, 2026-12-15: alargado do só-Porto «já»). Fora dela, a PWA avisa logo no ecrã do local (depois da foto) e a API recusa (422). As freguesias (kit, ficha) só existem para o Porto; nos outros concelhos usa-se o nome do concelho.
 - Pedido = foto + local (GPS ou pino) + voz ou texto + tipo (sugerido pela IA, 1 toque) + problema/ideia. Anónimo, limite por dispositivo.
