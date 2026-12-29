@@ -4,7 +4,7 @@ Fonte: Direcção-Geral do Território, Ortos 2025 Portugal-Continente, camada O
 (https://geo.dgterritorio.gov.pt/wms/ortos2025). Atribuição obrigatória à DGT.
 
 Grelha de células de 1000 m x 1000 m em EPSG:3763 (PT-TM06), cada uma pedida a 4000 x 4000 px
-(0,25 m/px, a resolução nativa, sem reamostragem). Guarda em %LOCALAPPDATA%\\PortoVerdeTiny\\ortofoto\\
+(0,25 m/px, a resolução nativa, sem reamostragem). Guarda em %USERPROFILE%\\Dados\\Porto Verde\\tiny\\ortofoto\\
 (fora do sync do OneDrive; ~1 GB) e um manifest.json.
 
 Usa o curl.exe do Windows: o servidor corta as ligações TLS do Python (SSL EOF).
@@ -26,7 +26,7 @@ from pyproj import Transformer
 RAIZ = Path(__file__).parent
 EDIFICIOS = RAIZ / "dados" / "edificios_osm.json"
 IRG = "--irg" in sys.argv  # falsa cor com infravermelho (separa a vegetação sem erro)
-DESTINO = Path(os.environ["LOCALAPPDATA"]) / "PortoVerdeTiny" / ("ortofoto_irg" if IRG else "ortofoto")
+DESTINO = Path.home() / "Dados" / "Porto Verde" / "tiny" / ("ortofoto_irg" if IRG else "ortofoto")
 URL = "https://geo.dgterritorio.gov.pt/wms/ortos2025/service"
 CAMADA = "Ortos2025-IRG" if IRG else "Ortos2025-RGB"
 CELULA = 1000  # m

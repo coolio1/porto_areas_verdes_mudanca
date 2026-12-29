@@ -10,7 +10,7 @@ Saídas (em S:\\3 30 300\\dados, variável PV_REGRA_DADOS):
   edificios_osm.gpkg   edifícios (EPSG:3763) dentro do concelho
   rede_pedonal.pkl     grafo pedonal não dirigido (networkx; nós com x,y em EPSG:3763; aresta 'length' em m)
 
-Correr com o venv %LOCALAPPDATA%\\PortoVerde\\venv (geopandas, pyogrio, osmium, networkx, pyproj).
+Correr com o venv %USERPROFILE%\\Dados\\Porto Verde\\venv (geopandas, pyogrio, osmium, networkx, pyproj).
 Idempotente: não refaz o que já existe.
 """
 import os

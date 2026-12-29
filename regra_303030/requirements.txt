@@ -1,6 +1,6 @@
-# Pipeline 3-30-300. Venv próprio fora do OneDrive: %LOCALAPPDATA%\PortoVerde\venv
-#   uv venv %LOCALAPPDATA%\PortoVerde\venv --python 3.13
-#   uv pip install --python %LOCALAPPDATA%\PortoVerde\venv\Scripts\python.exe -r regra_303030/requirements.txt
+# Pipeline 3-30-300. Venv próprio fora do OneDrive: %USERPROFILE%\Dados\Porto Verde\venv
+#   uv venv "%USERPROFILE%\Dados\Porto Verde\venv" --python 3.13
+#   uv pip install --python "%USERPROFILE%\Dados\Porto Verde\venv\Scripts\python.exe" -r regra_303030/requirements.txt
 # Dados em S:\3 30 300\dados (variável PV_REGRA_DADOS).
 geopandas>=1.0
 pyogrio>=0.10

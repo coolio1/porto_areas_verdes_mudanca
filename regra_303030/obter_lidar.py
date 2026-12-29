@@ -4,7 +4,7 @@ Uso:
   python obter_lidar.py --teste                 uma folha MDS sobre o Porto (verificar formato antes das 214)
   python obter_lidar.py --colecao MDS-50cm      todas as folhas da colecção que cruzam o concelho (pede sim ao utilizador!)
 
-Destino: PV_LIDAR_DADOS (por omissão %LOCALAPPDATA%\\PortoVerde\\regra\\lidar). Idempotente: não repete
+Destino: PV_LIDAR_DADOS (por omissão %USERPROFILE%\\Dados\\Porto Verde\\regra\\lidar). Idempotente: não repete
 ficheiros completos (tamanho = file:size do catálogo); grava em .part e renomeia no fim.
 Credenciais: DGT_USER/DGT_PASS no .env global (ver dgt_sessao.py).
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dgt_sessao import BASE, sessao  # noqa: E402
 
-DESTINO = Path(os.environ.get("PV_LIDAR_DADOS", Path(os.environ["LOCALAPPDATA"]) / "PortoVerde" / "regra" / "lidar"))
+DESTINO = Path(os.environ.get("PV_LIDAR_DADOS", Path.home() / "Dados" / "Porto Verde" / "regra" / "lidar"))
 BBOX_PORTO = [-8.68, 41.14, -8.55, 41.19]
 
 

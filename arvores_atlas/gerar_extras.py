@@ -6,7 +6,7 @@ Escreve `arvores_atlas/saida/extras.json` (o `gerar_arvores.py` junta-o aos dado
   · equipamentos  escolas, creches e hospitais (OSM) com as árvores do inventário a ≤ RAIO_EQUIP_M
   · casos         casos «arvores» de Horrores e sucessos (`_casos/*.md`) dentro do concelho
   · copa          cobertura de copa real (LiDAR, `regra_303030/copa.py`) por freguesia e por troço de rua
-Correr com o venv %LOCALAPPDATA%\\PortoVerde\\venv:  python arvores_atlas/gerar_extras.py   (precisa de `S:\\3 30 300\\dados\\copa`)
+Correr com o venv %USERPROFILE%\\Dados\\Porto Verde\\venv:  python arvores_atlas/gerar_extras.py   (precisa de `S:\\3 30 300\\dados\\copa`)
 Cálculos só dentro do concelho (CAOP 2025, dtmn 1312).
 """
 import csv

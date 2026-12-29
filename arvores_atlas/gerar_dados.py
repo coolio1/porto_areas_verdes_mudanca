@@ -7,7 +7,7 @@ Entradas (descarregadas uma vez para `arvores_atlas/dados/`, gitignored; idempot
   · CAOP 2025           `CAOP_Continente_2025-gpkg` (concelho 1312 e freguesias)
 Saída: `arvores_atlas/saida/dados.json` (coordenadas em metros EPSG:3763, relativas ao canto SW do concelho).
 
-Correr com o venv %LOCALAPPDATA%\\PortoVerde\\venv:  python arvores_atlas/gerar_dados.py
+Correr com o venv %USERPROFILE%\\Dados\\Porto Verde\\venv:  python arvores_atlas/gerar_dados.py
 Cálculos só dentro do concelho (CAOP 2025, dtmn 1312): árvore fora do limite = excluída e contada no log.
 """
 import csv
