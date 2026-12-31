@@ -19,7 +19,6 @@
 
   // ---- dados (a única lista) ----
   var PAGINAS = [
-    ['index.html', 'Início'],
     ['mapa_unico/mapa_unico.html', 'Verde e uso do solo'],
     ['arvores/', 'Árvores'],
     ['50espacos/', '50 Espaços Verdes'],
@@ -59,11 +58,10 @@
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function ativo(c) {
     var p = ALIAS[P] || P;
-    if (c === 'index.html') return p === '' || p === 'index.html';
     if (c.slice(-1) === '/') return p.indexOf(c) === 0;
     return p === c;
   }
-  var CORES = ['#0B5232', '#3E9467', '#6B8E23', '#C28A1E', '#1F6F8B', '#B8472B', '#8A4F7D', '#5B6B73']; // uma por página (barra «Herbário»)
+  var CORES = ['#3E9467', '#6B8E23', '#C28A1E', '#1F6F8B', '#B8472B', '#8A4F7D', '#5B6B73', '#10212C']; // uma por página (barra «Herbário»)
   function ligacoes(lista, marca, aTudo) {
     return lista.map(function (i, k) {
       var on = aTudo ? i[0] === P : ativo(i[0]);
@@ -93,8 +91,8 @@
       var marca = '<a class="pv-barra__marca" href="' + RAIZ + 'index.html" aria-label="Porto Verde, início">' +
         '<img class="pv-barra__emb" src="' + RAIZ + 'assets/images/inicio/emblema.png" alt="" width="30" height="30">' +
         '<img class="pv-barra__logo" src="' + RAIZ + 'assets/images/wordmark-verde.png" alt="Porto Verde" height="24"></a>'; // o logótipo (emblema + palavras a verde, como na entrada), nunca texto
-      var kA = 0; PAGINAS.forEach(function (i, k) { if (ativo(i[0])) kA = k; });
-      menu = el('header', { 'class': 'pv-barra', style: '--c:' + CORES[kA] },
+      var kA = -1; PAGINAS.forEach(function (i, k) { if (ativo(i[0])) kA = k; });
+      menu = el('header', { 'class': 'pv-barra', style: '--c:' + (CORES[kA] || '#0B5232') },
         marca + '<nav class="pv-barra__links" aria-label="Menu">' + ligacoes(PAGINAS, 'active') + '</nav>' +
         '<details class="pv-barra__menu"><summary>Menu</summary><nav aria-label="Menu (telemóvel)">' +
         ligacoes(PAGINAS, 'active') + '</nav></details>');
