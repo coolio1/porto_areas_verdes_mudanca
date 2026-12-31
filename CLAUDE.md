@@ -10,7 +10,7 @@
 Raiz = site Jekyll/GitHub Pages; detalhe em `Obsidian\Claude\Porto Verde\docs\estrutura.md`.
 - **`mapa_unico/` = página única dos mapas (5 temas em separadores)**. Páginas antigas = redirects (`mapa_unico/gerar_stubs.py`): `mapa/` (Sentinel-2 2016-2025), `ndvi_historico/` (Landsat 1947-2024), `interiores/` (verde privado), `1947/` (classificação ortofoto), `animacao/`, `atropelamentos/` (dashboard + DB), `acessibilidade/` (pipeline 2SFCA + conversão).
 - `layers/`, `layers_historico/`: layers partilhados na raiz. `docs/`: planos e specs (fora do Jekyll).
-- `escolas/` = página `/escolas/` (8 escolas, área a 15 min a pé e população; fora do menu); `gerar_escolas.py` + `modelo.tpl.html`, venv e dados de `regra_303030/`.
+- `escolas/` = página `/escolas/` (8 escolas, área a 20 min a pé e população; fora do menu); `gerar_escolas.py` + `modelo.tpl.html`, venv e dados de `regra_303030/`.
 - `App/` = PWA de sugestões de melhoria da via pública ; regras em `App/CLAUDE.md`.
 - `assets/js/moldura.js` (menu, abas da Mobilidade, rodapé: única fonte), `nav.py` (atalho que devolve a etiqueta `<script>`), `assets/css/porto-verde.css`, `check_leaflet_init.py`.
 

@@ -1,8 +1,9 @@
-"""Gera escolas/index.html (/escolas/): 8 escolas, a área a 15 minutos a pé de cada uma e quem lá vive.
+"""Gera escolas/index.html (/escolas/): 8 escolas, a área a 20 minutos a pé de cada uma e quem lá vive.
 
-Distância medida pela rede pedonal do OSM (não em linha recta) a 4,8 km/h, ou seja 1200 m. População:
+Distância medida pela rede pedonal do OSM (não em linha recta) a 4,8 km/h, ou seja 1600 m. População:
 a que `regra_303030/populacao.py` reparte pelos edifícios (GHS-POP 2020 calibrado ao Censos 2021), pelo
-que só conta residentes dentro do concelho. Cada edifício entra pelo nó da rede mais próximo.
+que só conta residentes dentro do concelho. Nas células de 100 m atravessadas pelo limite, a parte dos
+edifícios dos concelhos vizinhos é retirada (`parte_do_porto`). Cada edifício entra pelo nó da rede mais próximo.
 
 Correr com o venv %USERPROFILE%\\Dados\\Porto Verde\\venv:  python escolas/gerar_escolas.py
 """
@@ -15,6 +16,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 import geopandas as gpd
+import rasterio
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, Polygon, mapping
@@ -24,12 +26,12 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 sys.path[:0] = [str(RAIZ), str(RAIZ / "regra_303030")]
 from carto import aplicar_chave  # noqa: E402
-from edificios import CAOP, DADOS, carregar  # noqa: E402
+from edificios import CAOP, DADOS, EXCLUIR, carregar, dentro_do_porto  # noqa: E402
 from nav import get_nav  # noqa: E402
-from populacao import CENSOS_2021  # noqa: E402
+from populacao import CENSOS_2021, GHS_ZIP, NAO_RESIDENCIAL  # noqa: E402
 
 VEL = 80        # metros por minuto (4,8 km/h)
-LIMITE = 15 * VEL
+LIMITE = 20 * VEL
 
 ESCOLAS = [  # coordenadas dadas pelo utilizador
     ("Escola da Areosa", 41.17623057617762, -8.590254169688585),
@@ -41,6 +43,36 @@ ESCOLAS = [  # coordenadas dadas pelo utilizador
     ("Escola Secundária do Cerco", 41.1651991052279, -8.569040138722043),
     ("Escola Carolina Michaëlis", 41.15966943716564, -8.622858133533038),
 ]
+
+
+def parte_do_porto(ed, porto):
+    """Fracção da população da célula GHS-POP de cada edifício que é do Porto.
+
+    populacao.py entrega a célula inteira aos edifícios do Porto; nas células do limite, parte dessa gente vive no
+    concelho vizinho. A fracção é a área de implantação residencial do Porto sobre a de todos os da célula.
+    """
+    cache = DADOS / "edificios_vizinhos.gpkg"
+    if not cache.exists():
+        caixa = tuple(gpd.GeoSeries([porto.buffer(300)], crs=3763).to_crs(4326).total_bounds)
+        v = gpd.read_file(DADOS / "portugal-latest.osm.pbf", layer="multipolygons", bbox=caixa,
+                          where="building IS NOT NULL", engine="pyogrio")
+        v = v[v.geom_type.isin(["Polygon", "MultiPolygon"])].to_crs(3763)
+        v = v[v.intersects(porto.buffer(300))]
+        v[["building", "geometry"]].to_file(cache, driver="GPKG")
+    v = gpd.read_file(cache)
+    v = v[~v["building"].isin(EXCLUIR) & ~v.geometry.representative_point().within(porto)]
+    para = Transformer.from_crs(3763, "ESRI:54009", always_xy=True)
+    with rasterio.open(f"/vsizip/{GHS_ZIP}/{GHS_ZIP.stem}.tif") as ghs:
+        def celulas(g):
+            p = g.geometry.representative_point()
+            r, c = rasterio.transform.rowcol(ghs.transform, *para.transform(p.x.values, p.y.values))
+            return np.asarray(r).astype(np.int64) * 100000 + np.asarray(c)
+        cd, cf = celulas(ed), celulas(v)
+    peso = lambda g: np.where(g["building"].isin(NAO_RESIDENCIAL), 0.0, g.geometry.area.values)
+    dentro = pd.Series(peso(ed) * dentro_do_porto(ed)).groupby(cd).sum()
+    fora = pd.Series(peso(v)).groupby(cf).sum().reindex(dentro.index, fill_value=0.0)
+    parte = (dentro / (dentro + fora)).where(dentro + fora > 0, 1.0)
+    return parte.reindex(cd).values
 
 
 def alcance(G, origem, desvio):
@@ -82,31 +114,35 @@ def calcular():
     if pop.isna().any():
         raise SystemExit("populacao_edificios.csv não corresponde aos edifícios: correr regra_303030/populacao.py")
     pop = pop.values
+    caop = gpd.read_file(CAOP)
+    porto = caop[caop["dtmn"] == "1312"].to_crs(3763).geometry.iloc[0]
+    antes = pop
+    pop = np.where(dentro_do_porto(ed), pop * parte_do_porto(ed, porto), 0.0)
+    pop = pop * CENSOS_2021 / pop.sum()
+    print(f"população deslocada pela correcção do limite: {np.abs(pop - antes).sum() / 2:.0f} hab")
     pt = ed.geometry.representative_point()
-    afast, i = arvore.query(np.column_stack([pt.x, pt.y]))
-    no_ed = [nos[k] for k in i]
+    afast, perto = arvore.query(np.column_stack([pt.x, pt.y]))
+    no_ed = [nos[k] for k in perto]
 
     para = Transformer.from_crs(4326, 3763, always_xy=True)
-    escolas, areas, uniao = [], [], np.zeros(len(ed), bool)
-    for nome, lat, lon in ESCOLAS:
+    escolas, grupos = [], np.zeros(len(ed), int)  # grupos: bit i = a 20 minutos da escola i
+    for i, (nome, lat, lon) in enumerate(ESCOLAS):
         x, y = para.transform(lon, lat)
         desvio, k = arvore.query((x, y))
         d = alcance(G, nos[k], float(desvio))
         dist = np.array([d.get(n, np.inf) for n in no_ed]) + afast
         dentro = dist <= LIMITE
-        uniao |= dentro
+        grupos |= dentro.astype(int) << i
         poly = area(G, d)
-        areas.append(poly)
         escolas.append({"nome": nome, "lat": lat, "lon": lon, "pop": int(round(pop[dentro].sum())), "area": geojson(poly)})
         print(f"{nome}: {escolas[-1]['pop']} hab (escola a {desvio:.0f} m da rede)")
-    total = int(round(pop[uniao].sum()))
+    total = int(round(pop[grupos > 0].sum()))
+    soma = pd.Series(pop).groupby(grupos).sum()  # população por combinação de escolas: a página soma as marcadas
     print(f"total sem repetições: {total} hab ({100 * total / CENSOS_2021:.1f} % do concelho)")
 
-    caop = gpd.read_file(CAOP)
-    porto = caop[caop["dtmn"] == "1312"].to_crs(3763).geometry.iloc[0]
     parques = json.loads((RAIZ / "acessibilidade" / "parques_porto.geojson").read_text(encoding="utf-8"))
-    return {"escolas": escolas, "total": total, "censos": CENSOS_2021, "parques": parques,
-            "uniao": geojson(unary_union(areas)), "porto": geojson(porto.simplify(10))}
+    return {"escolas": escolas, "censos": CENSOS_2021, "parques": parques,
+            "grupos": [[int(m), round(float(v), 2)] for m, v in soma.items() if m], "porto": geojson(porto.simplify(10))}
 
 
 def main():

@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
-<title>Escolas a 15 minutos a pé — Porto Verde</title>
+<title>Escolas a 20 minutos a pé — Porto Verde</title>
 <link rel="canonical" href="https://portoverde.pt/escolas/">
-<meta name="description" content="Oito escolas do Porto, a área a 15 minutos a pé de cada uma e a população que lá vive.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Porto Verde"><meta property="og:title" content="Escolas a 15 minutos a pé — Porto Verde"><meta property="og:url" content="https://portoverde.pt/escolas/"><meta property="og:image" content="https://portoverde.pt/assets/images/partilha-porto-verde.jpg">
+<meta name="description" content="Oito escolas do Porto, a área a 20 minutos a pé de cada uma e a população que lá vive.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Porto Verde"><meta property="og:title" content="Escolas a 20 minutos a pé — Porto Verde"><meta property="og:url" content="https://portoverde.pt/escolas/"><meta property="og:image" content="https://portoverde.pt/assets/images/partilha-porto-verde.jpg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 /*CSS*/
 .lista{list-style:none;margin:14px 0 12px;padding:0;border-top:1px solid var(--marca)}
-.lista button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;cursor:pointer;
-  padding:9px 6px;border-bottom:1px solid var(--fino);font-size:13px}
+.lista li{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid var(--fino)}
+.lista input{flex:none;align-self:center;width:15px;height:15px;margin:0 2px;accent-color:var(--marca);cursor:pointer}
+.lista button{all:unset;box-sizing:border-box;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto 4.2em;gap:8px;cursor:pointer;
+  padding:9px 6px;font-size:13px}
+.lista button small{font:400 11.5px/1.6 var(--mono);text-align:right;color:var(--suave)}
+.lista button.on small{color:var(--papel)}
+.met{font-size:13px;line-height:1.5;border-top:1px solid var(--fino);padding-top:10px}
+.met summary{cursor:pointer;font-weight:700}
+.met p{margin:8px 0 0}
 .lista button:hover{background:var(--realce)}
 .lista button.on{background:var(--tinta);color:var(--papel)}
 .lista button:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
@@ -28,14 +35,19 @@
 <aside id="panel" aria-label="Escolas e população">
   <button type="button" class="alca" id="alca" aria-expanded="false">Mostrar as escolas</button>
   <div class="temas">
-    <h1 class="tema-tit">Escolas a 15 minutos a pé</h1>
+    <h1 class="tema-tit">Escolas a 20 minutos a pé</h1>
     <div class="corpo">
-      <p class="desc">Quem vive a 15 minutos a pé de cada uma destas oito escolas, seguindo as ruas.</p>
-      <div class="nums"><div class="num mor"><b id="total"></b><p id="total-t"></p></div></div>
+      <p class="desc">Quem vive a 20 minutos a pé destas oito escolas, seguindo as ruas. Marque as escolas a somar.</p>
+      <div class="nums" aria-live="polite"><div class="num mor"><b id="total"></b><p id="total-t"></p></div></div>
       <ol class="lista" id="lista"></ol>
-      <p class="nota">Residentes por escola; quem está perto de duas conta nas duas, mas só uma vez no total.
-      Só residentes no concelho do Porto. Marcha a 4,8 km/h (1200 m). População estimada por edifício
-      (GHS-POP 2020 ajustado ao Censos 2021). Manchas verdes: parques.</p>
+      <p class="nota">Por escola: residentes e % do concelho. Manchas verdes: parques.</p>
+      <details class="met" open>
+        <summary>Metodologia</summary>
+        <p><b>Área.</b> Tudo o que se alcança em 20 minutos a pé pela rede de ruas e caminhos do OpenStreetMap, a 4,8 km/h (1600 m); não é um círculo.</p>
+        <p><b>População.</b> Estimativa por edifício: a grelha GHS-POP 2020 (100 m) repartida pelos edifícios e ajustada aos residentes do concelho no Censos 2021.</p>
+        <p><b>Só o Porto.</b> A mancha no mapa pode passar o limite do concelho, mas quem vive em Matosinhos, Maia, Gondomar ou Gaia não é contado. Nas quadrículas atravessadas pelo limite, a parte correspondente aos edifícios vizinhos é retirada. Todas as percentagens são sobre os residentes do Porto.</p>
+        <p><b>Sem repetições.</b> No total das escolas marcadas, quem está perto de várias conta uma só vez; por isso o total é menor do que a soma das linhas.</p>
+      </details>
     </div>
   </div>
 </aside>
@@ -50,46 +62,68 @@ var D = /*DADOS*/null;
     attribution: '&copy; OpenStreetMap, &copy; CARTO' }).addTo(map);
   L.geoJSON(D.parques, { interactive: false, style: { stroke: false, fillColor: '#2E7D32', fillOpacity: 0.55 } }).addTo(map);
   var concelho = L.geoJSON(D.porto, { interactive: false, style: { color: '#10212C', weight: 1.5, fill: false } }).addTo(map);
-  L.geoJSON(D.uniao, { interactive: false, style: { stroke: false, fillColor: '#2E5C94', fillOpacity: 0.16 } }).addTo(map);
 
-  var base = { color: '#2E5C94', weight: 1.5, fillOpacity: 0 };
-  var sel = { color: '#B42F2F', weight: 3, fillOpacity: 0.22 };
+  var base = { color: '#2E5C94', weight: 1.5, fillColor: '#2E5C94', fillOpacity: 0.14 };
+  var sel = { color: '#B42F2F', weight: 3, fillColor: '#B42F2F', fillOpacity: 0.22 };
   var actual = -1, itens = [];
-  function escolher(i) {
-    actual = actual === i ? -1 : i;
+  var pct = function (n) { return (100 * n / D.censos).toFixed(1).replace('.', ',') + '\u00a0%'; };
+  function destacar(i) {
+    actual = i;
     itens.forEach(function (o, k) {
       var on = k === actual;
       o.area.setStyle(on ? sel : base);
       o.botao.classList.toggle('on', on);
       o.botao.setAttribute('aria-pressed', on);
-      o.ponto.setStyle({ fillColor: on ? '#B42F2F' : '#10212C' });
+      o.ponto.setStyle({ fillColor: on ? '#B42F2F' : (o.caixa.checked ? '#10212C' : '#9AA7AE') });
     });
-    if (actual < 0) { map.fitBounds(concelho.getBounds()); return; }
-    itens[actual].area.bringToFront();
-    itens.forEach(function (o) { o.ponto.bringToFront(); });
-    map.fitBounds(itens[actual].area.getBounds(), { padding: [20, 20] });
-    itens[actual].ponto.openTooltip();
   }
-  D.escolas.sort(function (a, b) { return b.pop - a.pop; }).forEach(function (e, i) {
-    var area = L.geoJSON(e.area, { interactive: false, style: base }).addTo(map);
+  function escolher(i) {
+    var o = itens[i];
+    if (actual === i) { destacar(-1); map.fitBounds(concelho.getBounds()); return; }
+    if (!o.caixa.checked) { o.caixa.checked = true; somar(); }
+    destacar(i);
+    o.area.bringToFront();
+    itens.forEach(function (p) { p.ponto.bringToFront(); });
+    map.fitBounds(o.area.getBounds(), { padding: [20, 20] });
+    o.ponto.openTooltip();
+  }
+  function somar() {
+    var marcadas = 0, n = 0;
+    itens.forEach(function (o) {
+      if (o.caixa.checked) { marcadas |= o.bit; n++; o.area.addTo(map); } else o.area.remove();
+    });
+    var t = Math.round(D.grupos.reduce(function (s, g) { return g[0] & marcadas ? s + g[1] : s; }, 0));
+    document.getElementById('total').textContent = num(t);
+    document.getElementById('total-t').textContent = n === 0 ? 'nenhuma escola marcada' :
+      'residentes a 20 minutos ' + (n === 1 ? 'da escola marcada' : 'de pelo menos uma das ' + n + ' escolas marcadas') +
+      ': ' + pct(t) + ' do concelho (' + num(D.censos) + ').';
+    itens.forEach(function (o) { o.ponto.bringToFront(); });
+  }
+  D.escolas.map(function (e, i) { e.bit = 1 << i; return e; }).sort(function (a, b) { return b.pop - a.pop; }).forEach(function (e, i) {
+    var area = L.geoJSON(e.area, { interactive: false, style: base });
     var ponto = L.circleMarker([e.lat, e.lon], { radius: 7, color: '#FAFAF7', weight: 2, fillColor: '#10212C', fillOpacity: 1 })
-      .bindTooltip(e.nome + '<br><b>' + num(e.pop) + '</b> residentes', { direction: 'top' })
+      .bindTooltip(e.nome + '<br><b>' + num(e.pop) + '</b> residentes (' + pct(e.pop) + ')', { direction: 'top' })
       .on('click', function () { escolher(i); });
     var li = document.createElement('li');
+    var caixa = document.createElement('input');
+    caixa.type = 'checkbox';
+    caixa.checked = true;
+    caixa.autocomplete = 'off';
+    caixa.setAttribute('aria-label', 'Somar ' + e.nome);
+    caixa.addEventListener('change', function () { somar(); destacar(caixa.checked || actual !== i ? actual : -1); });
     var botao = document.createElement('button');
     botao.type = 'button';
     botao.setAttribute('aria-pressed', 'false');
-    botao.innerHTML = '<span>' + e.nome + '</span><b>' + num(e.pop) + '</b>';
+    botao.innerHTML = '<span>' + e.nome + '</span><b>' + num(e.pop) + '</b><small>' + pct(e.pop) + '</small>';
     botao.addEventListener('click', function () { escolher(i); });
+    li.appendChild(caixa);
     li.appendChild(botao);
     document.getElementById('lista').appendChild(li);
-    itens.push({ area: area, ponto: ponto, botao: botao });
+    itens.push({ area: area, ponto: ponto, botao: botao, caixa: caixa, bit: e.bit });
   });
   itens.forEach(function (o) { o.ponto.addTo(map); });
+  somar();
 
-  document.getElementById('total').textContent = num(D.total);
-  document.getElementById('total-t').textContent = 'residentes a 15 minutos de pelo menos uma escola: ' +
-    String(Math.round(100 * D.total / D.censos)) + ' % do concelho (' + num(D.censos) + ').';
   document.getElementById('alca').addEventListener('click', function () {
     var a = document.getElementById('panel').classList.toggle('aberto');
     this.setAttribute('aria-expanded', a);
