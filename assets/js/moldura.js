@@ -19,13 +19,13 @@
 
   // ---- dados (a única lista) ----
   var PAGINAS = [
+    ['imagina/', 'Imagina'],
     ['mapa_unico/mapa_unico.html', 'Verde e uso do solo'],
     ['arvores/', 'Árvores'],
     ['50espacos/', '50 Espaços Verdes'],
     ['Mobilidade/autocarros.html', 'Mobilidade'],
     ['casos/', 'Horrores e sucessos'],
     ['artigos/', 'Artigos'],
-    ['imagina/', 'Imagina'],
     ['sobre/', 'Sobre']
   ];
   var ABAS = [
@@ -61,7 +61,7 @@
     if (c.slice(-1) === '/') return p.indexOf(c) === 0;
     return p === c;
   }
-  var CORES = ['#3E9467', '#6B8E23', '#C28A1E', '#1F6F8B', '#B8472B', '#8A4F7D', '#5B6B73', '#10212C']; // uma por página (barra «Herbário»)
+  var CORES = ['#5B6B73', '#3E9467', '#6B8E23', '#C28A1E', '#1F6F8B', '#B8472B', '#8A4F7D', '#10212C']; // uma por página (barra «Herbário»)
   function ligacoes(lista, marca, aTudo) {
     return lista.map(function (i, k) {
       var on = aTudo ? i[0] === P : ativo(i[0]);
