@@ -1,6 +1,6 @@
-"""Gera escolas/index.html (/escolas/): 8 escolas, a área a 20 minutos a pé de cada uma e quem lá vive.
+"""Gera escolas/index.html (/escolas/): 8 escolas, a área a 15 minutos a pé de cada uma e quem lá vive.
 
-Distância medida pela rede pedonal do OSM (não em linha recta) a 4,8 km/h, ou seja 1600 m. População:
+Distância medida pela rede pedonal do OSM (não em linha recta) a 4,8 km/h, ou seja 1200 m. População:
 a que `regra_303030/populacao.py` reparte pelos edifícios (GHS-POP 2020 calibrado ao Censos 2021), pelo
 que só conta residentes dentro do concelho. Cada edifício entra pelo nó da rede mais próximo.
 
@@ -29,7 +29,7 @@ from nav import get_nav  # noqa: E402
 from populacao import CENSOS_2021  # noqa: E402
 
 VEL = 80        # metros por minuto (4,8 km/h)
-LIMITE = 20 * VEL
+LIMITE = 15 * VEL
 
 ESCOLAS = [  # coordenadas dadas pelo utilizador
     ("Escola da Areosa", 41.17623057617762, -8.590254169688585),
