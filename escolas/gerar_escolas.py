@@ -1,4 +1,4 @@
-"""Gera escolas/index.html (/escolas/): 8 pavilhões de escolas e 9 ringues de bairros municipais (camadas à parte), a área a 15 minutos a pé de cada uma e quem lá vive.
+"""Gera escolas/index.html (/escolas/): 8 polidesportivos descobertos de escolas e 9 ringues de bairros municipais (camadas à parte), a área a 15 minutos a pé de cada uma e quem lá vive.
 
 Distância medida pela rede pedonal do OSM (não em linha recta) a 4,8 km/h, ou seja 1200 m. População:
 a que `regra_303030/populacao.py` reparte pelos edifícios (GHS-POP 2020 calibrado ao Censos 2021), pelo
@@ -33,7 +33,7 @@ from populacao import CENSOS_2021, GHS_ZIP, NAO_RESIDENCIAL  # noqa: E402
 VEL = 80        # metros por minuto (4,8 km/h)
 LIMITE = 15 * VEL
 
-PAVILHOES = [  # coordenadas dadas pelo utilizador
+POLIDESPORTIVOS = [  # coordenadas dadas pelo utilizador
     ("Escola da Areosa", 41.17623057617762, -8.590254169688585),
     ("Escola Manoel de Oliveira", 41.16869854852353, -8.66689152926019),
     ("Escola António Nobre", 41.167473096143176, -8.59933526166115),
@@ -43,7 +43,7 @@ PAVILHOES = [  # coordenadas dadas pelo utilizador
     ("Escola Secundária do Cerco", 41.1651991052279, -8.569040138722043),
     ("Escola Carolina Michaëlis", 41.15966943716564, -8.622858133533038),
 ]
-RINGUES = [  # ringues dos bairros municipais, idem
+RINGUES = [  # ringues municipais em bom estado e regularmente abertos (não são todos), idem
     ("Agra do Amial", 41.17664983671271, -8.60840815539716),
     ("Bom Pastor", 41.16823181947934, -8.613624876372008),
     ("Campo Alegre", 41.156507600480566, -8.635647893718133),
@@ -55,7 +55,7 @@ RINGUES = [  # ringues dos bairros municipais, idem
     ("Santa Luzia", 41.17436537878655, -8.624839794840119),
 ]
 CAMADAS = [  # (título, como se conta, cor, sítios)
-    ("Pavilhões das escolas", ("pavilhão marcado", "pavilhões marcados"), "#2E5C94", PAVILHOES),
+    ("Polidesportivos descobertos das escolas", ("polidesportivo marcado", "polidesportivos marcados"), "#2E5C94", POLIDESPORTIVOS),
     ("Ringues dos bairros municipais", ("ringue marcado", "ringues marcados"), "#A0560A", RINGUES),
 ]
 
@@ -140,27 +140,35 @@ def calcular():
     no_ed = [nos[k] for k in perto]
 
     para = Transformer.from_crs(4326, 3763, always_xy=True)
-    camadas = []
+    camadas, grupos, bit = [], np.zeros(len(ed), np.int64), 0  # grupos: um bit por sítio, das duas camadas
     for titulo, contagem, cor, locais in CAMADAS:
-        sitios, grupos = [], np.zeros(len(ed), int)  # grupos: bit i = a 15 minutos do sítio i
+        sitios, desta = [], 0
         print(titulo)
-        for i, (nome, lat, lon) in enumerate(locais):
+        for nome, lat, lon in locais:
             x, y = para.transform(lon, lat)
             desvio, k = arvore.query((x, y))
             d = alcance(G, nos[k], float(desvio))
             dist = np.array([d.get(n, np.inf) for n in no_ed]) + afast
             dentro = dist <= LIMITE
-            grupos |= dentro.astype(int) << i
-            sitios.append({"nome": nome, "lat": lat, "lon": lon, "pop": int(round(pop[dentro].sum())), "area": geojson(area(G, d))})
+            grupos |= dentro.astype(np.int64) << bit
+            desta |= 1 << bit
+            sitios.append({"nome": nome, "lat": lat, "lon": lon, "bit": 1 << bit,
+                           "pop": int(round(pop[dentro].sum())), "area": geojson(area(G, d))})
+            bit += 1
             print(f"  {nome}: {sitios[-1]['pop']} hab (a {desvio:.0f} m da rede)")
-        total = pop[grupos > 0].sum()
+        total = pop[(grupos & desta) > 0].sum()
         print(f"  total sem repetições: {total:.0f} hab ({100 * total / CENSOS_2021:.1f} % do concelho)")
-        soma = pd.Series(pop).groupby(grupos).sum()  # população por combinação: a página soma as marcadas
-        camadas.append({"titulo": titulo, "um": contagem[0], "varios": contagem[1], "cor": cor, "sitios": sitios,
-                        "grupos": [[int(m), round(float(v), 2)] for m, v in soma.items() if m]})
+        camadas.append({"titulo": titulo, "um": contagem[0], "varios": contagem[1], "cor": cor, "sitios": sitios})
+    poli, ring = (sum(s["bit"] for s in c["sitios"]) for c in camadas)
+    for rotulo, mascara in (("global", grupos > 0), ("polidesportivos além dos ringues", ((grupos & poli) > 0) & ((grupos & ring) == 0))):
+        print(f"{rotulo}: {pop[mascara].sum():.0f} hab ({100 * pop[mascara].sum() / CENSOS_2021:.1f} %)")
+    for s in camadas[0]["sitios"]:
+        print(f"  {s['nome']} além dos ringues: {pop[((grupos & s['bit']) > 0) & ((grupos & ring) == 0)].sum():.0f}")
+    soma = pd.Series(pop).groupby(grupos).sum()  # população por combinação: a página soma as marcadas
 
     parques = json.loads((RAIZ / "acessibilidade" / "parques_porto.geojson").read_text(encoding="utf-8"))
-    return {"camadas": camadas, "censos": CENSOS_2021, "parques": parques, "porto": geojson(porto.simplify(10))}
+    return {"camadas": camadas, "censos": CENSOS_2021,
+            "grupos": [[int(m), round(float(v), 2)] for m, v in soma.items() if m], "parques": parques, "porto": geojson(porto.simplify(10))}
 
 
 def main():

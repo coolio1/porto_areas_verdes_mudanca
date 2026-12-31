@@ -5,20 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
-<title>Pavilhões e ringues a 15 minutos a pé — Porto Verde</title>
+<title>Polidesportivos e ringues a 15 minutos a pé — Porto Verde</title>
 <link rel="canonical" href="https://portoverde.pt/escolas/">
-<meta name="description" content="Pavilhões de escolas e ringues de bairros municipais do Porto: a área a 15 minutos a pé de cada uma e a população que lá vive.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Porto Verde"><meta property="og:title" content="Pavilhões e ringues a 15 minutos a pé — Porto Verde"><meta property="og:url" content="https://portoverde.pt/escolas/"><meta property="og:image" content="https://portoverde.pt/assets/images/partilha-porto-verde.jpg">
+<meta name="description" content="Polidesportivos descobertos de escolas e ringues de bairros municipais do Porto: a área a 15 minutos a pé de cada uma e a população que lá vive.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Porto Verde"><meta property="og:title" content="Polidesportivos e ringues a 15 minutos a pé — Porto Verde"><meta property="og:url" content="https://portoverde.pt/escolas/"><meta property="og:image" content="https://portoverde.pt/assets/images/partilha-porto-verde.jpg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 /*CSS*/
-.lista{list-style:none;margin:14px 0 12px;padding:0;border-top:1px solid var(--marca)}
+.lista{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--marca)}
 .lista li{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid var(--fino)}
 .lista input{flex:none;align-self:center;width:15px;height:15px;margin:0 2px;accent-color:var(--marca);cursor:pointer}
-.lista button{all:unset;box-sizing:border-box;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto 4.2em;gap:8px;cursor:pointer;
-  padding:9px 6px;font-size:13px}
-.lista button small{font:400 11.5px/1.6 var(--mono);text-align:right;color:var(--suave)}
+.lista button{all:unset;box-sizing:border-box;flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 4.4em;gap:8px;align-items:center;cursor:pointer;
+  padding:6px;font-size:13px}
+.acresce .lista button,.acresce .cabeca{grid-template-columns:minmax(0,1fr) 4.4em 5.6em}
+.lista button>span{display:block}
+.lista .v{text-align:right;font-variant-numeric:tabular-nums}
+.lista .v b{display:block}
+.lista button small{display:block;font:400 11.5px/1.4 var(--mono);color:var(--suave)}
+.cabeca{display:grid;gap:8px;padding:0 6px 4px 31px;font:400 11.5px/1.3 var(--mono);color:var(--suave);text-align:right}
+.acresce .lista button>.v+.v{border-left:1px solid var(--fino)}
+.parc{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--guia);font-size:13px;line-height:1.45}
+.parc b{font-size:17px;font-variant-numeric:tabular-nums}
+.parc span{display:block}
+.global{margin-top:14px}
 .lista button.on small{color:var(--papel)}
 .camada{margin:18px 0 0}
 .camada h2{font:700 15px/1.3 var(--sans);margin:0 0 8px}
@@ -37,25 +47,28 @@
 </head>
 <body class="mu">
 <!--NAV-->
-<aside id="panel" aria-label="Pavilhões, ringues e população">
+<aside id="panel" aria-label="Polidesportivos, ringues e população">
   <button type="button" class="alca" id="alca" aria-expanded="false">Mostrar a lista</button>
   <div class="temas">
-    <h1 class="tema-tit">Pavilhões e ringues a 15 minutos a pé</h1>
+    <h1 class="tema-tit">Polidesportivos e ringues a 15 minutos a pé</h1>
     <div class="corpo">
-      <p class="desc">Quem vive a 15 minutos a pé, seguindo as ruas. Cada camada soma-se à parte: marque o que quer contar.</p>
+      <p class="desc">Quem vive a 15 minutos a pé, seguindo as ruas. Marque o que quer contar.</p>
+      <div class="nums global" aria-live="polite"><div class="num mor"><b id="global"></b><p id="global-t"></p></div></div>
       <div id="camadas"></div>
-      <p class="nota">Por linha: residentes e % do concelho. Manchas verdes: parques.</p>
+      <p class="nota">Residentes e % do concelho. A caixa junto ao título de cada camada só a mostra ou esconde no mapa. Manchas verdes: parques.</p>
       <details class="met" open>
         <summary>Metodologia</summary>
         <p><b>Área.</b> Tudo o que se alcança em 15 minutos a pé pela rede de ruas e caminhos do OpenStreetMap, a 4,8 km/h (1200 m); não é um círculo.</p>
         <p><b>População.</b> Estimativa por edifício: a grelha GHS-POP 2020 (100 m) repartida pelos edifícios e ajustada aos residentes do concelho no Censos 2021.</p>
         <p><b>Só o Porto.</b> A mancha no mapa pode passar o limite do concelho, mas quem vive em Matosinhos, Maia, Gondomar ou Gaia não é contado. Nas quadrículas atravessadas pelo limite, a parte correspondente aos edifícios vizinhos é retirada. Todas as percentagens são sobre os residentes do Porto.</p>
-        <p><b>Sem repetições.</b> No total de cada camada, quem está perto de vários sítios marcados conta uma só vez; por isso o total é menor do que a soma das linhas.</p>
+        <p><b>Sem repetições.</b> Nos totais, quem está perto de vários sítios marcados conta uma só vez; por isso o total é menor do que a soma das linhas, e o global menor do que a soma das duas camadas.</p>
+        <p><b>Além dos ringues.</b> Residentes a 15 minutos do polidesportivo que não estão a 15 minutos de nenhum ringue marcado: o que a abertura desse polidesportivo acrescenta.</p>
+        <p><b>Ringues mostrados.</b> Só os que estão em bom estado e abrem regularmente; não são todos os que existem nos bairros municipais.</p>
       </details>
     </div>
   </div>
 </aside>
-<main id="map" aria-label="Mapa dos pavilhões e ringues"></main>
+<main id="map" aria-label="Mapa dos polidesportivos e ringues"></main>
 <script>
 var D = /*DADOS*/null;
 (function () {
@@ -70,7 +83,9 @@ var D = /*DADOS*/null;
   var sel = { color: '#B42F2F', weight: 3, fillColor: '#B42F2F', fillOpacity: 0.22 };
   var pct = function (n) { return (100 * n / D.censos).toFixed(1).replace('.', ',') + '\u00a0%'; };
   var el = function (tag, cls, pai) { var e = document.createElement(tag); if (cls) e.className = cls; if (pai) pai.appendChild(e); return e; };
-  var actual = null, itens = [];
+  var tem = function (mascara, bits) { return (mascara & bits) !== 0; };
+  var conta = function (cond) { return Math.round(D.grupos.reduce(function (s, g) { return cond(g[0]) ? s + g[1] : s; }, 0)); };
+  var actual = null, itens = [], camadas = [];
   function pintar() {
     itens.forEach(function (o) {
       var on = o === actual;
@@ -80,65 +95,86 @@ var D = /*DADOS*/null;
       o.ponto.setStyle({ fillColor: on ? '#B42F2F' : (o.caixa.checked ? o.cor : '#9AA7AE') });
     });
   }
+  function actualizar() {
+    var marcadas = camadas.map(function (c) {
+      return c.itens.reduce(function (b, o) { return o.caixa.checked ? b | o.bit : b; }, 0);
+    });
+    var poli = marcadas[0], ringues = marcadas[1], todas = poli | ringues;
+    var global = conta(function (g) { return tem(g, todas); });
+    document.getElementById('global').textContent = num(global);
+    document.getElementById('global-t').textContent = 'no total: ' + pct(global) + ' do concelho (' + num(D.censos) +
+      ' residentes), com os sítios marcados das duas camadas.';
+    camadas.forEach(function (c, k) {
+      var n = c.itens.filter(function (o) { return o.caixa.checked; }).length;
+      var t = conta(function (g) { return tem(g, marcadas[k]); });
+      c.texto.innerHTML = n === 0 ? 'Nada marcado.' : '<b>' + num(t) + '</b> (' + pct(t) + ') a 15 minutos de ' +
+        (n === 1 ? '1 ' + c.um : 'pelo menos um de ' + n + ' ' + c.varios) + '.';
+      if (k === 0 && n > 0) {
+        var mais = conta(function (g) { return tem(g, poli) && !tem(g, ringues); });
+        el('span', '', c.texto).innerHTML = 'Além dos ringues: <b>+' + num(mais) + '</b> (' + pct(mais) + ').';
+      }
+      c.itens.forEach(function (o) {
+        var dica = o.nome + '<br><b>' + num(o.pop) + '</b> residentes (' + pct(o.pop) + ')';
+        if (o.mais) {
+          var m = conta(function (g) { return tem(g, o.bit) && !tem(g, ringues); });
+          o.mais.innerHTML = '<b>+' + num(m) + '</b><small>' + pct(m) + '</small>';
+          dica += '<br>além dos ringues: <b>+' + num(m) + '</b>';
+        }
+        o.ponto.setTooltipContent(dica);
+        if (o.caixa.checked && c.ver.checked) o.area.addTo(map); else o.area.remove();
+        if (c.ver.checked) o.ponto.addTo(map); else o.ponto.remove();
+      });
+    });
+    itens.forEach(function (o) { if (map.hasLayer(o.ponto)) o.ponto.bringToFront(); });
+    pintar();
+  }
   function escolher(o) {
     if (actual === o) { actual = null; pintar(); map.fitBounds(concelho.getBounds()); return; }
     actual = o;
     o.camada.ver.checked = true;
     o.caixa.checked = true;
-    o.camada.somar();
-    pintar();
+    actualizar();
     o.area.bringToFront();
     itens.forEach(function (p) { p.ponto.bringToFront(); });
     map.fitBounds(o.area.getBounds(), { padding: [20, 20] });
     o.ponto.openTooltip();
   }
-  D.camadas.forEach(function (c) {
-    var sec = el('section', 'camada', document.getElementById('camadas'));
+  D.camadas.forEach(function (c, k) {
+    var sec = el('section', k === 0 ? 'camada acresce' : 'camada', document.getElementById('camadas'));
     sec.style.setProperty('--guia', c.cor);
     var rot = el('label', '', el('h2', '', sec));
     var ver = el('input', '', rot);
     ver.type = 'checkbox'; ver.checked = true; ver.autocomplete = 'off';
     rot.appendChild(document.createTextNode(c.titulo));
-    var num1 = el('div', 'num mor', el('div', 'nums', sec));
-    num1.parentNode.setAttribute('aria-live', 'polite');
-    var total = el('b', '', num1), texto = el('p', 'total-t', num1);
+    var camada = { ver: ver, um: c.um, varios: c.varios, itens: [], texto: el('p', 'parc', sec) };
+    camada.texto.setAttribute('aria-live', 'polite');
+    if (k === 0) el('div', 'cabeca', sec).innerHTML = '<span></span><span>a 15 min</span><span>além dos ringues</span>';
     var lista = el('ol', 'lista', sec);
-    var camada = { ver: ver }, meus = [];
-    camada.somar = function () {
-      var marcadas = 0, n = 0;
-      meus.forEach(function (o) {
-        if (o.caixa.checked) { marcadas |= o.bit; n++; }
-        if (o.caixa.checked && ver.checked) o.area.addTo(map); else o.area.remove();
-        if (ver.checked) o.ponto.addTo(map); else o.ponto.remove();
-      });
-      var t = Math.round(c.grupos.reduce(function (s, g) { return g[0] & marcadas ? s + g[1] : s; }, 0));
-      total.textContent = num(t);
-      texto.textContent = n === 0 ? 'nada marcado' : 'residentes a 15 minutos de ' +
-        (n === 1 ? '1 ' + c.um : 'pelo menos um de ' + n + ' ' + c.varios) + ': ' + pct(t) + ' do concelho (' + num(D.censos) + ').';
-      itens.forEach(function (o) { if (map.hasLayer(o.ponto)) o.ponto.bringToFront(); });
-    };
-    ver.addEventListener('change', function () { camada.somar(); if (!ver.checked && actual && actual.camada === camada) actual = null; pintar(); });
-    c.sitios.map(function (s, i) { s.bit = 1 << i; return s; }).sort(function (a, b) { return b.pop - a.pop; }).forEach(function (s) {
-      var o = { camada: camada, bit: s.bit, cor: c.cor, base: { color: c.cor, weight: 1.5, fillColor: c.cor, fillOpacity: 0.14 } };
+    ver.addEventListener('change', function () { if (!ver.checked && actual && actual.camada === camada) actual = null; actualizar(); });
+    c.sitios.slice().sort(function (a, b) { return b.pop - a.pop; }).forEach(function (s) {
+      var o = { camada: camada, nome: s.nome, pop: s.pop, bit: s.bit, cor: c.cor,
+        base: { color: c.cor, weight: 1.5, fillColor: c.cor, fillOpacity: 0.14 } };
       o.area = L.geoJSON(s.area, { interactive: false, style: o.base });
       o.ponto = L.circleMarker([s.lat, s.lon], { radius: 7, color: '#FAFAF7', weight: 2, fillColor: c.cor, fillOpacity: 1 })
-        .bindTooltip(s.nome + '<br><b>' + num(s.pop) + '</b> residentes (' + pct(s.pop) + ')', { direction: 'top' })
+        .bindTooltip(s.nome, { direction: 'top' })
         .on('click', function () { escolher(o); });
       var li = el('li', '', lista);
       o.caixa = el('input', '', li);
       o.caixa.type = 'checkbox'; o.caixa.checked = true; o.caixa.autocomplete = 'off';
       o.caixa.setAttribute('aria-label', 'Somar ' + s.nome);
-      o.caixa.addEventListener('change', function () { camada.somar(); if (!o.caixa.checked && actual === o) actual = null; pintar(); });
+      o.caixa.addEventListener('change', function () { if (!o.caixa.checked && actual === o) actual = null; actualizar(); });
       o.botao = el('button', '', li);
       o.botao.type = 'button';
       o.botao.setAttribute('aria-pressed', 'false');
-      o.botao.innerHTML = '<span>' + s.nome + '</span><b>' + num(s.pop) + '</b><small>' + pct(s.pop) + '</small>';
+      o.botao.innerHTML = '<span>' + s.nome + '</span><span class="v"><b>' + num(s.pop) + '</b><small>' + pct(s.pop) + '</small></span>';
+      if (k === 0) o.mais = el('span', 'v', o.botao);
       o.botao.addEventListener('click', function () { escolher(o); });
-      meus.push(o);
+      camada.itens.push(o);
       itens.push(o);
     });
-    camada.somar();
+    camadas.push(camada);
   });
+  actualizar();
 
   document.getElementById('alca').addEventListener('click', function () {
     var a = document.getElementById('panel').classList.toggle('aberto');
