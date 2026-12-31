@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<title>Escolas a 20 minutos a pé — Porto Verde</title>
+<link rel="canonical" href="https://portoverde.pt/escolas/">
+<meta name="description" content="Oito escolas do Porto, a área a 20 minutos a pé de cada uma e a população que lá vive.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Porto Verde"><meta property="og:title" content="Escolas a 20 minutos a pé — Porto Verde"><meta property="og:url" content="https://portoverde.pt/escolas/"><meta property="og:image" content="https://portoverde.pt/assets/images/partilha-porto-verde.jpg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+/*CSS*/
+.lista{list-style:none;margin:14px 0 12px;padding:0;border-top:1px solid var(--marca)}
+.lista button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;cursor:pointer;
+  padding:9px 6px;border-bottom:1px solid var(--fino);font-size:13px}
+.lista button:hover{background:var(--realce)}
+.lista button.on{background:var(--tinta);color:var(--papel)}
+.lista button:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
+.lista b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nota{font:400 11.5px/1.6 var(--mono);color:var(--suave);margin:0}
+</style>
+</head>
+<body class="mu">
+<!--NAV-->
+<aside id="panel" aria-label="Escolas e população">
+  <button type="button" class="alca" id="alca" aria-expanded="false">Mostrar as escolas</button>
+  <div class="temas">
+    <h1 class="tema-tit">Escolas a 20 minutos a pé</h1>
+    <div class="corpo">
+      <p class="desc">Quem vive a 20 minutos a pé de cada uma destas oito escolas, seguindo as ruas.</p>
+      <div class="nums"><div class="num mor"><b id="total"></b><p id="total-t"></p></div></div>
+      <ol class="lista" id="lista"></ol>
+      <p class="nota">Residentes por escola; quem está perto de duas conta nas duas, mas só uma vez no total.
+      Só residentes no concelho do Porto. Marcha a 4,8 km/h (1600 m). População estimada por edifício
+      (GHS-POP 2020 ajustado ao Censos 2021). Manchas verdes: parques.</p>
+    </div>
+  </div>
+</aside>
+<main id="map" aria-label="Mapa das escolas"></main>
+<script>
+var D = /*DADOS*/null;
+(function () {
+  'use strict';
+  var num = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+  var map = L.map('map', { zoomSnap: 0.25, center: [41.162, -8.62], zoom: 12.5 });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19,
+    attribution: '&copy; OpenStreetMap, &copy; CARTO' }).addTo(map);
+  L.geoJSON(D.parques, { interactive: false, style: { stroke: false, fillColor: '#2E7D32', fillOpacity: 0.55 } }).addTo(map);
+  var concelho = L.geoJSON(D.porto, { interactive: false, style: { color: '#10212C', weight: 1.5, fill: false } }).addTo(map);
+  L.geoJSON(D.uniao, { interactive: false, style: { stroke: false, fillColor: '#2E5C94', fillOpacity: 0.16 } }).addTo(map);
+
+  var base = { color: '#2E5C94', weight: 1.5, fillOpacity: 0 };
+  var sel = { color: '#B42F2F', weight: 3, fillOpacity: 0.22 };
+  var actual = -1, itens = [];
+  function escolher(i) {
+    actual = actual === i ? -1 : i;
+    itens.forEach(function (o, k) {
+      var on = k === actual;
+      o.area.setStyle(on ? sel : base);
+      o.botao.classList.toggle('on', on);
+      o.botao.setAttribute('aria-pressed', on);
+      o.ponto.setStyle({ fillColor: on ? '#B42F2F' : '#10212C' });
+    });
+    if (actual < 0) { map.fitBounds(concelho.getBounds()); return; }
+    itens[actual].area.bringToFront();
+    itens.forEach(function (o) { o.ponto.bringToFront(); });
+    map.fitBounds(itens[actual].area.getBounds(), { padding: [20, 20] });
+    itens[actual].ponto.openTooltip();
+  }
+  D.escolas.sort(function (a, b) { return b.pop - a.pop; }).forEach(function (e, i) {
+    var area = L.geoJSON(e.area, { interactive: false, style: base }).addTo(map);
+    var ponto = L.circleMarker([e.lat, e.lon], { radius: 7, color: '#FAFAF7', weight: 2, fillColor: '#10212C', fillOpacity: 1 })
+      .bindTooltip(e.nome + '<br><b>' + num(e.pop) + '</b> residentes', { direction: 'top' })
+      .on('click', function () { escolher(i); });
+    var li = document.createElement('li');
+    var botao = document.createElement('button');
+    botao.type = 'button';
+    botao.setAttribute('aria-pressed', 'false');
+    botao.innerHTML = '<span>' + e.nome + '</span><b>' + num(e.pop) + '</b>';
+    botao.addEventListener('click', function () { escolher(i); });
+    li.appendChild(botao);
+    document.getElementById('lista').appendChild(li);
+    itens.push({ area: area, ponto: ponto, botao: botao });
+  });
+  itens.forEach(function (o) { o.ponto.addTo(map); });
+
+  document.getElementById('total').textContent = num(D.total);
+  document.getElementById('total-t').textContent = 'residentes a 20 minutos de pelo menos uma escola: ' +
+    String(Math.round(100 * D.total / D.censos)) + ' % do concelho (' + num(D.censos) + ').';
+  document.getElementById('alca').addEventListener('click', function () {
+    var a = document.getElementById('panel').classList.toggle('aberto');
+    this.setAttribute('aria-expanded', a);
+  });
+  map.fitBounds(concelho.getBounds());
+  addEventListener('load', function () {
+    var r = document.querySelector('.pv-rodape--mapa');
+    if (r) document.body.style.setProperty('--rodh', r.offsetHeight + 'px');
+    map.invalidateSize();
+    map.fitBounds(concelho.getBounds());
+  });
+})();
+</script>
+</body>
+</html>
