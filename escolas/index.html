@@ -387,7 +387,7 @@ body.mu-dossie{display:block;height:auto;overflow:auto;background:#E6EDEB;font-f
       <p class="desc">Quem vive a 15 minutos a pé, seguindo as ruas. Marque o que quer contar.</p>
       <div class="nums global" aria-live="polite"><div class="num mor"><b id="global"></b><p id="global-t"></p></div></div>
       <div id="camadas"></div>
-      <p class="nota">Residentes e % do concelho. A caixa junto ao título de cada camada só a mostra ou esconde no mapa. Manchas verdes: parques.</p>
+      <p class="nota">Residentes e % do concelho. A caixa junto ao título de cada camada marca ou desmarca todos os seus sítios. Manchas verdes: parques.</p>
       <details class="met" open>
         <summary>Metodologia</summary>
         <p><b>Área.</b> Tudo o que se alcança em 15 minutos a pé pela rede de ruas e caminhos do OpenStreetMap, a 4,8 km/h (1200 m); não é um círculo.</p>
@@ -438,6 +438,8 @@ var D = {"camadas":[{"titulo":"Polidesportivos descobertos das escolas","um":"po
       ' residentes), com os sítios marcados das duas camadas.';
     camadas.forEach(function (c, k) {
       var n = c.itens.filter(function (o) { return o.caixa.checked; }).length;
+      c.ver.checked = n > 0;
+      c.ver.indeterminate = n > 0 && n < c.itens.length;  // só parte dos sítios marcados
       var t = conta(function (g) { return tem(g, marcadas[k]); });
       c.texto.innerHTML = n === 0 ? 'Nada marcado.' : '<b>' + num(t) + '</b> (' + pct(t) + ') a 15 minutos de ' +
         (n === 1 ? '1 ' + c.um : 'pelo menos um de ' + n + ' ' + c.varios) + '.';
@@ -453,8 +455,8 @@ var D = {"camadas":[{"titulo":"Polidesportivos descobertos das escolas","um":"po
           dica += '<br>além dos ringues: <b>+' + num(m) + '</b>';
         }
         o.ponto.setTooltipContent(dica);
-        if (o.caixa.checked && c.ver.checked) o.area.addTo(map); else o.area.remove();
-        if (c.ver.checked) o.ponto.addTo(map); else o.ponto.remove();
+        if (o.caixa.checked) o.area.addTo(map); else o.area.remove();
+        if (n > 0) o.ponto.addTo(map); else o.ponto.remove();
       });
     });
     itens.forEach(function (o) { if (map.hasLayer(o.ponto)) o.ponto.bringToFront(); });
@@ -463,7 +465,6 @@ var D = {"camadas":[{"titulo":"Polidesportivos descobertos das escolas","um":"po
   function escolher(o) {
     if (actual === o) { actual = null; pintar(); map.fitBounds(concelho.getBounds()); return; }
     actual = o;
-    o.camada.ver.checked = true;
     o.caixa.checked = true;
     actualizar();
     o.area.bringToFront();
@@ -482,7 +483,11 @@ var D = {"camadas":[{"titulo":"Polidesportivos descobertos das escolas","um":"po
     camada.texto.setAttribute('aria-live', 'polite');
     if (k === 0) el('div', 'cabeca', sec).innerHTML = '<span></span><span>a 15 min</span><span>além dos ringues</span>';
     var lista = el('ol', 'lista', sec);
-    ver.addEventListener('change', function () { if (!ver.checked && actual && actual.camada === camada) actual = null; actualizar(); });
+    ver.addEventListener('change', function () {
+      camada.itens.forEach(function (o) { o.caixa.checked = ver.checked; });
+      if (!ver.checked && actual && actual.camada === camada) actual = null;
+      actualizar();
+    });
     c.sitios.slice().sort(function (a, b) { return b.pop - a.pop; }).forEach(function (s) {
       var o = { camada: camada, nome: s.nome, pop: s.pop, bit: s.bit, cor: c.cor,
         base: { color: c.cor, weight: 1.5, fillColor: c.cor, fillOpacity: 0.14 } };
