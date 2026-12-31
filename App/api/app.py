@@ -39,7 +39,7 @@ CUSTO_RESERVA = 0.13  # o pior caso de um pedido (2 gerações + 2 avaliações)
 _SEM_IMG = threading.BoundedSemaphore(2)  # no máximo 2 imagens a tratar ao mesmo tempo (VPS de 1 GB)
 _SEM_IA = threading.BoundedSemaphore(2)  # no máximo 2 redesenhos em simultâneo (cada um prende uma thread até minutos)
 # Vocabulário de tipos (ids = protótipo; fonte única futura: casos_pipeline/modelo.py GRUPOS)
-TIPOS = {"p": {"estreito", "semaforo", "faltapass"},
+TIPOS = {"p": {"estreito", "semaforo", "faltapass", "obstaculo", "semrampa", "semabrigo", "velocidade"},
          "i": {"arvores", "ciclovia", "bus", "largo", "bancos", "passadeira", "outroi", "sinais", "carros", "esplanada", "chuva", "pergola", "alcorques", "pilaretes", "rebaixamento", "bicicletas", "abrigo", "velas", "floreiras", "trepadeiras", "granito", "luzes", "ilha", "almofadas", "zonacalma", "pedonal", "escolar", "recreio", "mesasjogo", "empena", "permeavel", "corrimao", "escadarampa", "nebulizador", "eletrico", "viarelvada", "ribeira", "mercado", "arcada", "luzesuspensas", "mural"}}
 PORTO = json.loads((AQUI / "porto.geojson").read_text(encoding="utf-8"))["coordinates"][0]
 
