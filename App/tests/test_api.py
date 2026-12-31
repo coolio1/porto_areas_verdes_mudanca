@@ -137,7 +137,7 @@ def test_redesenho_so_pelo_autor_e_com_rotulo(cli, monkeypatch):
     base = f"/api/contributos/{r['id']}/redesenho"
     assert cli.post(base, data={"token": "errado", "focos": "arvores"}).status_code == 403
     assert cli.post(base, data={"token": r["token"], "focos": "inexistente"}).status_code == 422
-    assert cli.post(base, data={"token": r["token"], "focos": "arvores,ciclovia,bus"}).status_code == 422
+    assert cli.post(base, data={"token": r["token"], "focos": "arvores,ciclovia,bus,bancos,largo"}).status_code == 422
     ok = cli.post(base, data={"token": r["token"], "focos": "arvores,bancos", "nivel": "amb", "livre": 'mais sombra "{x}"'})
     assert ok.status_code == 200 and ok.json()["fornecedor"] == "mai"
     assert "mature street trees" in chamadas[0] and "pocket plaza" in chamadas[0] and "{" not in chamadas[0] and "ambitious" in chamadas[0]

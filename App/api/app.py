@@ -613,7 +613,7 @@ def avaliar_redesenho(antes: bytes, im: Image.Image, pedido: str) -> dict:
 @app.post("/api/contributos/{i}/redesenho")
 def redesenhar(i: int, req: Request, token: str = Form(...), focos: str = Form(""), nivel: str = Form("lig"), livre: str = Form("")):
     lista = [x for x in focos.split(",") if x]
-    if len(lista) > 2 or (not lista and len(livre.strip()) < 3) or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
+    if len(lista) > 4 or (not lista and len(livre.strip()) < 3) or any(x not in prompts_ia.ID for x in lista) or nivel not in prompts_ia.NIVEL:
         raise HTTPException(422, "Escolha 1 ou 2 melhorias")
     livre = "".join(ch for ch in " ".join(livre.split()) if ch.isprintable() and ch not in '"{}<>')[:200]
     disp = ip = None; agora = 0; feito = True  # `feito=False` só depois da reserva do limite
